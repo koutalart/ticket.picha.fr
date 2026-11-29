@@ -1,3 +1,4 @@
+import {publicEventRouteLoader} from "./publicEventRouteLoader.ts";
 import {LoaderFunctionArgs} from "react-router";
 import {publicOrganizerRouteLoader} from "./publicOrganizerRouteLoader.ts";
 import {getQueryClient} from "../utilites/ssrQueryClient.ts";
@@ -41,6 +42,17 @@ export const customDomainHomeLoader = async (args: LoaderFunctionArgs) => {
     const organizer = getCustomDomainOrganizer(args.request);
     if (!organizer) {
         return null;
+    }
+
+    const currentEvent = organizer.current_event;
+    if (currentEvent && !new URL(args.request.url).searchParams.has('accueil')) {
+        const eventPage = await publicEventRouteLoader({
+            ...args,
+            params: {eventId: String(currentEvent.id), eventSlug: currentEvent.slug},
+        });
+        if (eventPage.event) {
+            return {currentEventPage: eventPage};
+        }
     }
 
     return loadSitePage(args, String(organizer.id), organizer.slug, 'home', '', `https://${organizer.domain}`);

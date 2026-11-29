@@ -3,6 +3,7 @@ export interface CustomDomainOrganizer {
     slug: string;
     domain: string;
     customer_address_form?: string | null;
+    current_event?: { id: number; slug: string } | null;
 }
 
 export const CUSTOM_DOMAIN_HEADER = 'x-picha-custom-domain-organizer';
