@@ -6,12 +6,12 @@ RUN apk add --no-cache yarn
 
 COPY package.json yarn.lock ./
 
-RUN yarn install --network-timeout 600000
+RUN yarn install --network-timeout 600000 && yarn cache clean
 
 COPY . .
 RUN sh check-env-secrets.sh
 
-RUN yarn build
+RUN yarn build && yarn cache clean
 
 EXPOSE 5678
 
