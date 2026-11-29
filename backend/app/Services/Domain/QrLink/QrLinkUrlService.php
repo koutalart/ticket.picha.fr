@@ -6,7 +6,10 @@ namespace HiEvents\Services\Domain\QrLink;
 
 use HiEvents\DomainObjects\Enums\QrLinkDestinationType;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\QrLinkDomainObject;
+use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
+use HiEvents\Services\Domain\Organizer\CustomDomainCurrentEventService;
 use HiEvents\Services\Domain\PublicUrl\PublicBaseUrlResolver;
 
 class QrLinkUrlService
@@ -30,10 +33,29 @@ class QrLinkUrlService
 
     public function getEventUrl(EventDomainObject $event, QrLinkDomainObject $qrLink): string
     {
-        return $event->getEventUrl().'?'.http_build_query([
+        return $this->eventLandingUrl($event).'?'.http_build_query([
             self::QR_QUERY_PARAM => $qrLink->getShortId(),
             self::QR_COUNTED_PARAM => 1,
         ]);
+    }
+
+    /**
+     * The event shown at the root of the organizer's own domain is reached at that root, without its /event/ path.
+     */
+    private function eventLandingUrl(EventDomainObject $event): string
+    {
+        $organizer = $event->getOrganizer();
+        if ($organizer === null && $event->getOrganizerId() !== null) {
+            /** @var OrganizerDomainObject|null $organizer */
+            $organizer = app(OrganizerRepositoryInterface::class)->findFirst($event->getOrganizerId());
+        }
+
+        if (PublicBaseUrlResolver::activeCustomDomain($organizer) !== null
+            && app(CustomDomainCurrentEventService::class)->findEventToRedirectTo($organizer)?->getId() === $event->getId()) {
+            return app(PublicBaseUrlResolver::class)->forOrganizer($organizer).'/';
+        }
+
+        return $event->getEventUrl();
     }
 
     public function getRedirectUrl(QrLinkDomainObject $qrLink, ?EventDomainObject $event, ?string $os = null): ?string
