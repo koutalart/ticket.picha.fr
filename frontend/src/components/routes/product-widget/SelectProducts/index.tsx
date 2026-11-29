@@ -90,7 +90,8 @@ interface SelectProductsProps {
 }
 
 const SelectProducts = (props: SelectProductsProps) => {
-    const {eventId} = useParams();
+    const params = useParams();
+    const eventId = params.eventId ?? (props.event?.id ? String(props.event.id) : undefined);
     const queryClient = useQueryClient();
     const navigate = useNavigate();
 

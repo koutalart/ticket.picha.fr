@@ -3,6 +3,8 @@ import {useEffect, useState} from "react";
 import {useGetMe} from "../../../queries/useGetMe.ts";
 import Landing from "../../routes/landing";
 import PublicOrganizer from "../PublicOrganizer";
+import EventHomepage from "../EventHomepage";
+import {Event} from "../../../types";
 
 const PlatformRoot = () => {
     const [redirectPath, setRedirectPath] = useState<string | null>(null);
@@ -25,7 +27,14 @@ const PlatformRoot = () => {
 };
 
 const RootPage = () => {
-    const customDomainData = useLoaderData();
+    const customDomainData = useLoaderData() as {
+        currentEventPage?: { event?: Event; promoCodeValid?: boolean; promoCode?: string };
+    } | null;
+
+    if (customDomainData?.currentEventPage) {
+        const {event, promoCodeValid, promoCode} = customDomainData.currentEventPage;
+        return <EventHomepage event={event} promoCodeValid={promoCodeValid} promoCode={promoCode}/>;
+    }
 
     return customDomainData ? <PublicOrganizer/> : <PlatformRoot/>;
 };
