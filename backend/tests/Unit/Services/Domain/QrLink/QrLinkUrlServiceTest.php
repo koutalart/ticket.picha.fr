@@ -3,7 +3,9 @@
 namespace Tests\Unit\Services\Domain\QrLink;
 
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\QrLinkDomainObject;
+use HiEvents\Services\Domain\Organizer\CustomDomainCurrentEventService;
 use HiEvents\Services\Domain\QrLink\QrLinkUrlService;
 use HiEvents\Services\Domain\QrLink\UserAgentParser;
 use Tests\TestCase;
@@ -45,6 +47,23 @@ class QrLinkUrlServiceTest extends TestCase
         $this->assertStringStartsWith($event->getEventUrl().'?', $url);
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
         $this->assertSame(['qr' => 'abcd1234', 'qrc' => '1'], $query);
+    }
+
+    public function test_event_shown_at_the_custom_domain_root_is_linked_to_the_root(): void
+    {
+        $organizer = (new OrganizerDomainObject)->setId(22)->setStatus('LIVE')->setCustomDomain('lanuitdelorientation.yt');
+        $event = (new EventDomainObject)->setId(32)->setTitle('La nuit')->setOrganizerId(22)->setOrganizer($organizer);
+        $other = (new EventDomainObject)->setId(33)->setTitle('Autre')->setOrganizerId(22)->setOrganizer($organizer);
+        $qrLink = (new QrLinkDomainObject)->setShortId('gbfyitv')->setDestinationType('EVENT');
+
+        $current = \Mockery::mock(CustomDomainCurrentEventService::class);
+        $current->shouldReceive('findEventToRedirectTo')->andReturn($event);
+        $this->app->instance(CustomDomainCurrentEventService::class, $current);
+
+        $service = new QrLinkUrlService;
+
+        $this->assertSame('https://lanuitdelorientation.yt/?qr=gbfyitv&qrc=1', $service->getRedirectUrl($qrLink, $event));
+        $this->assertStringStartsWith('https://lanuitdelorientation.yt/event/33/autre?', $service->getRedirectUrl($qrLink, $other));
     }
 
     private function appLink(?string $fallback): QrLinkDomainObject
