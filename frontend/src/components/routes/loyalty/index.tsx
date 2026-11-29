@@ -2,7 +2,7 @@ import {useState} from "react";
 import {Helmet} from "react-helmet-async";
 import {useLoaderData, useParams} from "react-router";
 import {t} from "@lingui/macro";
-import {Alert, Button, Loader, Text, TextInput} from "@mantine/core";
+import {Alert, Button, Checkbox, Loader, Text, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {IconBrandApple, IconBrandGoogle} from "@tabler/icons-react";
 import {useGetLoyaltyProgramPublic} from "../../../queries/useGetLoyaltyProgramPublic.ts";
@@ -27,7 +27,7 @@ const LoyaltyCardPage = () => {
     const [card, setCard] = useState<LoyaltyCard | null>(null);
 
     const form = useForm<EnrollLoyaltyCardRequest>({
-        initialValues: {first_name: '', email: '', phone: ''},
+        initialValues: {first_name: '', email: '', phone: '', sms_consent: false},
         validate: {
             first_name: (value) => (value.trim() === '' ? t`Enter your first name` : null),
             email: (value, values) => (!value?.trim() && !values.phone?.trim()
@@ -43,6 +43,7 @@ const LoyaltyCardPage = () => {
                 first_name: values.first_name.trim(),
                 email: values.email?.trim() || null,
                 phone: values.phone?.trim() || null,
+                sms_consent: Boolean(values.phone?.trim()) && Boolean(values.sms_consent),
             },
         }, {
             onSuccess: ({data}) => setCard(data),
@@ -100,6 +101,12 @@ const LoyaltyCardPage = () => {
                                {...form.getInputProps('email')}/>
                     <TextInput label={t`Or phone`} type="tel" autoComplete="tel" inputMode="tel"
                                {...form.getInputProps('phone')}/>
+                    {form.values.phone?.trim() && (
+                        <Checkbox
+                            label={t`I agree to receive SMS about my card and offers. Reply STOP to unsubscribe.`}
+                            {...form.getInputProps('sms_consent', {type: 'checkbox'})}
+                        />
+                    )}
                     <Button type="submit" size="lg" fullWidth loading={enrollMutation.isPending}>
                         {t`Get my card`}
                     </Button>

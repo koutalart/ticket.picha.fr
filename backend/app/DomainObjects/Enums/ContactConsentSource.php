@@ -10,4 +10,5 @@ enum ContactConsentSource
     case IMPORT;
     case MANUAL;
     case SMS_KEYWORD;
+    case LOYALTY_CARD;
 }

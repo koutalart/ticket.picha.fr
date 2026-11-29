@@ -22,7 +22,7 @@ export interface Contact {
     email_unsubscribed_at?: string | null;
     sms_consent: boolean;
     sms_consent_at?: string | null;
-    sms_consent_source?: 'CHECKOUT' | 'IMPORT' | 'MANUAL' | 'SMS_KEYWORD' | null;
+    sms_consent_source?: 'CHECKOUT' | 'IMPORT' | 'MANUAL' | 'SMS_KEYWORD' | 'LOYALTY_CARD' | null;
     sms_unsubscribed_at?: string | null;
     orders_count: number;
     events_count: number;

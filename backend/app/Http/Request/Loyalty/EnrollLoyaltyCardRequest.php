@@ -14,6 +14,7 @@ class EnrollLoyaltyCardRequest extends BaseRequest
             'first_name' => ['required', 'string', 'max:40'],
             'email' => ['nullable', 'email', 'max:255', 'required_without:phone'],
             'phone' => ['nullable', 'string', 'max:25', 'required_without:email'],
+            'sms_consent' => ['nullable', 'boolean'],
         ];
     }
 

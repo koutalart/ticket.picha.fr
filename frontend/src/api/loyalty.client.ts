@@ -15,6 +15,7 @@ export interface EnrollLoyaltyCardRequest {
     first_name: string;
     email?: string | null;
     phone?: string | null;
+    sms_consent?: boolean;
 }
 
 export const loyaltyClient = {

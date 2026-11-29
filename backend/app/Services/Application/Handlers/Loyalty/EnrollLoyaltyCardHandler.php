@@ -69,7 +69,7 @@ class EnrollLoyaltyCardHandler
                 ? $existing
                 : $this->cardRepository->updateFromArray($existing->getId(), $missing);
 
-            return $this->linkContact($card);
+            return $this->linkContact($card, $dto->sms_consent);
         }
 
         return $this->linkContact($this->cardRepository->create([
@@ -79,13 +79,13 @@ class EnrollLoyaltyCardHandler
             'first_name' => $firstName,
             'email' => $email,
             'phone' => $phone,
-        ]));
+        ]), $dto->sms_consent);
     }
 
-    private function linkContact(LoyaltyCardDomainObject $card): LoyaltyCardDomainObject
+    private function linkContact(LoyaltyCardDomainObject $card, bool $smsConsent): LoyaltyCardDomainObject
     {
         try {
-            return $this->contactService->link($card);
+            return $this->contactService->link($card, $smsConsent);
         } catch (Throwable $exception) {
             $this->logger->error('Loyalty card contact link failed', [
                 'loyalty_card_id' => $card->getId(),

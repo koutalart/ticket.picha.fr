@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Domain\Loyalty;
 
 use HiEvents\DomainObjects\ContactDomainObject;
+use HiEvents\DomainObjects\Enums\ContactConsentSource;
 use HiEvents\DomainObjects\Enums\ContactSource;
 use HiEvents\DomainObjects\Generated\ContactDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\ContactTagAssignmentDomainObjectAbstract;
@@ -16,10 +17,11 @@ use HiEvents\Repository\Interfaces\ContactTagAssignmentRepositoryInterface;
 use HiEvents\Repository\Interfaces\ContactTagRepositoryInterface;
 use HiEvents\Repository\Interfaces\LoyaltyCardRepositoryInterface;
 use HiEvents\Services\Domain\Contact\ContactSyncService;
+use Illuminate\Support\Carbon;
 
 /**
  * Links a loyalty card to the organizer's contact (found by email, then phone, created when unknown)
- * and tags it « Fidélité ». No marketing consent is given: signing up for a card is not an opt-in.
+ * and tags it « Fidélité ». SMS consent is recorded only when the customer ticked the box and gave a phone.
  */
 class LoyaltyContactService
 {
@@ -32,7 +34,7 @@ class LoyaltyContactService
         private readonly LoyaltyCardRepositoryInterface $cardRepository,
     ) {}
 
-    public function link(LoyaltyCardDomainObject $card): LoyaltyCardDomainObject
+    public function link(LoyaltyCardDomainObject $card, bool $smsConsent = false): LoyaltyCardDomainObject
     {
         $email = ContactSyncService::normalizeEmail($card->getEmail());
         $phone = PhoneNumberNormalizer::normalize($card->getPhone());
@@ -43,6 +45,10 @@ class LoyaltyContactService
         $contact = $contact === null
             ? $this->create($card, $email, $phone)
             : $this->fillMissing($contact, $card, $email, $phone);
+
+        if ($smsConsent) {
+            $contact = $this->recordSmsConsent($contact);
+        }
 
         $this->tag($contact);
 
@@ -118,6 +124,23 @@ class LoyaltyContactService
 
         /** @var ContactDomainObject $updated */
         $updated = $this->contactRepository->updateFromArray($contact->getId(), $missing);
+
+        return $updated;
+    }
+
+    private function recordSmsConsent(ContactDomainObject $contact): ContactDomainObject
+    {
+        if ($contact->getPhone() === null
+            || ($contact->getSmsConsentAt() !== null && $contact->getSmsUnsubscribedAt() === null)) {
+            return $contact;
+        }
+
+        /** @var ContactDomainObject $updated */
+        $updated = $this->contactRepository->updateFromArray($contact->getId(), [
+            ContactDomainObjectAbstract::SMS_CONSENT_AT => Carbon::now('UTC')->toDateTimeString(),
+            ContactDomainObjectAbstract::SMS_CONSENT_SOURCE => ContactConsentSource::LOYALTY_CARD->name,
+            ContactDomainObjectAbstract::SMS_UNSUBSCRIBED_AT => null,
+        ]);
 
         return $updated;
     }

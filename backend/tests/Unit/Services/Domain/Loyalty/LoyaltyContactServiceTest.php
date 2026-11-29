@@ -79,6 +79,37 @@ class LoyaltyContactServiceTest extends TestCase
         $this->service->link($this->card()->setEmail('Awa@Example.com'));
     }
 
+    public function test_records_sms_consent_when_the_customer_ticked_the_box(): void
+    {
+        $contact = (new ContactDomainObject)->setId(40)->setOrganizerId(24)->setPhone('+262639780773')->setFirstName('Awa');
+
+        $this->contactRepository->shouldReceive('findFirstWhere')
+            ->with(m::on(fn (array $w) => ($w['phone'] ?? null) === '+262639780773'))->andReturn($contact);
+        $this->contactRepository->shouldReceive('updateFromArray')->once()->with(40, m::on(fn (array $a) => $a['sms_consent_source'] === 'LOYALTY_CARD'
+            && $a['sms_consent_at'] !== null
+            && $a['sms_unsubscribed_at'] === null))
+            ->andReturnUsing(fn () => (clone $contact)->setSmsConsentAt('2026-11-29 10:00:00'));
+        $this->assignmentRepository->shouldReceive('findFirstWhere')->andReturn(new ContactTagAssignmentDomainObject);
+        $this->cardRepository->shouldReceive('updateFromArray')->once()->with(5, ['contact_id' => 40])
+            ->andReturn($this->card()->setContactId(40));
+
+        $this->service->link($this->card(), true);
+    }
+
+    public function test_keeps_an_existing_sms_consent_untouched(): void
+    {
+        $contact = (new ContactDomainObject)->setId(40)->setOrganizerId(24)->setPhone('+262639780773')->setFirstName('Awa')
+            ->setSmsConsentAt('2026-10-01 08:00:00')->setSmsConsentSource('CHECKOUT');
+
+        $this->contactRepository->shouldReceive('findFirstWhere')
+            ->with(m::on(fn (array $w) => ($w['phone'] ?? null) === '+262639780773'))->andReturn($contact);
+        $this->contactRepository->shouldNotReceive('updateFromArray');
+        $this->assignmentRepository->shouldReceive('findFirstWhere')->andReturn(new ContactTagAssignmentDomainObject);
+        $this->cardRepository->shouldReceive('updateFromArray')->once()->andReturn($this->card()->setContactId(40));
+
+        $this->service->link($this->card(), true);
+    }
+
     private function card(): LoyaltyCardDomainObject
     {
         return (new LoyaltyCardDomainObject)

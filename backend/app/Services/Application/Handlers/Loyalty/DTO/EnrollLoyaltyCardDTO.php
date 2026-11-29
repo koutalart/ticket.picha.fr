@@ -13,5 +13,6 @@ class EnrollLoyaltyCardDTO extends BaseDataObject
         public string $first_name,
         public ?string $email = null,
         public ?string $phone = null,
+        public bool $sms_consent = false,
     ) {}
 }

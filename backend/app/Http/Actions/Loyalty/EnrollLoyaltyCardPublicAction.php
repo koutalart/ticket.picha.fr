@@ -29,6 +29,7 @@ class EnrollLoyaltyCardPublicAction extends BaseAction
                 first_name: (string) $request->validated('first_name'),
                 email: $request->validated('email'),
                 phone: $request->validated('phone'),
+                sms_consent: $request->boolean('sms_consent'),
             ));
         } catch (ResourceNotFoundException $exception) {
             return $this->errorResponse($exception->getMessage(), ResponseCodes::HTTP_NOT_FOUND);
