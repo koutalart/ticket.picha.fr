@@ -53,6 +53,7 @@ class RecordQrLinkVisitHandler
                 $this->userAgentParser->parse($context->userAgent)->os,
             ),
             recorded: $recorded,
+            event_id: $qrLink->getEvent()?->getId(),
         );
     }
 }

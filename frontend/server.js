@@ -393,7 +393,7 @@ Sitemap: ${frontendUrl}/sitemap.xml
         return onSale;
     };
 
-    const withBuyIntent = async (redirectUrl, req) => {
+    const withBuyIntent = async (redirectUrl, req, linkedEventId = null) => {
         const intent = req.query?.acheter;
         if (Array.isArray(intent)) {
             return redirectUrl;
@@ -407,7 +407,8 @@ Sitemap: ${frontendUrl}/sitemap.xml
                 target.searchParams.set('acheter', String(intent) || '1');
                 return target.toString();
             }
-            const eventId = target.pathname.match(BUY_INTENT_EVENT_PATH)?.[1];
+            const eventId = target.pathname.match(BUY_INTENT_EVENT_PATH)?.[1]
+                ?? (target.pathname === '/' && linkedEventId ? String(linkedEventId) : undefined);
             if (eventId && await isEventOnSale(eventId)) {
                 target.searchParams.set('acheter', '1');
                 return target.toString();
@@ -453,6 +454,7 @@ Sitemap: ${frontendUrl}/sitemap.xml
                     return res.redirect(302, await withBuyIntent(
                         forwardTrackingParams(data.redirect_url, req.query, platformBaseUrl(req)),
                         req,
+                        data.event_id,
                     ));
                 }
             }
