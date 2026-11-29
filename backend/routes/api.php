@@ -95,6 +95,7 @@ use HiEvents\Http\Actions\Attendees\GetAttendeeAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeeActionPublic;
 use HiEvents\Http\Actions\Organizers\Settings\TestMetaConversionsApiAction;
 use HiEvents\Http\Actions\Loyalty\EnrollLoyaltyCardPublicAction;
+use HiEvents\Http\Actions\Loyalty\GetContactLoyaltyCardAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyApplePassPublicAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyGooglePassPublicAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyProgramAction;
@@ -581,6 +582,7 @@ $router->middleware(['auth:api'])->group(
 
         // Loyalty cards (Apple Wallet / Google Wallet)
         $router->get('/organizers/{organizer_id}/loyalty-program', GetLoyaltyProgramAction::class);
+        $router->get('/organizers/{organizer_id}/contacts/{contact_id}/loyalty-card', GetContactLoyaltyCardAction::class);
         $router->put('/organizers/{organizer_id}/loyalty-program', UpsertLoyaltyProgramAction::class);
         $router->post('/organizers/{organizer_id}/loyalty-cards/stamp', StampLoyaltyCardAction::class)
             ->middleware('throttle:120,1');

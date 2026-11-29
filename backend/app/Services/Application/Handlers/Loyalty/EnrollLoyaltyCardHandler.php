@@ -12,8 +12,11 @@ use HiEvents\Helper\PhoneNormalizer;
 use HiEvents\Repository\Interfaces\LoyaltyCardRepositoryInterface;
 use HiEvents\Repository\Interfaces\LoyaltyProgramRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Loyalty\DTO\EnrollLoyaltyCardDTO;
+use HiEvents\Services\Domain\Loyalty\LoyaltyContactService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Support\Str;
+use Psr\Log\LoggerInterface;
+use Throwable;
 
 class EnrollLoyaltyCardHandler
 {
@@ -23,6 +26,8 @@ class EnrollLoyaltyCardHandler
         private readonly LoyaltyProgramRepositoryInterface $programRepository,
         private readonly LoyaltyCardRepositoryInterface $cardRepository,
         private readonly HtmlPurifierService $purifier,
+        private readonly LoyaltyContactService $contactService,
+        private readonly LoggerInterface $logger,
     ) {}
 
     /**
@@ -60,19 +65,35 @@ class EnrollLoyaltyCardHandler
                 'phone' => $existing->getPhone() === null ? $phone : null,
             ]);
 
-            return $missing === [] || $this->conflicts($program->getId(), $existing->getId(), $missing)
+            $card = $missing === [] || $this->conflicts($program->getId(), $existing->getId(), $missing)
                 ? $existing
                 : $this->cardRepository->updateFromArray($existing->getId(), $missing);
+
+            return $this->linkContact($card, $dto->sms_consent);
         }
 
-        return $this->cardRepository->create([
+        return $this->linkContact($this->cardRepository->create([
             'loyalty_program_id' => $program->getId(),
             'organizer_id' => $dto->organizer_id,
             'public_id' => Str::random(32),
             'first_name' => $firstName,
             'email' => $email,
             'phone' => $phone,
-        ]);
+        ]), $dto->sms_consent);
+    }
+
+    private function linkContact(LoyaltyCardDomainObject $card, bool $smsConsent): LoyaltyCardDomainObject
+    {
+        try {
+            return $this->contactService->link($card, $smsConsent);
+        } catch (Throwable $exception) {
+            $this->logger->error('Loyalty card contact link failed', [
+                'loyalty_card_id' => $card->getId(),
+                'error' => $exception->getMessage(),
+            ]);
+
+            return $card;
+        }
     }
 
     private function findExisting(int $programId, ?string $email, ?string $phone): ?LoyaltyCardDomainObject

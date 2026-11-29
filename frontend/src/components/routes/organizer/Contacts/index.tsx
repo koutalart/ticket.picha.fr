@@ -127,6 +127,7 @@ const Contacts = () => {
         MANUAL: t`Added by hand`,
         SMS_CAMPAIGN: t`SMS campaign`,
         SMS_KEYWORD: t`SMS keyword`,
+        LOYALTY_CARD: t`Loyalty card`,
     };
 
     const formatDay = (date?: string | null) => date ? formatDateWithLocale(date, 'shortDate', timezone) : '—';

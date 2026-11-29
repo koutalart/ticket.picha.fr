@@ -12,4 +12,5 @@ enum ContactSource
     case MANUAL;
     case SMS_CAMPAIGN;
     case SMS_KEYWORD;
+    case LOYALTY_CARD;
 }

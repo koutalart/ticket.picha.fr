@@ -10,8 +10,10 @@ use HiEvents\Repository\Interfaces\LoyaltyCardRepositoryInterface;
 use HiEvents\Repository\Interfaces\LoyaltyProgramRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Loyalty\DTO\EnrollLoyaltyCardDTO;
 use HiEvents\Services\Application\Handlers\Loyalty\EnrollLoyaltyCardHandler;
+use HiEvents\Services\Domain\Loyalty\LoyaltyContactService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Mockery as m;
+use Psr\Log\NullLogger;
 use Tests\TestCase;
 
 class EnrollLoyaltyCardHandlerTest extends TestCase
@@ -31,7 +33,10 @@ class EnrollLoyaltyCardHandlerTest extends TestCase
         $purifier = m::mock(HtmlPurifierService::class);
         $purifier->shouldReceive('purify')->andReturnUsing(fn (?string $value) => $value);
 
-        $this->handler = new EnrollLoyaltyCardHandler($this->programRepository, $this->cardRepository, $purifier);
+        $contactService = m::mock(LoyaltyContactService::class);
+        $contactService->shouldReceive('link')->andReturnUsing(fn (LoyaltyCardDomainObject $card) => $card);
+
+        $this->handler = new EnrollLoyaltyCardHandler($this->programRepository, $this->cardRepository, $purifier, $contactService, new NullLogger);
     }
 
     public function test_refuses_an_inactive_program(): void

@@ -2086,6 +2086,14 @@ export interface LoyaltyCard {
     last_stamped_at?: string | null;
 }
 
+export interface ContactLoyaltyCard extends LoyaltyCard {
+    stamps_required: number;
+    reward_description: string;
+    in_apple_wallet: boolean;
+    in_google_wallet: boolean;
+    created_at?: string;
+}
+
 export interface LoyaltyStampResult {
     card: LoyaltyCard;
     reward_unlocked: boolean;
