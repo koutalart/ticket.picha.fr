@@ -212,12 +212,13 @@ const Landing = () => {
             title: t`Institutions and local authorities`,
             link: {to: "/logiciel-evenement-collectivites", label: t`Event software for local authorities`},
             description: t`Conferences, sporting events, general assemblies.`,
+            example: caseStudyExample("cci-mayotte-foire-de-l-industrie"),
         },
         {
             icon: IconUsersGroup,
             title: t`Associations and professional networks`,
             description: t`Festivals, workshops, award ceremonies.`,
-            example: caseStudyExample("somaroho"),
+            example: caseStudyExample("marche-des-amis"),
         },
         {
             icon: IconMicrophone2,
