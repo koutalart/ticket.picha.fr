@@ -132,4 +132,6 @@ export const loyaltyCardPageUrl = (organizer: Pick<Organizer, 'id' | 'custom_dom
 
 export const loyaltyApplePassUrl = (publicId: string) => `${apiBaseUrl()}/public/loyalty-cards/${publicId}/apple-pass`;
 
+export const loyaltyQrImageUrl = (publicId: string, download = false) => `${apiBaseUrl()}/public/loyalty-cards/${publicId}/qr.png${download ? '?download=1' : ''}`;
+
 export const loyaltyGooglePassUrl = (publicId: string) => `${apiBaseUrl()}/public/loyalty-cards/${publicId}/google-pass`;

@@ -97,6 +97,7 @@ use HiEvents\Http\Actions\Organizers\Settings\TestMetaConversionsApiAction;
 use HiEvents\Http\Actions\Loyalty\EnrollLoyaltyCardPublicAction;
 use HiEvents\Http\Actions\Loyalty\GetContactLoyaltyCardAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyApplePassPublicAction;
+use HiEvents\Http\Actions\Loyalty\GetLoyaltyCardQrPublicAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyGooglePassPublicAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyProgramAction;
 use HiEvents\Http\Actions\Loyalty\GetLoyaltyProgramPublicAction;
@@ -961,6 +962,9 @@ $router->prefix('/public')->group(
             ->where('public_id', '[A-Za-z0-9]{16,40}')
             ->middleware('throttle:30,1');
         $router->get('/loyalty-cards/{public_id}/google-pass', GetLoyaltyGooglePassPublicAction::class)
+            ->where('public_id', '[A-Za-z0-9]{16,40}')
+            ->middleware('throttle:30,1');
+        $router->get('/loyalty-cards/{public_id}/qr.png', GetLoyaltyCardQrPublicAction::class)
             ->where('public_id', '[A-Za-z0-9]{16,40}')
             ->middleware('throttle:30,1');
 
