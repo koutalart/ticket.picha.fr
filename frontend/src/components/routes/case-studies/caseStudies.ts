@@ -121,6 +121,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "innocent-event",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/couverture-xKWKO-Gk5r8.webp",
+        coverAlt: "Affiche du concert Triangle des Bermudes, Innocent Event",
         client: "Innocent Event",
         eventName: "Triangle des Bermudes",
         sector: "Concerts et soirées",
@@ -161,6 +163,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "mayotte-la-1ere-journee-portes-ouvertes",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/france-tv-mayotte2-2-Gie1w.webp",
+        coverAlt: "Visuel de la journée portes ouvertes des 40 ans de Mayotte la 1ère",
         client: "Mayotte la 1ère",
         eventName: "Journée portes ouvertes",
         sector: "Média",
@@ -196,6 +200,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "innocent-event-halloween",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/flyer-terrell-led-paysage-vzvyq.webp",
+        coverAlt: "Affiche de la soirée Halloween d'Innocent Event",
         client: "Innocent Event",
         eventName: "Halloween",
         sector: "Concerts et soirées",
@@ -231,6 +237,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "mayotte-la-1ere-concert-des-generations",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/concert-des-generations-xCD4j.webp",
+        coverAlt: "Affiche du Concert des Générations, Mayotte la 1ère",
         client: "Mayotte la 1ère",
         eventName: "Le Concert des Générations",
         sector: "Média",
@@ -254,6 +262,7 @@ export const caseStudies: CaseStudy[] = [
             {value: "4", label: "listes d'invités suivies séparément"},
             {value: "110", label: "entrées scannées entre 13 h et 15 h"},
         ],
+        dayOf: "Les invités arrivent dès l'ouverture des portes. L'essentiel des entrées se fait en deux heures, entre 13 h et 15 h, avec un pic en début d'après-midi. Chaque invitation scannée est rattachée à sa liste, ce qui permet à la chaîne de savoir qui est venu au titre de quel partenariat.",
         services: ["invitations", "access-control"],
         solutions: ["controle-acces-qr-code"],
         eventStartDate: "2026-11-14T12:30:00+03:00",
@@ -264,6 +273,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "marche-des-amis",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/arrm-couverture-Fwlbx.webp",
+        coverAlt: "Affiche de la 10e Marche des Amis, Amis Raid Rando de Mayotte",
         client: "Amis Raid Rando de Mayotte",
         eventName: "Marche des Amis, 10e édition",
         sector: "Sport et associations",
@@ -286,6 +297,7 @@ export const caseStudies: CaseStudy[] = [
             {value: "162", label: "inscriptions payées en ligne"},
             {value: "174", label: "marcheurs contrôlés, soit 95 % des inscrits"},
         ],
+        dayOf: "Les contrôles commencent tôt le matin, au retrait des tee-shirts et au départ de la marche. Près de la moitié des participants sont contrôlés dans les deux premières heures. Neuf inscrits sur dix ont été vus au départ, et presque toutes les inscriptions ont été faites en ligne, avant le jour J.",
         services: ["registrations", "online-ticketing", "access-control"],
         solutions: ["controle-acces-qr-code", "emargement-numerique"],
         eventLocality: "Mamoudzou",
@@ -295,6 +307,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
         slug: "cci-mayotte-foire-de-l-industrie",
+        coverImage: "https://ticket.picha.fr/api/storage/event_cover/affiche-foire-industrie-2026-b1COE.webp",
+        coverAlt: "Affiche de la Foire de l'Industrie de Mayotte 2026, CCI Mayotte",
         client: "CCI Mayotte",
         eventName: "Foire de l'Industrie de Mayotte 2026",
         sector: "Institution",
