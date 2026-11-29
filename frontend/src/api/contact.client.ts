@@ -15,7 +15,7 @@ export interface Contact {
     email?: string | null;
     phone?: string | null;
     public_code: string;
-    source: 'ORDER' | 'ATTENDEE' | 'IMPORT' | 'MANUAL' | 'SMS_CAMPAIGN' | 'SMS_KEYWORD';
+    source: 'ORDER' | 'ATTENDEE' | 'IMPORT' | 'MANUAL' | 'SMS_CAMPAIGN' | 'SMS_KEYWORD' | 'LOYALTY_CARD';
     email_consent: boolean;
     email_consent_at?: string | null;
     email_consent_source?: 'CHECKOUT' | 'IMPORT' | 'MANUAL' | null;

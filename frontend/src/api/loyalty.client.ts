@@ -3,6 +3,7 @@ import {publicApi} from "./public-client.ts";
 import {
     GenericDataResponse,
     IdParam,
+    ContactLoyaltyCard,
     LoyaltyCard,
     LoyaltyProgram,
     LoyaltyProgramPublic,
@@ -23,6 +24,10 @@ export const loyaltyClient = {
     },
     upsertProgram: async (organizerId: IdParam, program: LoyaltyProgram) => {
         const response = await api.put<GenericDataResponse<LoyaltyProgram>>(`organizers/${organizerId}/loyalty-program`, program);
+        return response.data;
+    },
+    getContactCard: async (organizerId: IdParam, contactId: IdParam) => {
+        const response = await api.get<GenericDataResponse<ContactLoyaltyCard | null>>(`organizers/${organizerId}/contacts/${contactId}/loyalty-card`);
         return response.data;
     },
     stamp: async (organizerId: IdParam, code: string) => {

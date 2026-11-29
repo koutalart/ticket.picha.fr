@@ -9,6 +9,7 @@ import {LoadingMask} from "../../../../common/LoadingMask";
 import {useGetContact} from "../../../../../queries/useGetContact.ts";
 import {useGetContactTimeline} from "../../../../../queries/useGetContactTimeline.ts";
 import {useGetContactNotes} from "../../../../../queries/useGetContactNotes.ts";
+import {useGetContactLoyaltyCard} from "../../../../../queries/useGetContactLoyaltyCard.ts";
 import {useGetOrganizer} from "../../../../../queries/useGetOrganizer.ts";
 import {useCreateContactNote, useDeleteContactNote} from "../../../../../mutations/useContactNotes.ts";
 import {useAssignContactTag, useRemoveContactTag} from "../../../../../mutations/useContactTags.ts";
@@ -50,6 +51,7 @@ const ContactDetail = () => {
     const contactQuery = useGetContact(organizerId, contactId);
     const {data: timeline} = useGetContactTimeline(organizerId, contactId);
     const {data: notes} = useGetContactNotes(organizerId, contactId);
+    const {data: loyaltyCard} = useGetContactLoyaltyCard(organizerId, contactId);
     const createNote = useCreateContactNote();
     const deleteNote = useDeleteContactNote();
     const assignTag = useAssignContactTag();
@@ -172,6 +174,22 @@ const ContactDetail = () => {
                             <dd>{contact.orders_count}</dd>
                         </dl>
                     </Card>
+
+                    {loyaltyCard && (
+                        <Card>
+                            <div className={classes.sectionLabel}>{t`Loyalty card`}</div>
+                            <dl className={classes.details}>
+                                <dt>{t`Stamps`}</dt>
+                                <dd>{loyaltyCard.stamps} / {loyaltyCard.stamps_required}</dd>
+                                <dt>{t`Rewards earned`}</dt>
+                                <dd>{loyaltyCard.rewards_earned}</dd>
+                                <dt>{t`Last stamp`}</dt>
+                                <dd>{formatDay(loyaltyCard.last_stamped_at)}</dd>
+                                <dt>{t`In the phone`}</dt>
+                                <dd>{[loyaltyCard.in_apple_wallet ? 'Apple Wallet' : null, loyaltyCard.in_google_wallet ? 'Google Wallet' : null].filter(Boolean).join(', ') || t`not yet`}</dd>
+                            </dl>
+                        </Card>
+                    )}
 
                     <Card>
                         <div className={classes.sectionLabel}>{t`Tags`}</div>
