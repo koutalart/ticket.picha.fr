@@ -217,7 +217,7 @@ const Landing = () => {
             icon: IconUsersGroup,
             title: t`Associations and professional networks`,
             description: t`Festivals, workshops, award ceremonies.`,
-            example: caseStudyExample("somaroho"),
+            example: caseStudyExample("marche-des-amis"),
         },
         {
             icon: IconMicrophone2,
