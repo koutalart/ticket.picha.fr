@@ -12,5 +12,6 @@ class QrLinkVisitResultDTO extends BaseDataObject
         public string $destination_type,
         public ?string $redirect_url,
         public bool $recorded,
+        public ?int $event_id = null,
     ) {}
 }
