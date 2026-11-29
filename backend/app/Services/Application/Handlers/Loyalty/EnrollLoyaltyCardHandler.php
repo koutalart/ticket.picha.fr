@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace HiEvents\Services\Application\Handlers\Loyalty;
 
 use HiEvents\DomainObjects\LoyaltyCardDomainObject;
+use HiEvents\DomainObjects\LoyaltyProgramDomainObject;
 use HiEvents\Exceptions\LoyaltyCardException;
 use HiEvents\Exceptions\MissingPhoneCallingCodeException;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Helper\PhoneNormalizer;
+use HiEvents\Mail\Loyalty\LoyaltyCardMail;
 use HiEvents\Repository\Interfaces\LoyaltyCardRepositoryInterface;
 use HiEvents\Repository\Interfaces\LoyaltyProgramRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Loyalty\DTO\EnrollLoyaltyCardDTO;
 use HiEvents\Services\Domain\Loyalty\LoyaltyContactService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
+use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Support\Str;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -28,6 +32,8 @@ class EnrollLoyaltyCardHandler
         private readonly HtmlPurifierService $purifier,
         private readonly LoyaltyContactService $contactService,
         private readonly LoggerInterface $logger,
+        private readonly Mailer $mailer,
+        private readonly OrganizerRepositoryInterface $organizerRepository,
     ) {}
 
     /**
@@ -69,17 +75,44 @@ class EnrollLoyaltyCardHandler
                 ? $existing
                 : $this->cardRepository->updateFromArray($existing->getId(), $missing);
 
+            if ($email !== null && $card->getEmail() === $email) {
+                $this->sendCard($program, $card);
+            }
+
             return $this->linkContact($card, $dto->sms_consent);
         }
 
-        return $this->linkContact($this->cardRepository->create([
+        $card = $this->cardRepository->create([
             'loyalty_program_id' => $program->getId(),
             'organizer_id' => $dto->organizer_id,
             'public_id' => Str::random(32),
             'first_name' => $firstName,
             'email' => $email,
             'phone' => $phone,
-        ]), $dto->sms_consent);
+        ]);
+
+        if ($card->getEmail() !== null) {
+            $this->sendCard($program, $card);
+        }
+
+        return $this->linkContact($card, $dto->sms_consent);
+    }
+
+    private function sendCard(LoyaltyProgramDomainObject $program, LoyaltyCardDomainObject $card): void
+    {
+        try {
+            $organizerName = $this->organizerRepository->findById($program->getOrganizerId())->getName();
+
+            $this->mailer
+                ->to($card->getEmail())
+                ->locale('fr')
+                ->queue(new LoyaltyCardMail($program, $card, $organizerName));
+        } catch (Throwable $exception) {
+            $this->logger->error('Loyalty card e-mail failed', [
+                'loyalty_card_id' => $card->getId(),
+                'error' => $exception->getMessage(),
+            ]);
+        }
     }
 
     private function linkContact(LoyaltyCardDomainObject $card, bool $smsConsent): LoyaltyCardDomainObject

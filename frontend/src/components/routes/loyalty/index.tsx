@@ -4,13 +4,13 @@ import {useLoaderData, useParams} from "react-router";
 import {t} from "@lingui/macro";
 import {Alert, Button, Checkbox, Loader, Text, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
-import {IconBrandApple, IconBrandGoogle} from "@tabler/icons-react";
+import {IconBrandApple, IconBrandGoogle, IconDownload} from "@tabler/icons-react";
 import {useGetLoyaltyProgramPublic} from "../../../queries/useGetLoyaltyProgramPublic.ts";
 import {useEnrollLoyaltyCard} from "../../../mutations/useEnrollLoyaltyCard.ts";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {EnrollLoyaltyCardRequest} from "../../../api/loyalty.client.ts";
 import {LoyaltyCard} from "../../../types.ts";
-import {loyaltyApplePassUrl, loyaltyGooglePassUrl} from "../../../utilites/urlHelper.ts";
+import {loyaltyApplePassUrl, loyaltyGooglePassUrl, loyaltyQrImageUrl} from "../../../utilites/urlHelper.ts";
 import classes from "./LoyaltyCardPage.module.scss";
 
 interface LoyaltyLoaderData {
@@ -25,6 +25,7 @@ const LoyaltyCardPage = () => {
     const enrollMutation = useEnrollLoyaltyCard();
     const handleFormError = useFormErrorResponseHandler();
     const [card, setCard] = useState<LoyaltyCard | null>(null);
+    const [emailSent, setEmailSent] = useState(false);
 
     const form = useForm<EnrollLoyaltyCardRequest>({
         initialValues: {first_name: '', email: '', phone: '', sms_consent: false},
@@ -46,7 +47,10 @@ const LoyaltyCardPage = () => {
                 sms_consent: Boolean(values.phone?.trim()) && Boolean(values.sms_consent),
             },
         }, {
-            onSuccess: ({data}) => setCard(data),
+            onSuccess: ({data}) => {
+                setCard(data);
+                setEmailSent(Boolean(values.email?.trim()));
+            },
             onError: (error) => handleFormError(form, error),
         });
     };
@@ -117,7 +121,19 @@ const LoyaltyCardPage = () => {
                 <div className={classes.form}>
                     <Text fw={600} size="lg">{t`Your card is ready, ${card.first_name}`}</Text>
                     <Text size="sm" c="dimmed">
-                        {t`Add it to your phone, then show the QR code at the counter at each order.`}
+                        {t`Show this QR code at the counter at each order.`}
+                    </Text>
+                    <div className={classes.qr}>
+                        <img src={loyaltyQrImageUrl(card.public_id)} alt={t`Your loyalty card QR code`} width={240} height={240}/>
+                    </div>
+                    <Button component="a" href={loyaltyQrImageUrl(card.public_id, true)} size="lg" fullWidth
+                            variant="light" leftSection={<IconDownload size={20}/>}>
+                        {t`Download the QR code`}
+                    </Button>
+                    <Text size="sm" c="dimmed">
+                        {emailSent
+                            ? t`We also sent it to you by email. You can save the image in your photos.`
+                            : t`Save the image in your photos to have it at hand.`}
                     </Text>
                     {program.apple_enabled && (
                         <Button component="a" href={loyaltyApplePassUrl(card.public_id)} size="lg" fullWidth
@@ -130,11 +146,6 @@ const LoyaltyCardPage = () => {
                                 variant="outline" color="dark" leftSection={<IconBrandGoogle size={20}/>}>
                             {t`Save to Google Wallet`}
                         </Button>
-                    )}
-                    {!program.apple_enabled && !program.google_enabled && (
-                        <Alert color="yellow">
-                            {t`Your card is saved. Adding it to the phone will be available very soon.`}
-                        </Alert>
                     )}
                 </div>
             )}
