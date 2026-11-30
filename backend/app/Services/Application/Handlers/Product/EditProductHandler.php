@@ -13,6 +13,7 @@ use HiEvents\Events\CapacityChangedEvent;
 use HiEvents\Exceptions\CannotChangeProductTypeException;
 use HiEvents\Exceptions\InvalidProductUnlockRuleException;
 use HiEvents\Helper\DateHelper;
+use HiEvents\Helper\RefundProtectionTitleDetector;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
@@ -111,6 +112,8 @@ class EditProductHandler
             $productsData->event_id,
         );
 
+        $isRefundProtection = RefundProtectionTitleDetector::resolve($productsData->title, $productsData->is_refund_protection);
+
         $this->productRepository->updateWhere(
             attributes: [
                 'title' => $productsData->title,
@@ -134,7 +137,7 @@ class EditProductHandler
                 'is_visible_at_box_office' => $productsData->is_visible_at_box_office ?? true,
                 ...($productsData->is_sales_paused !== null ? ['is_sales_paused' => $productsData->is_sales_paused] : []),
                 ...($productsData->is_required !== null ? ['is_required' => $productsData->is_required] : []),
-                ...($productsData->is_refund_protection !== null ? ['is_refund_protection' => $productsData->is_refund_protection] : []),
+                ...($isRefundProtection !== null ? ['is_refund_protection' => $isRefundProtection] : []),
                 ...($productsData->required_quantity_mode !== null ? ['required_quantity_mode' => $productsData->required_quantity_mode] : []),
                 'product_type' => $productsData->product_type->name,
                 'product_category_id' => $productCategory->getId(),
