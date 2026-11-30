@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\Generated\ProductPriceDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Exceptions\InvalidProductUnlockRuleException;
+use HiEvents\Helper\RefundProtectionTitleDetector;
 use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
 use HiEvents\Services\Domain\CheckInList\DefaultCheckInListService;
 use HiEvents\Services\Domain\Product\CreateProductService;
@@ -87,7 +88,7 @@ class CreateProductHandler
                 ->setIsVisibleAtBoxOffice($productsData->is_visible_at_box_office ?? true)
                 ->setIsSalesPaused($productsData->is_sales_paused ?? ($productsData->is_hidden && ($productsData->is_visible_at_box_office ?? true)))
                 ->setIsRequired($productsData->is_required ?? false)
-                ->setIsRefundProtection($productsData->is_refund_protection ?? false)
+                ->setIsRefundProtection(RefundProtectionTitleDetector::resolve($productsData->title, $productsData->is_refund_protection) ?? false)
                 ->setRequiredQuantityMode($productsData->required_quantity_mode ?? RequiredQuantityMode::PER_ORDER->name)
                 ->setIsHighlighted($productsData->is_highlighted ?? false)
                 ->setHighlightMessage($productsData->highlight_message)
