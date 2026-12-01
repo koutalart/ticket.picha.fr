@@ -29,7 +29,8 @@ export type ConfigKeys =
     | 'VITE_SHOP_URL'
     | 'VITE_LANDING_VIDEO_URL'
     | 'VITE_LANDING_VIDEO_POSTER'
-    | 'VITE_FACEBOOK_APP_ID';
+    | 'VITE_FACEBOOK_APP_ID'
+    | 'VITE_SENTRY_DSN';
 
 export enum StripePlatform {
     Canada = 'ca',
