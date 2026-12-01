@@ -28,6 +28,7 @@ export const clientBuildEnv: Partial<Record<ConfigKeys, string>> = {
     'VITE_SHOP_URL': import.meta.env.VITE_SHOP_URL,
     'VITE_LANDING_VIDEO_URL': import.meta.env.VITE_LANDING_VIDEO_URL,
     'VITE_LANDING_VIDEO_POSTER': import.meta.env.VITE_LANDING_VIDEO_POSTER,
+    'VITE_SENTRY_DSN': import.meta.env.VITE_SENTRY_DSN,
 }
 
 export const getConfig = (key: ConfigKeys, fallback?: string): string | undefined => {

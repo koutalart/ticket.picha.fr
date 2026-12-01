@@ -13,6 +13,7 @@ import {
 } from "./locales.ts";
 import {resolveCustomerAddressForm} from "./utilites/customerAddressForm.ts";
 import {setupScrollManagement} from "./utilites/scrollManagement.ts";
+import {getConfig} from "./utilites/config.ts";
 
 declare global {
     interface Window {
@@ -70,4 +71,21 @@ async function initClientApp() {
     );
 }
 
-initClientApp();
+function initErrorReporting() {
+    const dsn = getConfig("VITE_SENTRY_DSN");
+    if (!dsn) {
+        return;
+    }
+    import("@sentry/react").then((Sentry) => {
+        Sentry.init({
+            dsn,
+            environment: "production",
+            sampleRate: 1,
+            tracesSampleRate: 0,
+            sendDefaultPii: false,
+            ignoreErrors: ["ResizeObserver loop", "Non-Error promise rejection captured", "Load failed", "Failed to fetch"],
+        });
+    }).catch(() => undefined);
+}
+
+initClientApp().finally(initErrorReporting);
