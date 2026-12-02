@@ -7,12 +7,14 @@ use HiEvents\DomainObjects\EventDailyStatisticDomainObject;
 use HiEvents\DomainObjects\EventStatisticDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\PromoCodeRepositoryInterface;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsIncrementService;
+use HiEvents\Services\Domain\EventStatistics\ProductsSoldCounter;
 use HiEvents\Services\Domain\Order\DTO\OrderOrganizerShareDTO;
 use HiEvents\Services\Domain\Order\OrderOrganizerShareService;
 use HiEvents\Services\Infrastructure\Utlitiy\Retry\Retrier;
@@ -71,6 +73,11 @@ class EventStatisticsTicketCountTest extends TestCase
 
         $productRepository = Mockery::mock(ProductRepositoryInterface::class);
         $productRepository->shouldReceive('increment');
+        $productRepository->shouldReceive('findWhereIn')->andReturn(new Collection([
+            (new ProductDomainObject)->setId(101)->setIsRefundProtection(false),
+            (new ProductDomainObject)->setId(102)->setIsRefundProtection(true),
+            (new ProductDomainObject)->setId(103)->setIsRefundProtection(false),
+        ]));
 
         $databaseManager = Mockery::mock(DatabaseManager::class);
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn ($callback) => $callback());
@@ -97,6 +104,7 @@ class EventStatisticsTicketCountTest extends TestCase
             new NullLogger,
             $retrier,
             $shareService,
+            new ProductsSoldCounter($productRepository),
         ))->incrementForOrder($order);
     }
 
@@ -109,7 +117,8 @@ class EventStatisticsTicketCountTest extends TestCase
 
         $this->assertSame(1, $this->createdAggregate['attendees_registered']);
         $this->assertSame(1, $this->createdDaily['attendees_registered']);
-        $this->assertSame(2, $this->createdAggregate['products_sold']);
+        $this->assertSame(1, $this->createdAggregate['products_sold']);
+        $this->assertSame(1, $this->createdDaily['products_sold']);
         $this->assertSame(20.00, $this->createdAggregate['sales_total_organizer']);
     }
 
@@ -123,5 +132,6 @@ class EventStatisticsTicketCountTest extends TestCase
 
         $this->assertSame(5, $this->createdAggregate['attendees_registered']);
         $this->assertSame(5, $this->createdDaily['attendees_registered']);
+        $this->assertSame(5, $this->createdAggregate['products_sold']);
     }
 }

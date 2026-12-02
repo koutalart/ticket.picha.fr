@@ -30,6 +30,7 @@ class EventStatisticsCancellationService
         private readonly LoggerInterface                        $logger,
         private readonly DatabaseManager                        $databaseManager,
         private readonly Retrier                                $retrier,
+        private readonly ProductsSoldCounter                    $productsSoldCounter,
     )
     {
     }
@@ -155,8 +156,7 @@ class EventStatisticsCancellationService
 
         // Products sold should be the full order quantities - products don't get "uncancelled"
         // when individual attendees are cancelled, only when the entire order is cancelled
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+        $productsSold = $this->productsSoldCounter->count($order->getOrderItems());
 
         // Attendees registered should only be the currently active attendees
         // to avoid over-decrementing when some attendees were already cancelled individually

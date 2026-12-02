@@ -9,5 +9,5 @@ use HiEvents\DomainObjects\EventStatisticDomainObject;
  */
 interface EventStatisticRepositoryInterface extends RepositoryInterface
 {
-
+    public function recountProductsSold(int $eventId): int;
 }

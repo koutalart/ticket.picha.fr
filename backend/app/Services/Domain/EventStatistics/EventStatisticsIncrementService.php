@@ -33,6 +33,7 @@ class EventStatisticsIncrementService
         private readonly LoggerInterface                        $logger,
         private readonly Retrier                                $retrier,
         private readonly OrderOrganizerShareService             $organizerShareService,
+        private readonly ProductsSoldCounter                    $productsSoldCounter,
     )
     {
     }
@@ -52,10 +53,11 @@ class EventStatisticsIncrementService
         $this->retrier->retry(
             callableAction: function () use ($order): void {
                 $organizerSales = $this->organizerShareService->getShare($order)->organizerSales;
+                $productsSold = $this->productsSoldCounter->count($order->getOrderItems());
 
-                $this->databaseManager->transaction(function () use ($order, $organizerSales): void {
-                    $this->incrementAggregateStatistics($order, $organizerSales);
-                    $this->incrementDailyStatistics($order, $organizerSales);
+                $this->databaseManager->transaction(function () use ($order, $organizerSales, $productsSold): void {
+                    $this->incrementAggregateStatistics($order, $organizerSales, $productsSold);
+                    $this->incrementDailyStatistics($order, $organizerSales, $productsSold);
                     $this->incrementPromoCodeUsage($order);
                     $this->incrementProductStatistics($order);
                 });
@@ -81,14 +83,11 @@ class EventStatisticsIncrementService
      *
      * @throws EventStatisticsVersionMismatchException
      */
-    private function incrementAggregateStatistics(OrderDomainObject $order, float $organizerSales): void
+    private function incrementAggregateStatistics(OrderDomainObject $order, float $organizerSales, int $productsSold): void
     {
         $eventStatistics = $this->eventStatisticsRepository->findFirstWhere([
             'event_id' => $order->getEventId(),
         ]);
-
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
 
         $attendeesRegistered = $order->getTicketOrderItems()
             ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
@@ -164,7 +163,7 @@ class EventStatisticsIncrementService
      *
      * @throws EventStatisticsVersionMismatchException
      */
-    private function incrementDailyStatistics(OrderDomainObject $order, float $organizerSales): void
+    private function incrementDailyStatistics(OrderDomainObject $order, float $organizerSales, int $productsSold): void
     {
         $orderDate = (new Carbon($order->getCreatedAt()))->format('Y-m-d');
 
@@ -172,9 +171,6 @@ class EventStatisticsIncrementService
             'event_id' => $order->getEventId(),
             'date' => $orderDate,
         ]);
-
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
 
         $attendeesRegistered = $order->getTicketOrderItems()
             ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
@@ -263,7 +259,7 @@ class EventStatisticsIncrementService
             column: PromoCodeDomainObjectAbstract::ORDER_USAGE_COUNT,
         );
 
-        $attendeeCount = $order->getOrderItems()
+        $attendeeCount = $order->getTicketOrderItems()
             ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
 
         if ($attendeeCount > 0) {

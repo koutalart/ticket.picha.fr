@@ -379,6 +379,7 @@ class RefundProtectionPlatformRevenueTest extends TestCase
             $logger,
             $retrier,
             new OrderOrganizerShareService($productRepository, $orderRepository),
+            new \HiEvents\Services\Domain\EventStatistics\ProductsSoldCounter($productRepository),
         ))->incrementForOrder($order);
 
         foreach (['aggregate', 'daily'] as $level) {
