@@ -12,7 +12,9 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsCancellationService;
+use HiEvents\Services\Domain\EventStatistics\ProductsSoldCounter;
 use HiEvents\Services\Infrastructure\Utlitiy\Retry\Retrier;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Collection;
@@ -44,6 +46,9 @@ class EventStatisticsCancellationServiceTest extends TestCase
         $this->logger = Mockery::mock(LoggerInterface::class);
         $this->retrier = Mockery::mock(Retrier::class);
 
+        $productRepository = Mockery::mock(ProductRepositoryInterface::class);
+        $productRepository->shouldReceive('findWhereIn')->andReturn(new Collection());
+
         $this->service = new EventStatisticsCancellationService(
             $this->eventStatisticsRepository,
             $this->eventDailyStatisticRepository,
@@ -51,7 +56,8 @@ class EventStatisticsCancellationServiceTest extends TestCase
             $this->orderRepository,
             $this->logger,
             $this->databaseManager,
-            $this->retrier
+            $this->retrier,
+            new ProductsSoldCounter($productRepository),
         );
     }
 
@@ -64,9 +70,11 @@ class EventStatisticsCancellationServiceTest extends TestCase
         // Create mock order items
         $ticketOrderItem1 = Mockery::mock(OrderItemDomainObject::class);
         $ticketOrderItem1->shouldReceive('getQuantity')->andReturn(2);
+        $ticketOrderItem1->shouldReceive('getProductId')->andReturn(1);
 
         $ticketOrderItem2 = Mockery::mock(OrderItemDomainObject::class);
         $ticketOrderItem2->shouldReceive('getQuantity')->andReturn(1);
+        $ticketOrderItem2->shouldReceive('getProductId')->andReturn(2);
 
         $orderItems = new Collection([$ticketOrderItem1, $ticketOrderItem2]);
         $ticketOrderItems = new Collection([$ticketOrderItem1, $ticketOrderItem2]);

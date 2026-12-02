@@ -14,6 +14,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\PromoCodeRepositoryInterface;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsIncrementService;
+use HiEvents\Services\Domain\EventStatistics\ProductsSoldCounter;
 use HiEvents\Services\Domain\Order\DTO\OrderOrganizerShareDTO;
 use HiEvents\Services\Domain\Order\OrderOrganizerShareService;
 use HiEvents\Services\Infrastructure\Utlitiy\Retry\Retrier;
@@ -51,6 +52,8 @@ class EventStatisticsIncrementServiceTest extends TestCase
         $this->retrier = Mockery::mock(Retrier::class);
         $this->organizerShareService = Mockery::mock(OrderOrganizerShareService::class);
 
+        $this->productRepository->shouldReceive('findWhereIn')->andReturn(new Collection())->byDefault();
+
         $this->service = new EventStatisticsIncrementService(
             $this->promoCodeRepository,
             $this->productRepository,
@@ -61,6 +64,7 @@ class EventStatisticsIncrementServiceTest extends TestCase
             $this->logger,
             $this->retrier,
             $this->organizerShareService,
+            new ProductsSoldCounter($this->productRepository),
         );
     }
 
