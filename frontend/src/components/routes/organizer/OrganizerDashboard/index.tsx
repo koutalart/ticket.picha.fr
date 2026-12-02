@@ -108,7 +108,7 @@ export const OrganizerDashboard = () => {
             value: stats ? formatCurrency(stats.total_organizer_sales ?? stats.total_gross_sales, currency) : null,
             hint: awaitingPayment > 0 ? t`+ ${formatCurrency(awaitingPayment, currency)} awaiting payment collection` : null,
         },
-        {label: t`Tickets sold`, value: stats ? formatNumber(stats.total_products_sold) : null},
+        {label: t`Tickets sold`, value: stats ? formatNumber(stats.total_attendees_registered) : null},
         {label: t`Orders`, value: stats ? formatNumber(stats.total_orders) : null},
     ];
 
