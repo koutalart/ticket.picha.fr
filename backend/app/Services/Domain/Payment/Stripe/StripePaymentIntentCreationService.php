@@ -4,6 +4,7 @@ namespace HiEvents\Services\Domain\Payment\Stripe;
 
 use HiEvents\DomainObjects\StripeCustomerDomainObject;
 use HiEvents\Exceptions\Stripe\CreatePaymentIntentFailedException;
+use HiEvents\Helper\KioskSentinelEmail;
 use HiEvents\Repository\Interfaces\StripeCustomerRepositoryInterface;
 use HiEvents\Services\Domain\Order\DTO\ApplicationFeeValuesDTO;
 use HiEvents\Services\Domain\Order\OrderApplicationFeeCalculationService;
@@ -112,7 +113,9 @@ class StripePaymentIntentCreationService
             $paymentIntent = $stripeClient->paymentIntents->create([
                 'amount' => $paymentIntentDTO->amount->toMinorUnit(),
                 'currency' => $paymentIntentDTO->currencyCode,
-                'customer' => $this->upsertStripeCustomerWithClient($stripeClient, $paymentIntentDTO)->getStripeCustomerId(),
+                ...(KioskSentinelEmail::isKioskSentinelEmail($paymentIntentDTO->order->getEmail())
+                    ? []
+                    : ['customer' => $this->upsertStripeCustomerWithClient($stripeClient, $paymentIntentDTO)->getStripeCustomerId()]),
                 'metadata' => $this->getPaymentIntentMetadata($paymentIntentDTO, $applicationFee, $platformBalanceWithheld),
                 'automatic_payment_methods' => [
                     'enabled' => true,

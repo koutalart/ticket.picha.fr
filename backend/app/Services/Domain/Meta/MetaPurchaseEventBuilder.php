@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
+use HiEvents\Helper\KioskSentinelEmail;
 
 class MetaPurchaseEventBuilder
 {
@@ -47,7 +48,7 @@ class MetaPurchaseEventBuilder
     private function buildUserData(OrderDomainObject $order, array $context, ?string $phone): array
     {
         return array_filter([
-            'em' => $this->wrap($this->hasher->email($order->getEmail())),
+            'em' => KioskSentinelEmail::isKioskSentinelEmail($order->getEmail()) ? null : $this->wrap($this->hasher->email($order->getEmail())),
             'ph' => $this->wrap($this->hasher->phone($phone)),
             'fn' => $this->wrap($this->hasher->name($order->getFirstName())),
             'ln' => $this->wrap($this->hasher->name($order->getLastName())),

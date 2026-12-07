@@ -25,6 +25,7 @@ import {useQueryClient} from "@tanstack/react-query";
 
 import {useGetOrderPublic, GET_ORDER_PUBLIC_QUERY_KEY} from "../../../../queries/useGetOrderPublic.ts";
 import {confirmOrderOnDevice} from "../../../../utilites/checkoutMemory.ts";
+import {displayAttendeeEmail} from "../../../../utilites/isKioskSentinelEmail.ts";
 import {eventCheckoutPath} from "../../../../utilites/urlHelper.ts";
 import {dateToBrowserTz} from "../../../../utilites/dates.ts";
 import {formatAddress} from "../../../../utilites/addressUtilities.ts";
@@ -204,10 +205,21 @@ const FullscreenWelcomeHeader = ({order, event, heroTitle, heroSubtitle, fontFam
         {heroSubtitle?.trim() && <div className={classes.fullscreenWelcomeSubtitle}>{heroSubtitle}</div>}
         <div className={classes.fullscreenWelcomeDate}><EventDateRange event={event}/></div>
         <div className={classes.fullscreenWelcomeEmail}>
-            {t`Confirmation sent to`} <strong>{order.email}</strong>
+            <ConfirmationTarget order={order}/>
         </div>
     </div>
     );
+};
+
+/**
+ * Where the buyer's tickets went: their e-mail, or their phone by SMS when they left no e-mail.
+ */
+const ConfirmationTarget = ({order}: { order: Order }) => {
+    const email = displayAttendeeEmail(order.email);
+    if (!email && order.phone) {
+        return <>{t`Tickets sent by SMS to`} <strong>{order.phone}</strong></>;
+    }
+    return <>{t`Confirmation sent to`} <strong>{email ?? order.email}</strong></>;
 };
 
 const WelcomeHeader = ({order, event, allowSelfEdit}: { order: Order; event: Event; allowSelfEdit: boolean }) => {
@@ -248,7 +260,7 @@ const WelcomeHeader = ({order, event, allowSelfEdit}: { order: Order; event: Eve
             <div className={classes.welcomeMessage}>{message}</div>
             {isCompleted && (
                 <div className={classes.confirmationText}>
-                    {t`Confirmation sent to`} <strong>{order.email}</strong>
+                    <ConfirmationTarget order={order}/>
                 </div>
             )}
             {isCompleted && allowSelfEdit && (
@@ -256,7 +268,7 @@ const WelcomeHeader = ({order, event, allowSelfEdit}: { order: Order; event: Eve
                     {t`Bookmark this page to manage your order anytime.`}
                 </div>
             )}
-            {isCancelled && (
+            {isCancelled && !!displayAttendeeEmail(order.email) && (
                 <div className={classes.confirmationText}>
                     {t`A cancellation notice has been sent to`} <strong>{order.email}</strong>
                 </div>
@@ -301,7 +313,7 @@ const OrderDetails = ({
                 label={t`Order Reference`}
                 value={order.public_id}
             />
-            <DetailItem
+            {displayAttendeeEmail(order.email) && <DetailItem
                 icon={IconMail}
                 label={t`Email`}
                 value={
@@ -316,7 +328,7 @@ const OrderDetails = ({
                         )}
                     </Group>
                 }
-            />
+            />}
             <DetailItem
                 icon={IconCalendar}
                 label={t`Order Date`}

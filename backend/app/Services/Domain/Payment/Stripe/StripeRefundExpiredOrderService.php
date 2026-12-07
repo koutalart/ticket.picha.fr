@@ -11,6 +11,7 @@ use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\StripePaymentDomainObject;
 use HiEvents\Exceptions\Stripe\StripeClientConfigurationException;
+use HiEvents\Helper\KioskSentinelEmail;
 use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\Order\OrderOrganizerShareService;
 use HiEvents\Mail\Order\PaymentSuccessButOrderExpiredMail;
@@ -78,15 +79,17 @@ readonly class StripeRefundExpiredOrderService
             );
         }
 
-        $this->mailer
-            ->to($order->getEmail())
-            ->locale($this->customerLocaleResolver->forEvent($event))
-            ->send(new PaymentSuccessButOrderExpiredMail(
-                order: $order,
-                event: $event,
-                eventSettings: $event->getEventSettings(),
-                organizer: $event->getOrganizer(),
-            ));
+        if (! KioskSentinelEmail::isKioskSentinelEmail($order->getEmail())) {
+            $this->mailer
+                ->to($order->getEmail())
+                ->locale($this->customerLocaleResolver->forEvent($event))
+                ->send(new PaymentSuccessButOrderExpiredMail(
+                    order: $order,
+                    event: $event,
+                    eventSettings: $event->getEventSettings(),
+                    organizer: $event->getOrganizer(),
+                ));
+        }
 
         $this->logger->info('Refunded expired order', [
             'order_id' => $order->getId(),

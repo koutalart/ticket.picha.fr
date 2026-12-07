@@ -527,6 +527,61 @@ class CompleteOrderHandlerTest extends TestCase
         $this->assertTrue(true);
     }
 
+    public function testBuyerWithoutEmailGetsANoMailAddressAndTheirPhoneOnTheirTickets(): void
+    {
+        $this->prepareSimpleOrder();
+        $this->orderRepository->shouldReceive('updateFromArray')
+            ->once()
+            ->withArgs(fn($id, array $attributes) => $attributes['email'] === 'sms.o1@no-mail.picha.invalid'
+                && $attributes['phone'] === '+262639123456')
+            ->andReturn($this->createMockOrder()->setEmail('sms.o1@no-mail.picha.invalid')->setPhone('+262639123456'));
+        $this->attendeeRepository->shouldReceive('insert')
+            ->once()
+            ->withArgs(fn(array $inserts) => $inserts[0]['email'] === 'sms.o1@no-mail.picha.invalid'
+                && $inserts[0]['phone'] === '+262639123456'
+                && $inserts[1]['email'] === 'lea@example.com'
+                && $inserts[1]['phone'] === null)
+            ->andReturn(true);
+
+        $order = $this->createMockOrder();
+        $order->getOrderItems()->first()->setQuantity(2);
+        $this->orderRepository->shouldReceive('findByShortId')->with('NOMAIL')->andReturn($order);
+
+        $this->completeOrderHandler->handle('NOMAIL', new CompleteOrderDTO(
+            order: new CompleteOrderOrderDTO(first_name: 'Jo', last_name: 'K', email: null, questions: null, phone: '0639 12 34 56'),
+            products: new Collection([
+                new CompleteOrderProductDataDTO(product_price_id: 1, first_name: 'Jo', last_name: 'K', email: null),
+                new CompleteOrderProductDataDTO(product_price_id: 1, first_name: 'Lea', last_name: 'M', email: 'lea@example.com'),
+            ]),
+            event_id: 1,
+        ));
+
+        $this->assertTrue(true);
+    }
+
+    public function testBuyerWithEmailKeepsTicketsWithoutPhoneFallback(): void
+    {
+        $this->prepareSimpleOrder();
+        $this->orderRepository->shouldReceive('updateFromArray')
+            ->once()
+            ->withArgs(fn($id, array $attributes) => $attributes['email'] === 'jo@example.com')
+            ->andReturn($this->createMockOrder()->setEmail('jo@example.com')->setPhone('+262639123456'));
+        $this->attendeeRepository->shouldReceive('insert')
+            ->once()
+            ->withArgs(fn(array $inserts) => $inserts[0]['email'] === 'jo@example.com' && $inserts[0]['phone'] === null)
+            ->andReturn(true);
+
+        $this->completeOrderHandler->handle('ABC123', new CompleteOrderDTO(
+            order: new CompleteOrderOrderDTO(first_name: 'Jo', last_name: '', email: 'jo@example.com', questions: null, phone: '0639123456'),
+            products: new Collection([
+                new CompleteOrderProductDataDTO(product_price_id: 1, first_name: 'Jo', last_name: null, email: null),
+            ]),
+            event_id: 1,
+        ));
+
+        $this->assertTrue(true);
+    }
+
     private function prepareSimpleOrder(): void
     {
         $this->orderRepository->shouldReceive('findByShortId')->with('ABC123')->andReturn($this->createMockOrder());

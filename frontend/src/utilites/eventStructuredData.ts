@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import {Event, Product, ProductPrice, SCHEMA_EVENT_TYPES, SchemaEventType} from "../types.ts";
-import {withIncludedRefundProtection} from "./refundProtection.ts";
+import {getFeesIncludedPrice} from "./refundProtection.ts";
 import {getOrganizerSocialProfiles} from "./organizerSocialLinks.ts";
 import {isEventEnded} from "./eventEnded.ts";
 import {joinAddressParts} from "./addressUtilities.ts";
@@ -70,13 +70,13 @@ export const isEventFullyPaid = (event: Event): boolean => {
 };
 
 /**
- * Lowest entry price paid by the buyer (mandatory protection included), ignoring sold out prices
+ * Lowest entry price paid by the buyer (mandatory fees and protection included), ignoring sold out prices
  * while others remain on sale, or null.
  */
 export const getLowestOfferPrice = (event: Event): number | null => {
     const prices = getOfferProducts(event)
         .flatMap(product => (product.prices || []).map(price => ({
-            amount: withIncludedRefundProtection(Number(price.price), price),
+            amount: getFeesIncludedPrice(Number(price.price), price),
             soldOut: !!(price.is_sold_out || product.is_sold_out),
         })))
         .filter(price => Number.isFinite(price.amount) && price.amount > 0);
@@ -154,7 +154,7 @@ const buildOffers = (event: Event, eventUrl: string): JsonLd[] =>
     getOfferProducts(event).flatMap(product => {
         const prices = product.prices?.length ? product.prices : [undefined];
         return prices.map(price => {
-            const amount = withIncludedRefundProtection(Number(price?.price ?? 0), price);
+            const amount = getFeesIncludedPrice(Number(price?.price ?? 0), price);
             return compact({
                 "@type": "Offer",
                 name: stripEmojis(price?.label ? `${product.title} ${price.label}` : product.title) || undefined,

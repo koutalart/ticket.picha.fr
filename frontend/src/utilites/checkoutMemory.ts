@@ -45,6 +45,7 @@ export interface CheckoutDraft {
         first_name: string;
         last_name: string;
         email: string;
+        phone?: string;
         opted_into_marketing: boolean;
         questions: DraftAnswer[];
     };
@@ -127,6 +128,7 @@ export const readCheckoutDraft = (eventId: IdParam): CheckoutDraft | null => {
             first_name: asString(stored.order.first_name),
             last_name: asString(stored.order.last_name),
             email: asString(stored.order.email),
+            phone: asString(stored.order.phone, 40),
             opted_into_marketing: !!stored.order.opted_into_marketing,
             questions: Array.isArray(stored.order.questions) ? stored.order.questions : [],
         },

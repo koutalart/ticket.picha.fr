@@ -8,6 +8,7 @@ import {isLightColor} from "@mantine/core";
 import {formatCurrency} from "../../../../utilites/currency.ts";
 import {eventHomepagePath, eventHomepageUrl} from "../../../../utilites/urlHelper.ts";
 import {getProductsFromEvent} from "../../../../utilites/helpers.ts";
+import {getFeesIncludedPrice} from "../../../../utilites/refundProtection.ts";
 import {ShareComponent} from "../../../common/ShareIcon";
 import dayjs from "dayjs";
 import {IconCalendar, IconClock, IconMapPin, IconTicket, IconWifi} from '@tabler/icons-react';
@@ -56,7 +57,7 @@ export const EventCard: React.FC<EventCardProps> = ({event, primaryColor = '#8b5
     products.forEach(product => {
         if (product.prices && product.prices.length > 0) {
             product.prices.forEach(price => {
-                const priceValue = price.price || 0;
+                const priceValue = getFeesIncludedPrice(Number(price.price) || 0, price);
                 if (lowestPrice === null || priceValue < lowestPrice) {
                     lowestPrice = priceValue;
                 }

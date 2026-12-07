@@ -86,7 +86,7 @@ class CompleteOrderValidator extends BaseValidator
             'order.last_name' => ['nullable', 'string', 'max:40'],
             'order.questions' => (new OrderQuestionRule($orderQuestions, $products))
                 ->setUploadedFiles($uploadedFiles),
-            'order.email' => 'required|email',
+            'order.email' => ['nullable', 'email', 'required_without:order.phone'],
             'order.email_confirmation' => 'nullable|email|same:order.email',
             'order.phone' => [
                 ...($this->hasPhoneQuestion($orderQuestions) ? ['nullable'] : ['sometimes', 'required']),
@@ -136,6 +136,7 @@ class CompleteOrderValidator extends BaseValidator
             'order.last_name.max' => 'Last name must be under 40 characters',
             'order.first_name.required' => __('First name is required'),
             'order.email' => __('A valid email is required'),
+            'order.email.required_without' => __('Enter your mobile phone number or your e-mail address'),
             'order.phone.required' => __('Mobile phone is required'),
             'order.email_confirmation.same' => __('Email addresses do not match'),
             'order.address.address_line_1.required' => __('Address line 1 is required'),

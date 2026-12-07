@@ -178,19 +178,25 @@ class OrderItemProcessingService
         ];
     }
 
+    /**
+     * The fee of one place, rounded, times the quantity: the order charges exactly the fees-included unit price
+     * shown in the ticket list (ProductFilterService computes the same unit fee with a quantity of 1).
+     */
     private function calculatePlatformFee(float $total, int $quantity, string $currency): float
     {
-        if ($this->accountConfiguration === null || $this->eventSettings === null) {
+        if ($this->accountConfiguration === null || $this->eventSettings === null || $quantity <= 0) {
             return 0.0;
         }
 
-        return $this->platformFeeService->calculatePlatformFee(
+        $unitFee = $this->platformFeeService->calculatePlatformFee(
             $this->accountConfiguration,
             $this->eventSettings,
-            $total,
-            $quantity,
+            $total / $quantity,
+            1,
             $currency,
         );
+
+        return Currency::round($unitFee * $quantity);
     }
 
     private function addPlatformFeeToRollup(array $rollUp, float $platformFee): array

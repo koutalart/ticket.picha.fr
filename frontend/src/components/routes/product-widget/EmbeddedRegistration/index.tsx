@@ -1,5 +1,5 @@
 import {FormEvent, KeyboardEvent, ReactNode, RefObject, useEffect, useMemo, useRef, useState} from "react";
-import {t, Trans} from "@lingui/macro";
+import {t} from "@lingui/macro";
 import {useNavigate} from "react-router";
 import {useMutation, useQuery} from "@tanstack/react-query";
 import {useForm} from "@mantine/form";
@@ -78,8 +78,8 @@ import {getOrderTrackingContext, getQrLinkCode} from "../../../../utilites/qrAtt
 import {addQueryStringToUrl, removeQueryStringFromUrl} from "../../../../utilites/helpers.ts";
 import {eventCheckoutPath} from "../../../../utilites/urlHelper.ts";
 import {AnalyticsEvents, trackEvent} from "../../../../utilites/analytics.ts";
-import {getPrivacyPolicyUrl, getTermsOfSaleUrl} from "../../../../utilites/branding.ts";
 import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
+import {CheckoutLegalNotice} from "../../../common/CheckoutLegalNotice";
 import {SaleCountdown} from "./SaleCountdown.tsx";
 import {useGetServerClockOffset} from "../../../../queries/useGetServerClockOffset.ts";
 import {millisecondsUntil} from "../../../../utilites/serverClock.ts";
@@ -97,6 +97,8 @@ dayjs.extend(utc);
 type StepKind = 'selection' | 'name' | 'questions' | 'participants' | 'contact';
 
 const LEGACY_CONTACT_STEP_IDS = ['email', 'phone', 'summary', 'confirm'];
+
+const CONTACT_STEP_ID = 'contact';
 
 interface Step {
     id: string;
@@ -135,12 +137,12 @@ interface RegistrationFormValues {
         last_name: string;
         email: string;
         email_confirmation: string;
+        phone: string;
         questions: QuestionAnswerValue[];
         opted_into_marketing: boolean;
     };
     products: ParticipantValue[];
     delivery: DeliveryChannels;
-    terms_accepted: boolean;
 }
 
 interface EmbeddedRegistrationProps {
@@ -300,12 +302,12 @@ export const EmbeddedRegistration = ({
                 last_name: '',
                 email: '',
                 email_confirmation: '',
+                phone: '',
                 questions: [],
                 opted_into_marketing: false,
             },
             products: [{key: 'participant-buyer', first_name: '', last_name: '', birth_date: '', questions: []}],
             delivery: {email: true, phone: false},
-            terms_accepted: false,
         },
     });
 
@@ -383,8 +385,6 @@ export const EmbeddedRegistration = ({
     ];
     const isProtectionAdded = SHOW_PROTECTION_AND_TOTAL_ON_CONTACT_STEP && protectionOptIn && optionalProtectionQuantity > 0;
     const totals = computeCheckoutTotals([...checkoutItems, ...protectionItems]);
-    const totalWithoutFees = Math.round((totals.total - totals.fees) * 100) / 100;
-    const hasServiceFees = checkoutLines.some(line => Number(line.price.fee_total) > 0);
     const ticketSignature = selectedTicketItems.map(item => `${item.key}x${item.quantity}`).join(',');
     const formatAmount = (amount: number) => formatCurrency(amount, currency);
 
@@ -510,6 +510,7 @@ export const EmbeddedRegistration = ({
                     first_name: pick(draft.order.first_name, profile?.first_name),
                     last_name: pick(draft.order.last_name, profile?.last_name),
                     email: pick(draft.order.email, profile?.email),
+                    phone: pick(draft.order.phone, profile?.phone),
                     opted_into_marketing: draft.order.opted_into_marketing,
                     questions: questionsQuery.isFetched ? alignOrderAnswers(draftAnswers) : draftAnswers,
                 },
@@ -526,7 +527,7 @@ export const EmbeddedRegistration = ({
                     }))
                     : previous.products,
             });
-            setRestoreStepId(LEGACY_CONTACT_STEP_IDS.includes(draft.stepId) ? 'contact' : (draft.stepId || null));
+            setRestoreStepId(LEGACY_CONTACT_STEP_IDS.includes(draft.stepId) ? CONTACT_STEP_ID : (draft.stepId || null));
             if (draft.awaitingPayment) {
                 const pending = draft.awaitingPayment;
                 setAwaitingPayment(pending);
@@ -559,6 +560,7 @@ export const EmbeddedRegistration = ({
                     first_name: pick(previous.order.first_name, profile.first_name),
                     last_name: pick(previous.order.last_name, profile.last_name),
                     email: pick(previous.order.email, profile.email),
+                    phone: pick(previous.order.phone, profile.phone),
                 },
             });
         }
@@ -571,10 +573,22 @@ export const EmbeddedRegistration = ({
         : !isSinglePersonRegistration || isAgeCheckEnabled || participantQuestions.length > 0;
 
     const namesOnParticipantsStep = isPaidMode && isPerTicket;
+    // Paid tickets per participant: tickets, who is coming with the buyer's contact on the same page, then payment.
+    const contactOnParticipantsStep = namesOnParticipantsStep;
+    const isContactStep = (current?: Step) => !!current
+        && (current.kind === 'contact' || (contactOnParticipantsStep && current.kind === 'participants'));
+    const isEmailOptional = contactOnParticipantsStep;
 
     const phoneQuestionIndex = orderQuestions.findIndex(question => question.type === QuestionType.PHONE);
     const phoneQuestion = phoneQuestionIndex >= 0 ? orderQuestions[phoneQuestionIndex] : null;
     const isPhoneSelected = !!phoneQuestion;
+    const isBuyerPhoneRequired = isEmailOptional || isPhoneSelected;
+    const buyerPhonePath = phoneQuestion ? `order.questions.${phoneQuestionIndex}.response.answer` : 'order.phone';
+    const buyerPhone = () => {
+        const {order} = form.getValues();
+        const answer = isPhoneSelected ? order.questions[phoneQuestionIndex]?.response.answer : order.phone;
+        return typeof answer === 'string' ? answer.trim() : '';
+    };
 
     const steps = useMemo<Step[]>(() => {
         const result: Step[] = [
@@ -597,12 +611,16 @@ export const EmbeddedRegistration = ({
             }
             result.push({id: `questions-${index}`, kind: 'questions', questionIndexes: [index], consentIndexes: []});
         });
+        if (contactOnParticipantsStep) {
+            result.push({...contact, id: 'participants', kind: 'participants'});
+            return result;
+        }
         if (needsParticipantsStep) {
             result.push({id: 'participants', kind: 'participants', questionIndexes: [], consentIndexes: []});
         }
         result.push(contact);
         return result;
-    }, [orderQuestions, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep]);
+    }, [orderQuestions, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep, contactOnParticipantsStep]);
 
     const safeStepIndex = Math.min(stepIndex, steps.length - 1);
 
@@ -729,20 +747,21 @@ export const EmbeddedRegistration = ({
             if (order.last_name.length > 40) errors['order.last_name'] = t`Last name must be under 40 characters`;
         }
 
-        if (current.kind === 'contact') {
-            if (!EMAIL_PATTERN.test(order.email.trim())) {
-                errors['order.email'] = t`A valid email is required`;
+        if (isContactStep(current)) {
+            const email = order.email.trim();
+            if (!(isEmailOptional && email === '') && !EMAIL_PATTERN.test(email)) {
+                errors['order.email'] = isEmailOptional ? t`Enter a valid e-mail or leave it empty.` : t`A valid email is required`;
             }
-            if (isPhoneSelected && phoneQuestion && isAnswerEmpty(form.values.order.questions[phoneQuestionIndex]?.response.answer)) {
-                errors[`order.questions.${phoneQuestionIndex}.response.answer`] = requiredMessage;
-            }
-            if (!form.values.terms_accepted) {
-                errors['terms_accepted'] = t`Please accept the terms of sale and the privacy policy.`;
+            const phone = buyerPhone();
+            if (isBuyerPhoneRequired && phone === '') {
+                errors[buyerPhonePath] = requiredMessage;
+            } else if (phone !== '' && !PHONE_PATTERN.test(phone)) {
+                errors[buyerPhonePath] = t`Please enter a valid phone number (digits, spaces, +, -, ( ) only, minimum 8 characters)`;
             }
         }
 
         [...current.questionIndexes, ...current.consentIndexes]
-            .filter(index => index !== phoneQuestionIndex || isPhoneSelected)
+            .filter(index => index !== phoneQuestionIndex)
             .forEach(index => validateQuestion(orderQuestions[index], `order.questions.${index}`, errors));
 
         if (current.kind === 'participants') {
@@ -784,7 +803,7 @@ export const EmbeddedRegistration = ({
             return key.startsWith('promo_code') ? lastStepIndex : indexOf('selection');
         }
         if (key.startsWith('order.first_name') || key.startsWith('order.last_name')) return indexOf(namesOnParticipantsStep ? 'participants' : 'name');
-        if (key.startsWith('order.email')) return indexOf('contact');
+        if (key.startsWith('order.email') || key.startsWith('order.phone')) return indexOf('contact');
         const questionMatch = key.match(/^order\.questions\.(\d+)/);
         if (questionMatch) {
             const questionIndex = Number(questionMatch[1]);
@@ -926,6 +945,7 @@ export const EmbeddedRegistration = ({
                 last_name: lastName,
                 email,
                 email_confirmation: email,
+                ...(isEmailOptional ? {phone: buyerPhone()} : {}),
                 address: {},
                 questions: orderAnswersForSubmit(),
                 opted_into_marketing: order.opted_into_marketing,
@@ -1088,13 +1108,13 @@ export const EmbeddedRegistration = ({
         }
         form.clearErrors();
         setStepErrors(previous => ({...previous, [step.id]: ''}));
-        if (isLastStep) {
-            submitRegistration();
-            return;
-        }
         if (namesOnParticipantsStep && step.kind === 'participants' && form.values.products[0]) {
             form.setFieldValue('order.first_name', form.values.products[0].first_name.trim());
             form.setFieldValue('order.last_name', form.values.products[0].last_name.trim());
+        }
+        if (isLastStep) {
+            submitRegistration();
+            return;
         }
         const nextStep = steps[safeStepIndex + 1];
         const firstParticipant = form.values.products[0];
@@ -1256,7 +1276,8 @@ export const EmbeddedRegistration = ({
             || orderQuestions.some((question, index) => answers[index]?.question_id !== question.id)) {
             return;
         }
-        let target = Math.max(0, steps.findIndex(candidate => candidate.id === restoreStepId));
+        const restoreIndex = steps.findIndex(candidate => candidate.id === restoreStepId);
+        let target = restoreIndex >= 0 ? restoreIndex : (restoreStepId === CONTACT_STEP_ID ? steps.length - 1 : 0);
         for (let index = 0; index < target; index++) {
             const {_step: stepMessage, ...errors} = validateStep(steps[index]);
             if (stepMessage || Object.keys(errors).length > 0) {
@@ -1268,17 +1289,16 @@ export const EmbeddedRegistration = ({
         setStepIndex(target);
     });
 
-    const buyerPhone = () => {
-        const answer = isPhoneSelected ? form.values.order.questions[phoneQuestionIndex]?.response.answer : '';
-        return typeof answer === 'string' ? answer.trim() : '';
+    const buyerContact = (): BuyerContact => {
+        const {order, products} = form.getValues();
+        const buyer = namesOnParticipantsStep && products[0] ? products[0] : order;
+        return {
+            first_name: buyer.first_name.trim(),
+            last_name: buyer.last_name.trim(),
+            email: order.email.trim(),
+            phone: buyerPhone(),
+        };
     };
-
-    const buyerContact = (): BuyerContact => ({
-        first_name: form.values.order.first_name.trim(),
-        last_name: form.values.order.last_name.trim(),
-        email: form.values.order.email.trim(),
-        phone: buyerPhone(),
-    });
 
     const buildDraft = (stepId: string, pendingPayment: DraftAwaitingPayment | null): CheckoutDraft => ({
         stepId,
@@ -1287,6 +1307,7 @@ export const EmbeddedRegistration = ({
             first_name: form.values.order.first_name,
             last_name: form.values.order.last_name,
             email: form.values.order.email,
+            phone: form.values.order.phone,
             opted_into_marketing: form.values.order.opted_into_marketing,
             questions: toDraftAnswers(form.values.order.questions),
         },
@@ -1361,6 +1382,7 @@ export const EmbeddedRegistration = ({
                 first_name: sameText(order.first_name, profile.first_name) ? '' : order.first_name,
                 last_name: sameText(order.last_name, profile.last_name) ? '' : order.last_name,
                 email: sameText(order.email, profile.email) ? '' : order.email,
+                phone: sameText(order.phone, profile.phone) ? '' : order.phone,
                 questions: order.questions.map(answer => {
                     const question = orderQuestions.find(candidate => candidate.id === answer.question_id);
                     return question?.type === QuestionType.PHONE && sameText(String(answer.response.answer), profile.phone)
@@ -1611,23 +1633,19 @@ export const EmbeddedRegistration = ({
     const lineLabel = ({product, price}: { product: Product, price: ProductPrice }) =>
         price.label ? `${product.title} (${price.label})` : product.title;
 
-    const priceWithoutFees = (price: ProductPrice) => {
-        const fee = Number(price.fee_total) || 0;
-        return price.price_including_taxes_and_fees !== undefined && price.price_including_taxes_and_fees !== null
-            ? Number(price.price_including_taxes_and_fees) - fee
-            : Number(price.price) + (Number(price.tax_total) || 0);
-    };
+    // Taxes, mandatory fees and the included protection: the amount charged at payment for one place.
+    const unitPriceWithFees = (price: ProductPrice) => withIncludedRefundProtection(
+        price.price_including_taxes_and_fees !== undefined && price.price_including_taxes_and_fees !== null
+            ? Number(price.price_including_taxes_and_fees)
+            : Number(price.price) + (Number(price.tax_total) || 0) + (Number(price.fee_total) || 0),
+        price,
+    );
 
     const renderRunningTotal = (label?: string) => (
-        <>
-            <div className={classes.runningTotal}>
-                <span>{label ?? t`Total`}</span>
-                <strong>{formatAmount(totalWithoutFees)}</strong>
-            </div>
-            {hasServiceFees && (
-                <p className={classes.feesHint}>{t`+ service fees, detailed before payment`}</p>
-            )}
-        </>
+        <div className={classes.runningTotal}>
+            <span>{label ?? t`Total`}</span>
+            <strong>{formatAmount(totals.total)}</strong>
+        </div>
     );
 
     const renderRequiredBadge = () => (
@@ -1904,6 +1922,7 @@ export const EmbeddedRegistration = ({
                                                 />
                                             </div>
                                         )}
+                                        {contactOnParticipantsStep && index === 0 && renderBuyerContactFields()}
                                         {namesOnParticipantsStep && index > 0 && (
                                             <TextInput
                                                 {...form.getInputProps(`products.${index}.contact`)}
@@ -1965,7 +1984,7 @@ export const EmbeddedRegistration = ({
                                     </button>
                                 ) : addableTicketLines.map(({line, canAdd}, lineIndex) => {
                                     const label = lineLabel(line);
-                                    const unitPrice = formatAmount(withIncludedRefundProtection(priceWithoutFees(line.price), line.price));
+                                    const unitPrice = formatAmount(unitPriceWithFees(line.price));
                                     return (
                                         <button
                                             key={line.key}
@@ -1992,6 +2011,15 @@ export const EmbeddedRegistration = ({
                             </div>
                         )}
                         {isPaidMode && renderRunningTotal()}
+                        {contactOnParticipantsStep && (
+                            <>
+                                {renderDeviceMemoryNote(step)}
+                                <div className={classes.summaryCode}>{renderCodeRow()}</div>
+                                {renderConsents(step)}
+                                {renderAgreements()}
+                                {renderIncludedProtection()}
+                            </>
+                        )}
                     </>
                 );
             case 'selection':
@@ -2007,7 +2035,7 @@ export const EmbeddedRegistration = ({
                                     const highlighted = !!line.product.is_highlighted;
                                     const highlightMessage = line.product.highlight_message?.trim();
                                     const label = lineLabel(line);
-                                    const unitPrice = withIncludedRefundProtection(priceWithoutFees(line.price), line.price);
+                                    const unitPrice = unitPriceWithFees(line.price);
                                     const formattedUnitPrice = formatAmount(unitPrice);
                                     return (
                                         <li key={line.key} className={classes.line} data-highlighted={highlighted || undefined}>
@@ -2056,7 +2084,7 @@ export const EmbeddedRegistration = ({
                                         <div className={classes.lineInfo}>
                                             <span className={classes.lineTitle}>{lineLabel(item)}</span>
                                             <span className={classes.linePrice}>
-                                                {formatAmount(priceWithoutFees(item.price))}
+                                                {formatAmount(unitPriceWithFees(item.price))}
                                                 {renderRequiredBadge()}
                                             </span>
                                             <LineDescription html={item.product.description}/>
@@ -2111,32 +2139,46 @@ export const EmbeddedRegistration = ({
         error: classes.fieldError,
     };
 
-    const renderAgreements = () => (
+    const renderAgreements = () => event.settings?.show_marketing_opt_in !== false && (
         <div className={classes.consents}>
             <Checkbox
-                {...form.getInputProps('terms_accepted', {type: 'checkbox'})}
-                required
+                {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
                 color="var(--event-primary-color)"
                 iconColor="var(--event-accent-contrast)"
                 classNames={consentClassNames}
-                label={(
-                    <>
-                        <Trans>
-                            I accept the <a href={getTermsOfSaleUrl()} target="_blank" rel="noopener noreferrer">terms of sale</a> and the <a href={getPrivacyPolicyUrl()} target="_blank" rel="noopener noreferrer">privacy policy</a>
-                        </Trans>
-                        <span className={classes.fieldRequired} aria-hidden="true"> *</span>
-                    </>
-                )}
+                label={t`I would like to receive news and offers from the organizer`}
             />
-            {event.settings?.show_marketing_opt_in !== false && (
-                <Checkbox
-                    {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
-                    color="var(--event-primary-color)"
-                    iconColor="var(--event-accent-contrast)"
-                    classNames={consentClassNames}
-                    label={t`I would like to receive news and offers from the organizer`}
-                />
-            )}
+        </div>
+    );
+
+    const renderBuyerContactFields = () => (
+        <div className={classes.fieldRow}>
+            <TextInput
+                {...form.getInputProps(buyerPhonePath)}
+                data-sync-path={buyerPhonePath}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                name="tel"
+                label={t`Mobile phone`}
+                withAsterisk
+                data-focus-key="delivery-phone"
+                classNames={fieldClassNames}
+            />
+            <TextInput
+                {...form.getInputProps('order.email')}
+                data-sync-path="order.email"
+                type="email"
+                label={t`E-mail (optional)`}
+                description={t`Without an e-mail, your tickets arrive by SMS.`}
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                classNames={fieldClassNames}
+            />
         </div>
     );
 
@@ -2355,7 +2397,7 @@ export const EmbeddedRegistration = ({
         const isPrefilled = {
             name: sameText(order.first_name, profile.first_name) || sameText(order.last_name, profile.last_name),
             contact: sameText(order.email, profile.email) || sameText(buyerPhone(), profile.phone),
-        }[current.kind as 'name' | 'contact'];
+        }[isContactStep(current) ? 'contact' : current.kind as 'name' | 'contact'];
         if (!isPrefilled) {
             return null;
         }
@@ -2378,9 +2420,9 @@ export const EmbeddedRegistration = ({
         return (
             <>
                 {renderStepContent(current, currentTitleId)}
-                {current.kind !== 'contact' && renderDeviceMemoryNote(current)}
-                {current.kind !== 'contact' && renderConsents(current)}
-                {current.kind === 'contact' && isPaidMode && awaitingPayment && (
+                {!isContactStep(current) && renderDeviceMemoryNote(current)}
+                {!isContactStep(current) && renderConsents(current)}
+                {isContactStep(current) && isPaidMode && awaitingPayment && (
                     <p className={classes.resumeNotice}>{t`Your order is still reserved. Continue to payment to finish it.`}</p>
                 )}
 
@@ -2426,13 +2468,14 @@ export const EmbeddedRegistration = ({
                             {t`or press Enter`} <IconCornerDownLeft size={14}/>
                         </span>
                     )}
+                    {isLast && <CheckoutLegalNotice action={isPaidMode ? 'pay' : 'confirm'} className={classes.legalNotice}/>}
                 </div>
 
                 {isLast && isPaidMode && (
                     <div className={classes.reassuranceBelow}>{renderReassurance()}</div>
                 )}
 
-                {current.kind === 'contact' && !!event.settings?.pre_checkout_message && (
+                {isContactStep(current) && !!event.settings?.pre_checkout_message && (
                     <UserGeneratedContent
                         className={classes.preCheckout}
                         dangerouslySetInnerHTML={{__html: event.settings.pre_checkout_message}}
