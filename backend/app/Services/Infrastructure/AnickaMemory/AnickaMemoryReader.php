@@ -19,6 +19,12 @@ class AnickaMemoryReader
 
     private const MAX_LENGTH = 6000;
 
+    private const VOICE_FILES = ['anicka/personnalite.md', 'anicka/ecriture.md'];
+
+    private const PRIVATE_LINE = '/@|\+?\d[\d .]{7,}\d|iban|mot de passe|token|jeton/iu';
+
+    private string|false|null $voice = false;
+
     /** @var array<int, string|null> */
     private array $cache = [];
 
@@ -36,9 +42,38 @@ class AnickaMemoryReader
         return $this->cache[$organizerId] = $this->read($organizerId);
     }
 
+    /**
+     * Anicka's personality and writing rules, shared by all her channels. Lines holding an address, a phone number or
+     * a credential are dropped: the visitor of an event page must never see them.
+     */
+    public function voice(): ?string
+    {
+        if ($this->voice !== false) {
+            return $this->voice;
+        }
+
+        $root = $this->root();
+        $parts = [];
+        foreach ($root !== '' ? self::VOICE_FILES : [] as $file) {
+            if (! is_file($root.'/'.$file)) {
+                continue;
+            }
+            $lines = preg_split('/\R/u', (string) file_get_contents($root.'/'.$file)) ?: [];
+            $parts[] = trim(implode("\n", array_filter($lines, fn (string $line) => preg_match(self::PRIVATE_LINE, $line) !== 1)));
+        }
+        $voice = trim(implode("\n\n", array_filter($parts)));
+
+        return $this->voice = $voice !== '' ? mb_substr($voice, 0, self::MAX_LENGTH) : null;
+    }
+
+    private function root(): string
+    {
+        return rtrim((string) $this->config->get('services.anicka_memory.path', ''), '/');
+    }
+
     private function read(int $organizerId): ?string
     {
-        $root = rtrim((string) $this->config->get('services.anicka_memory.path', ''), '/');
+        $root = $this->root();
         if ($root === '' || ! is_file($root.'/clients/index.json')) {
             return null;
         }

@@ -24,7 +24,21 @@ class AnickaMemoryReaderTest extends TestCase
         ]));
         File::put($this->root.'/clients/innocent-event/public.md', "Finale le 12/12, portes à 12h.\n");
         File::put($this->root.'/clients/innocent-event/faits.md', 'Facture 0033 : 450 €');
+        File::makeDirectory($this->root.'/anicka', 0755, true);
+        File::put($this->root.'/anicka/personnalite.md', "Je suis Anicka, brève et chaleureuse.\nJo : jo@example.com, +262 639 00 00 00.\nJe ne dis jamais « l'équipe ».\n");
+        File::put($this->root.'/anicka/ecriture.md', "Pas de tirets.\n");
         config(['services.anicka_memory.path' => $this->root]);
+    }
+
+    public function test_the_voice_is_read_without_private_lines(): void
+    {
+        $voice = $this->app->make(AnickaMemoryReader::class)->voice();
+
+        $this->assertStringContainsString('Je suis Anicka, brève et chaleureuse.', $voice);
+        $this->assertStringContainsString("Je ne dis jamais « l'équipe ».", $voice);
+        $this->assertStringContainsString('Pas de tirets.', $voice);
+        $this->assertStringNotContainsString('example.com', $voice);
+        $this->assertStringNotContainsString('639', $voice);
     }
 
     protected function tearDown(): void
@@ -48,5 +62,6 @@ class AnickaMemoryReaderTest extends TestCase
         config(['services.anicka_memory.path' => $this->root.'/absent']);
 
         $this->assertNull($this->app->make(AnickaMemoryReader::class)->publicNotesForOrganizer(4));
+        $this->assertNull($this->app->make(AnickaMemoryReader::class)->voice());
     }
 }

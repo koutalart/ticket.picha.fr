@@ -605,6 +605,7 @@ PROMPT;
                     'annonces_envoyees' => $request->knowledge[$event->id]['annonces'] ?? null,
                 ], fn ($value) => $value !== null && $value !== []),
             )->all()),
+            "Ta personnalité et ta façon d'écrire, les mêmes sur tous tes canaux (les règles de ce chat passent avant si elles diffèrent) :\n".($this->memory->voice() ?? 'rien de plus'),
             "Ce que tu sais déjà de cet organisateur (ta mémoire, la même sur tous tes canaux : SMS, WhatsApp, e-mail, ce chat). Les données des événements ci-dessus priment si elles sont plus récentes :\n".($this->memory->publicNotesForOrganizer($request->organizerId) ?? 'rien de plus'),
             "Dernières publications de l'organisateur sur ses réseaux :\n".($request->publications !== [] ? $this->json($request->publications) : 'aucune'),
             "Message d'accueil déjà affiché par la fenêtre :\n".($request->greeting ?? 'aucun'),
