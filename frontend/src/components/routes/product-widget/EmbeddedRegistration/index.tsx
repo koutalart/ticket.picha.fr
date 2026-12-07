@@ -1943,14 +1943,21 @@ export const EmbeddedRegistration = ({
                         <h2 className={classes.stepTitle} id={titleId}>{t`How many participants?`}</h2>
                         <div className={classes.selectionCard}>
                             <ul className={classes.lines}>
-                                {checkoutLines.map(line => {
+                                {[...checkoutLines]
+                                    .sort((a, b) => Number(!!b.product.is_highlighted) - Number(!!a.product.is_highlighted))
+                                    .map(line => {
                                     const quantity = Math.min(selection[line.key] ?? 0, line.max);
+                                    const highlighted = !!line.product.is_highlighted;
+                                    const highlightMessage = line.product.highlight_message?.trim();
                                     const label = lineLabel(line);
                                     const unitPrice = withIncludedRefundProtection(priceWithoutFees(line.price), line.price);
                                     const formattedUnitPrice = formatAmount(unitPrice);
                                     return (
-                                        <li key={line.key} className={classes.line}>
+                                        <li key={line.key} className={classes.line} data-highlighted={highlighted || undefined}>
                                             <div className={classes.lineInfo}>
+                                                {highlighted && highlightMessage && (
+                                                    <span className={classes.highlightBadge}>{highlightMessage}</span>
+                                                )}
                                                 <span className={classes.lineTitle}>{label}</span>
                                                 <span className={classes.linePrice}>
                                                     {unitPrice > 0 ? t`${formattedUnitPrice} per place` : t`Free`}

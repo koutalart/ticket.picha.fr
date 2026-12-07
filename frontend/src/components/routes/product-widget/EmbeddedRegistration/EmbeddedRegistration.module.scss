@@ -1655,3 +1655,27 @@ textarea.fieldInput {
     height: 52px;
   }
 }
+
+.line[data-highlighted] {
+  margin: 6px -12px;
+  padding: 14px 12px;
+  border: 2px solid var(--event-primary-color);
+  border-radius: 14px;
+}
+
+.line[data-highlighted] + .line:not([data-highlighted]) {
+  border-top: 0;
+}
+
+.highlightBadge {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--event-primary-color);
+  color: var(--event-accent-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
