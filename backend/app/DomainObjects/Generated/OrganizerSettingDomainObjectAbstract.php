@@ -53,7 +53,7 @@ abstract class OrganizerSettingDomainObjectAbstract extends \HiEvents\DomainObje
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
     protected array|string|null $location_details = null;
-    protected string $default_attendee_details_collection_method = 'PER_ORDER';
+    protected string $default_attendee_details_collection_method = 'PER_TICKET';
     protected bool $default_show_marketing_opt_in = true;
     protected bool $default_pass_platform_fee_to_buyer = true;
     protected bool $default_allow_attendee_self_edit = true;

@@ -27,6 +27,7 @@ export interface DraftParticipant {
     first_name: string;
     last_name: string;
     birth_date: string;
+    contact?: string;
     questions: DraftAnswer[];
 }
 
