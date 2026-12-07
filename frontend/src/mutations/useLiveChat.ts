@@ -11,8 +11,12 @@ export const useStartLiveChat = () => {
 
 export const usePostLiveChatMessage = () => {
     return useMutation({
-        mutationFn: ({sessionId, message}: { sessionId: string; message: string }) =>
-            liveChatPublicClient.post(sessionId, message),
+        mutationFn: ({sessionId, message, bookingButtonShown = false, bookingFormOnPage = false}: {
+            sessionId: string;
+            message: string;
+            bookingButtonShown?: boolean;
+            bookingFormOnPage?: boolean;
+        }) => liveChatPublicClient.post(sessionId, message, {bookingButtonShown, bookingFormOnPage}),
     });
 };
 

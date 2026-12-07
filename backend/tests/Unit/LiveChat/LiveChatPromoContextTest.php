@@ -178,6 +178,7 @@ class LiveChatPromoContextTest extends TestCase
                 'billets_concernes' => ['Prévente'],
                 'fin' => 'samedi 31 octobre 2026 à 19h00',
             ]],
+            bookingButtonShown: true,
         ));
 
         $this->assertFalse($reply->askContact);

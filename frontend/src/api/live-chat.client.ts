@@ -36,10 +36,11 @@ export const liveChatPublicClient = {
         const response = await publicApi.get<GenericDataResponse<LiveChatTurn>>('live-chat/messages', sessionHeaders(sessionId));
         return response.data;
     },
-    post: async (sessionId: string, message: string) => {
+    // What the visitor sees around the chat, so the assistant never points to a button or a form that is not there.
+    post: async (sessionId: string, message: string, page: { bookingButtonShown: boolean; bookingFormOnPage: boolean }) => {
         const response = await publicApi.post<GenericDataResponse<LiveChatTurn>>(
             'live-chat/messages',
-            {message},
+            {message, booking_button_shown: page.bookingButtonShown, booking_form_on_page: page.bookingFormOnPage},
             sessionHeaders(sessionId),
         );
         return response.data;

@@ -411,7 +411,7 @@ class LiveChatService
      * @throws LiveChatLimitReachedException
      * @throws Throwable
      */
-    public function post(string $publicId, string $content, string $ip): LiveChatTurnDTO
+    public function post(string $publicId, string $content, string $ip, bool $bookingButtonShown = false, bool $bookingFormOnPage = false): LiveChatTurnDTO
     {
         $session = $this->findSession($publicId);
         $settings = $this->findEnabledSettings($session->getOrganizerId());
@@ -502,7 +502,7 @@ class LiveChatService
             $contactAgain => 'Ta question à l\'organisateur attend encore son numéro ou son e-mail : redemande-les une seule fois, poliment et autrement que la première fois, en une phrase (le petit formulaire est affiché sous ta réponse).',
             $forwardedWithoutContact => 'Sa question vient de partir chez l\'organisateur sans coordonnées. Une phrase l\'explique automatiquement après ta réponse : ne parle ni de coordonnées ni de transmission.',
             default => null,
-        });
+        }, $bookingButtonShown, $bookingFormOnPage);
         $resend = match (true) {
             $reply->ticketResend && $reply->ticketResendFirstName !== null && $reply->ticketResendPhone !== null => $this->ticketResendService->requestCode(
                 $session,
@@ -945,6 +945,8 @@ class LiveChatService
         bool $contactKnown,
         string $content,
         ?string $questionContactNote = null,
+        bool $bookingButtonShown = false,
+        bool $bookingFormOnPage = false,
     ): LiveChatReplyDTO {
         /** @var OrganizerDomainObject $organizer */
         $organizer = $this->organizerRepository->findById($session->getOrganizerId());
@@ -986,6 +988,8 @@ class LiveChatService
                 promoCodes: $this->promoContextBuilder->forEvents(
                     $events->map(fn (SmsAssistantEventInfoDTO $event) => $event->id)->filter()->values()->all(),
                 ),
+                bookingButtonShown: $bookingButtonShown,
+                bookingFormOnPage: $bookingFormOnPage,
             ));
         } catch (SmsAssistantUnavailableException|SmsAssistantFailedException|SmsAssistantLimitReachedException) {
             $replies = $tutoiement ? self::HOLDING_REPLIES_TU : self::HOLDING_REPLIES_VOUS;

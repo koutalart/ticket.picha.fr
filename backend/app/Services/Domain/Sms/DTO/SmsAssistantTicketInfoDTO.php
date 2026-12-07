@@ -20,5 +20,6 @@ class SmsAssistantTicketInfoDTO extends BaseDataObject
         public readonly string $currency,
         public readonly string $availability,
         public readonly ?string $description = null,
+        public readonly ?float $mandatoryRefundProtection = null,
     ) {}
 }

@@ -24,6 +24,8 @@ class PostLiveChatMessagePublicAction extends BaseLiveChatPublicAction
     {
         $data = $this->validate($request, [
             'message' => ['required', 'string', 'max:'.LiveChatService::MAX_MESSAGE_LENGTH],
+            'booking_button_shown' => ['sometimes', 'boolean'],
+            'booking_form_on_page' => ['sometimes', 'boolean'],
         ]);
 
         if (trim(strip_tags($data['message'])) === '') {
@@ -31,7 +33,13 @@ class PostLiveChatMessagePublicAction extends BaseLiveChatPublicAction
         }
 
         try {
-            $turn = $this->handler->post($this->sessionId($request), $data['message'], $this->ip($request));
+            $turn = $this->handler->post(
+                $this->sessionId($request),
+                $data['message'],
+                $this->ip($request),
+                (bool) ($data['booking_button_shown'] ?? false),
+                (bool) ($data['booking_form_on_page'] ?? false),
+            );
         } catch (LiveChatUnavailableException) {
             return $this->notFoundResponse();
         } catch (LiveChatLimitReachedException $exception) {

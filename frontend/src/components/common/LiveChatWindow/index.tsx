@@ -29,6 +29,7 @@ import {
     TICKETS_SECTION_ID,
 } from "../../../utilites/ticketsAnchor.ts";
 import {eventHomepagePath} from "../../../utilites/urlHelper.ts";
+import {isEventEnded} from "../../../utilites/eventEnded.ts";
 import classes from "./LiveChatWindow.module.scss";
 
 interface LiveChatWindowProps {
@@ -438,6 +439,9 @@ export const LiveChatWindow = ({opened, onClose, organizer, eventId, event, onBo
         }
     }, [messages, typing, restoring, askContact, opened, refundOpen]);
 
+    // Same conditions as the « Réserver » button of LiveChatEventBar, so the assistant only mentions it when it is on screen.
+    const bookingButtonShown = () => messaging && !!event && !fallback && !isEventEnded(event);
+
     const sendText = (text: string) => {
         const content = text.trim();
         if (!content || !sessionId || postMutation.isPending || revealing) {
@@ -451,7 +455,12 @@ export const LiveChatWindow = ({opened, onClose, organizer, eventId, event, onBo
         clearTimers();
         timers.current.push(window.setTimeout(() => setTyping(true), typingFrom - Date.now()));
 
-        postMutation.mutate({sessionId, message: content}, {
+        postMutation.mutate({
+            sessionId,
+            message: content,
+            bookingButtonShown: bookingButtonShown(),
+            bookingFormOnPage: Boolean(eventId) && document.getElementById(TICKETS_SECTION_ID) !== null,
+        }, {
             onSuccess: ({data}) => {
                 if (data.contact_form_fallback) {
                     setTyping(false);

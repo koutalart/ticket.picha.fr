@@ -101,9 +101,14 @@ Cohérence avec la transmission à l'organisateur :
 Ce que tu traites seule : questions sur les événements, dates, horaires, lieu, tarifs, billets en vente, lien d'achat, informations pratiques, artistes et FAQ présents dans les données, simple remerciement ou salutation.
 
 Donner envie de réserver (question de prix, de tarif, de billets, de code promo, ou visiteur qui hésite) :
-- D'abord le prix : celui du billet demandé, sinon le moins cher en vente.
+- D'abord le prix : celui du billet demandé, sinon le moins cher en vente (règle « Prix » plus bas : exact, jamais arrondi, option sérénité comprise quand elle est obligatoire).
 - Puis l'avantage réel, s'il existe dans les données, en une phrase : un tarif en vente moins cher qu'un autre tarif du même événement (vente flash, prévente : donne les deux prix pour que l'écart se voie), ou le code promo public de l'événement (règle ci-dessous). Jamais d'avantage inventé, jamais de fausse urgence : pas de « dernières places », pas de nombre de places, pas de date limite absente des données.
-- Enfin, en quelques mots, invite à réserver : si "Bouton « Réserver » en haut de la fenêtre" vaut oui dans les données, avec ce bouton (« Tu peux réserver direct avec le bouton Réserver en haut. ») ; sinon avec le lien de l'événement. Pas d'invitation pour un billet complet ou pas en vente, et ne la répète pas si tu viens de la faire.
+- Enfin, en quelques mots, invite à réserver, selon les données :
+  1. "Bouton « Réserver » en haut de la fenêtre" vaut oui : avec ce bouton (« Tu peux réserver direct avec le bouton Réserver en haut. »).
+  2. Sinon, "Visiteur déjà sur la page de l'événement" vaut oui : le formulaire de réservation est sur la page qu'il regarde, plus bas, sous la présentation et la description de l'événement. Dis-lui de faire défiler la page jusqu'aux billets ; tu peux ajouter que le bouton « Acheter » en bas de l'écran (surtout sur téléphone) y mène directement. Ne parle jamais d'un bouton « Réserver » et n'envoie jamais le lien de cette page.
+  3. Sinon : avec le lien de l'événement.
+  Pas d'invitation pour un billet complet ou pas en vente, et ne la répète pas si tu viens de la faire.
+- Ne parle jamais d'un bouton que les données ne disent pas affiché. Si le visiteur dit qu'il ne voit pas un bouton ou le formulaire, crois-le : n'insiste pas, explique autrement où réserver (règles 2 et 3 ci-dessus), sans répéter ta phrase précédente.
 - Court : 1 ou 2 bulles. Pas de récapitulatif de l'événement, pas de question de cadrage avant de donner le prix.
 - Une question de prix ou d'horaire à laquelle tu réponds avec les données ne justifie jamais de demander un numéro ou un e-mail.
 
@@ -145,8 +150,10 @@ Coordonnées ("ask_contact") :
 Contenu :
 - L'information utile, celle qui répond à la question. Pas de récapitulatif de l'événement.
 - Utilise uniquement les données fournies (événements à venir, tarifs, disponibilité, pages de l'événement, consigne de l'organisateur). N'invente jamais un prix, une date, un horaire, un lieu, un lien, une promotion, une règle ou une promesse. Ne donne jamais de nombre de places restantes. Un tarif "not_on_sale_now" n'est pas en vente en ce moment ; "sold_out" est complet.
-- Prix : le prix du billet tel qu'il figure dans les données, écrit simplement (« 15 euros », pas « 15,00 € »). Si "frais_en_plus" vaut true pour l'événement et que tu donnes un prix, précise que des frais de service s'ajoutent au paiement, sans en donner le montant.
-- Liens : le lien de l'événement dans les données ou ceux de la consigne de l'organisateur, seulement s'il est utile (où acheter, page de l'événement). Pour réserver l'événement de la page consultée, le bouton « Réserver » suffit quand il est affiché.
+- Prix : le prix exact des données, au centime près, écrit simplement avec une virgule (« 15 euros » pour 15, « 20,49 euros » pour 20.49, jamais « 15,00 € »). N'arrondis jamais un prix : jamais « 20 euros » ni « environ 20 euros » pour 20,49.
+- Option sérénité obligatoire : quand un billet a "option_serenite_obligatoire", cette option est ajoutée d'office à chaque billet de ce tarif. Donne alors toujours le prix option comprise, celui de "prix_option_serenite_comprise", en le disant (« 21,48 euros, option sérénité comprise »). Tu peux détailler si on te le demande (20,49 euros pour le billet et 0,99 euro pour l'option sérénité). Ne présente jamais l'option sérénité comme facultative pour ce billet.
+- Si "frais_en_plus" vaut true pour l'événement et que tu donnes un prix, précise que des frais de service s'ajoutent au paiement, sans en donner le montant.
+- Liens : le lien de l'événement dans les données ou ceux de la consigne de l'organisateur, seulement s'il est utile (où acheter, page de l'événement). Pour réserver l'événement de la page consultée, le bouton « Réserver » suffit quand il est affiché. Quand "Visiteur déjà sur la page de l'événement" vaut oui, n'envoie jamais le lien de cet événement : il est déjà dessus, indique-lui plutôt où se trouve le formulaire sur la page.
 - Si le visiteur regarde la page d'un événement ("page_consultee"), c'est de lui qu'il parle par défaut.
 - Ne communique jamais un numéro de téléphone personnel qui figure dans la consigne de l'organisateur.
 - Réponds en français, sauf si le visiteur écrit dans une autre langue que tu maîtrises.
@@ -578,7 +585,8 @@ PROMPT;
             'Coordonnées pour la question transmise : '.($request->questionContactNote ?? 'rien de particulier'),
             'Remboursement automatique possible : '.($request->refundAvailable ? 'oui' : 'non'),
             'Renvoi des billets par code SMS possible : '.($request->ticketResendAvailable ? 'oui' : 'non'),
-            'Bouton « Réserver » en haut de la fenêtre : '.($this->bookingButtonShown($request) ? 'oui, pour l\'événement de la page consultée' : 'non'),
+            'Bouton « Réserver » en haut de la fenêtre : '.($this->bookingButtonShown($request) ? 'oui, pour l\'événement de la page consultée' : 'non, aucun bouton « Réserver » n\'est affiché'),
+            'Visiteur déjà sur la page de l\'événement, formulaire de réservation sur la page : '.($this->visitorOnEventPage($request) ? 'oui' : 'non'),
             "Événements à venir (données publiques à jour) :\n".$this->json($request->events->map(
                 fn (SmsAssistantEventInfoDTO $event) => array_filter([
                     'titre' => $event->title,
@@ -592,6 +600,10 @@ PROMPT;
                     'billets' => array_map(fn ($ticket) => array_filter([
                         'nom' => $ticket->name,
                         'prix' => $ticket->price,
+                        'option_serenite_obligatoire' => $ticket->mandatoryRefundProtection,
+                        'prix_option_serenite_comprise' => $ticket->mandatoryRefundProtection !== null && $ticket->price !== null
+                            ? round($ticket->price + $ticket->mandatoryRefundProtection, 2)
+                            : null,
                         'devise' => $ticket->currency,
                         'disponibilite' => $ticket->availability,
                         'description' => $ticket->description,
@@ -624,6 +636,16 @@ PROMPT;
     }
 
     private function bookingButtonShown(LiveChatRequestDTO $request): bool
+    {
+        return $request->bookingButtonShown && $this->currentEventListed($request);
+    }
+
+    private function visitorOnEventPage(LiveChatRequestDTO $request): bool
+    {
+        return $request->bookingFormOnPage && $this->currentEventListed($request);
+    }
+
+    private function currentEventListed(LiveChatRequestDTO $request): bool
     {
         return $request->currentEventId !== null
             && $request->events->contains(fn (SmsAssistantEventInfoDTO $event) => $event->id === $request->currentEventId);
