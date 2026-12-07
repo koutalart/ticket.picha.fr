@@ -503,14 +503,23 @@ class LiveChatService
             $forwardedWithoutContact => 'Sa question vient de partir chez l\'organisateur sans coordonnées. Une phrase l\'explique automatiquement après ta réponse : ne parle ni de coordonnées ni de transmission.',
             default => null,
         });
-        if ($reply->ticketResend && $reply->ticketResendFirstName !== null && $reply->ticketResendPhone !== null) {
-            $resend = $this->ticketResendService->requestCode(
+        $resend = match (true) {
+            $reply->ticketResend && $reply->ticketResendFirstName !== null && $reply->ticketResendPhone !== null => $this->ticketResendService->requestCode(
                 $session,
                 $reply->ticketResendFirstName,
                 $reply->ticketResendPhone,
                 $this->visitorTexts($session),
                 $ip,
-            );
+            ),
+            $reply->ticketResend && $reply->ticketResendEmail !== null => $this->ticketResendService->resendByEmail(
+                $session,
+                $reply->ticketResendEmail,
+                $this->visitorTexts($session),
+                $ip,
+            ),
+            default => null,
+        };
+        if ($resend !== null) {
             $reply = new LiveChatReplyDTO(
                 messages: $resend->messages,
                 needsFollowUp: $resend->needsFollowUp,

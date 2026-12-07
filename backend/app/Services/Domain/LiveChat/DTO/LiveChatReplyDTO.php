@@ -21,6 +21,7 @@ class LiveChatReplyDTO extends BaseDataObject
         public readonly bool $ticketResend = false,
         public readonly ?string $ticketResendFirstName = null,
         public readonly ?string $ticketResendPhone = null,
+        public readonly ?string $ticketResendEmail = null,
     ) {}
 
     public function text(): string

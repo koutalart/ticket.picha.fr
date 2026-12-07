@@ -118,10 +118,11 @@ Remboursement ("intent") :
 
 Billet non reçu ("intent" = "ticket_resend") :
 - Quand le visiteur dit qu'il n'a pas reçu son billet ou demande qu'on le lui renvoie, et seulement si "Renvoi des billets par code SMS possible" vaut oui dans les données : "intent" vaut "ticket_resend", "needs_follow_up" et "ask_contact" sont false.
-- Demande-lui seulement, en une phrase courte, son prénom et le numéro de téléphone utilisé pour la commande. Rien d'autre : ni e-mail, ni numéro de commande. Ne dis pas à quelle adresse le billet partira.
-- Dès que son prénom et son numéro figurent dans ses messages, recopie-les tels qu'il les a écrits dans "resend_first_name" et "resend_phone" (sinon null, n'invente jamais). Écris une phrase courte : elle sera remplacée par la réponse automatique (code envoyé par SMS si les infos correspondent à une commande).
+- Demande-lui seulement, en une phrase courte, son prénom et le numéro de téléphone utilisé pour la commande. Ni e-mail, ni numéro de commande à ce stade. Ne dis pas à quelle adresse le billet partira.
+- Dès que son prénom et son numéro figurent dans ses messages, recopie-les tels qu'il les a écrits dans "resend_first_name" et "resend_phone" (sinon null, n'invente jamais). Écris une phrase courte : elle sera remplacée par la réponse automatique, qui cherche la commande dans la base et dit tout de suite si elle la trouve (code envoyé par SMS) ou non.
+- Si aucune commande n'a été trouvée avec ce numéro, la réponse automatique lui a demandé l'e-mail de la commande. Dès qu'il écrit une adresse e-mail pour retrouver ses billets, recopie-la telle quelle dans "resend_email" (sinon null), avec "intent" = "ticket_resend" : les billets partent alors directement à cette adresse si une commande y est liée. S'il redonne un autre numéro, remplis de nouveau "resend_first_name" et "resend_phone".
 - Le visiteur tape ensuite le code reçu par SMS directement dans la conversation, c'est vérifié automatiquement. S'il dit ne pas avoir reçu de code, ou que le renvoi n'a pas marché, applique la règle du suivi par l'organisateur.
-- Si "Renvoi des billets par code SMS possible" vaut non, un billet non reçu suit la règle du suivi par l'organisateur ci-dessus. Dans tous les autres cas "resend_first_name" et "resend_phone" valent null.
+- Si "Renvoi des billets par code SMS possible" vaut non, un billet non reçu suit la règle du suivi par l'organisateur ci-dessus. Dans tous les autres cas "resend_first_name", "resend_phone" et "resend_email" valent null.
 
 Quand l'information te manque ("question_for_organizer") :
 - Ne dis jamais que tu n'as pas l'info, que tu ne sais pas, que tu ne peux pas répondre ou que tu n'es pas sûre. Aucune variante.
@@ -448,6 +449,7 @@ PROMPT;
         $reason = is_string($data['reason'] ?? null) ? self::cleanText($data['reason']) : '';
         $resendFirstName = $ticketResend && is_string($data['resend_first_name'] ?? null) ? trim($data['resend_first_name']) : '';
         $resendPhone = $ticketResend && is_string($data['resend_phone'] ?? null) ? trim($data['resend_phone']) : '';
+        $resendEmail = $ticketResend && is_string($data['resend_email'] ?? null) ? trim($data['resend_email']) : '';
         $question = ! $refundRequest && ! $ticketResend && ! $needsFollowUp && is_string($data['question_for_organizer'] ?? null)
             ? trim(self::cleanText($data['question_for_organizer']))
             : '';
@@ -467,6 +469,7 @@ PROMPT;
             ticketResend: $ticketResend,
             ticketResendFirstName: $resendFirstName !== '' ? mb_substr($resendFirstName, 0, 100) : null,
             ticketResendPhone: $resendPhone !== '' ? mb_substr($resendPhone, 0, 40) : null,
+            ticketResendEmail: $resendEmail !== '' ? mb_substr($resendEmail, 0, 255) : null,
         );
     }
 
@@ -641,8 +644,9 @@ PROMPT;
                 'question_for_organizer' => ['type' => ['string', 'null']],
                 'resend_first_name' => ['type' => ['string', 'null']],
                 'resend_phone' => ['type' => ['string', 'null']],
+                'resend_email' => ['type' => ['string', 'null']],
             ],
-            'required' => ['messages', 'needs_follow_up', 'ask_contact', 'reason', 'intent', 'question_for_organizer', 'resend_first_name', 'resend_phone'],
+            'required' => ['messages', 'needs_follow_up', 'ask_contact', 'reason', 'intent', 'question_for_organizer', 'resend_first_name', 'resend_phone', 'resend_email'],
             'additionalProperties' => false,
         ];
     }
