@@ -47,6 +47,20 @@ class ChatwootClient
      */
     public function findOrCreateVisitorContact(?string $phone, ?string $email, string $name): int
     {
+        return $this->findContact($phone, $email) ?? (int) $this->call('POST', 'contacts', array_filter([
+            'name' => $name,
+            'phone_number' => $phone,
+            'email' => $email,
+        ]))->json('payload.contact.id');
+    }
+
+    /**
+     * The contact that already has this phone number (E.164) or this e-mail, null when there is none.
+     *
+     * @throws ChatwootUnavailableException
+     */
+    public function findContact(?string $phone, ?string $email): ?int
+    {
         foreach (array_filter([$phone, $email]) as $key) {
             foreach ($this->call('GET', 'contacts/search', ['q' => $key])->json('payload') ?? [] as $contact) {
                 if (in_array($key, [($contact['phone_number'] ?? null), strtolower((string) ($contact['email'] ?? ''))], true)) {
@@ -55,11 +69,41 @@ class ChatwootClient
             }
         }
 
-        return (int) $this->call('POST', 'contacts', array_filter([
-            'name' => $name,
+        return null;
+    }
+
+    /**
+     * @throws ChatwootUnavailableException
+     */
+    public function updateContact(int $contactId, ?string $phone, ?string $email): void
+    {
+        $this->call('PUT', "contacts/{$contactId}", array_filter([
             'phone_number' => $phone,
             'email' => $email,
-        ]))->json('payload.contact.id');
+        ]));
+    }
+
+    /**
+     * Moves every conversation of the mergee into the base contact, then deletes the mergee.
+     *
+     * @throws ChatwootUnavailableException
+     */
+    public function mergeContacts(int $baseContactId, int $mergeeContactId): void
+    {
+        $this->call('POST', 'actions/contact_merge', [
+            'base_contact_id' => $baseContactId,
+            'mergee_contact_id' => $mergeeContactId,
+        ]);
+    }
+
+    /**
+     * @throws ChatwootUnavailableException
+     */
+    public function conversationContactId(int $conversationId): ?int
+    {
+        $id = $this->call('GET', "conversations/{$conversationId}", [])->json('meta.sender.id');
+
+        return $id !== null ? (int) $id : null;
     }
 
     /**
@@ -157,7 +201,11 @@ class ChatwootClient
             ->timeout((int) $this->config->get('services.chatwoot.timeout_seconds', 10));
 
         try {
-            $response = $method === 'GET' ? $request->get($url, $body) : $request->post($url, $body);
+            $response = match ($method) {
+                'GET' => $request->get($url, $body),
+                'PUT' => $request->put($url, $body),
+                default => $request->post($url, $body),
+            };
         } catch (ConnectionException $exception) {
             throw new ChatwootUnavailableException('Chatwoot unreachable: '.$exception->getMessage(), previous: $exception);
         }

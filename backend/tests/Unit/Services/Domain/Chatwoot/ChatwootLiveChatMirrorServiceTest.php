@@ -79,6 +79,42 @@ class ChatwootLiveChatMirrorServiceTest extends TestCase
         $this->assertSame(5, $this->mirror()->sessionIdFor(700));
     }
 
+    public function test_a_number_given_later_joins_the_chat_to_the_contact_of_that_person(): void
+    {
+        $this->sessionRepository = Mockery::mock(LiveChatSessionRepositoryInterface::class);
+        $anonymous = (new LiveChatSessionDomainObject)->setId(5)->setOrganizerId(8)->setPublicId('abc');
+        $withPhone = (new LiveChatSessionDomainObject)->setId(5)->setOrganizerId(8)->setPublicId('abc')->setVisitorPhone('+262639780773');
+        $this->sessionRepository->shouldReceive('findById')->with(5)->andReturn($anonymous, $withPhone, $withPhone);
+        $this->message(1, 'VISITOR', "J'ai pas reçu mon billet");
+        $this->message(2, 'VISITOR', 'Jo, 0639780773');
+        $this->message(3, 'AGENT', 'Je regarde.');
+        $this->client->shouldReceive('findOrCreateVisitorContact')->once()->with(null, null, Mockery::type('string'))->andReturn(40);
+        $this->client->shouldReceive('createConversation')->once()->andReturn(700);
+        $this->client->shouldReceive('createMessage')->andReturn(1);
+        $this->client->shouldReceive('findContact')->once()->with('+262639780773', null)->andReturn(12);
+        $this->client->shouldReceive('mergeContacts')->once()->with(12, 40);
+        $this->client->shouldNotReceive('updateContact');
+
+        $this->mirror()->mirror(1);
+        $this->mirror()->mirror(2);
+        $this->mirror()->mirror(3);
+    }
+
+    public function test_a_new_number_is_set_on_the_contact_of_the_chat(): void
+    {
+        $this->sessionRepository = Mockery::mock(LiveChatSessionRepositoryInterface::class);
+        $this->sessionRepository->shouldReceive('findById')->with(5)
+            ->andReturn((new LiveChatSessionDomainObject)->setId(5)->setOrganizerId(8)->setPublicId('abc')->setVisitorEmail('Awa@Orange.fr'));
+        $this->cache->put(ChatwootLiveChatMirrorService::sessionKey(5), 700);
+        $this->message(1, 'VISITOR', 'awa@orange.fr');
+        $this->client->shouldReceive('createMessage')->once()->with(700, 'awa@orange.fr', true)->andReturn(1);
+        $this->client->shouldReceive('conversationContactId')->once()->with(700)->andReturn(40);
+        $this->client->shouldReceive('findContact')->once()->with(null, 'awa@orange.fr')->andReturnNull();
+        $this->client->shouldReceive('updateContact')->once()->with(40, null, 'awa@orange.fr');
+
+        $this->mirror()->mirror(1);
+    }
+
     public function test_nothing_is_copied_without_a_live_chat_inbox(): void
     {
         $this->client->shouldReceive('isLiveChatEnabled')->andReturnFalse();
