@@ -53,6 +53,7 @@ services:
       - "127.0.0.1:8081:8080"
     volumes:
       - backend_storage:/var/www/html/storage
+      - /data/anicka/memoire:/anicka-memoire:ro
     networks: [picha-prod-net]
 
   queue-worker:
@@ -70,6 +71,7 @@ services:
         condition: service_started
     volumes:
       - backend_storage:/var/www/html/storage
+      - /data/anicka/memoire:/anicka-memoire:ro
     networks: [picha-prod-net]
 
   scheduler:
@@ -85,6 +87,7 @@ services:
         condition: service_healthy
     volumes:
       - backend_storage:/var/www/html/storage
+      - /data/anicka/memoire:/anicka-memoire:ro
     networks: [picha-prod-net]
 
   frontend:
