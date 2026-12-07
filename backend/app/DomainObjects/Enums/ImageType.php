@@ -22,6 +22,7 @@ enum ImageType
     case EVENT_COVER_VIDEO_MOBILE;
     case EVENT_FLYER;
     case EVENT_HERO_PARTNER_LOGO;
+    case EVENT_FOOTER_PARTNER_LOGO;
     case EVENT_HERO_SIGNATURE_LOGO;
     case EVENT_HERO_BRAND_LOGO;
     case EVENT_ARTIST_PHOTO;
@@ -47,6 +48,7 @@ enum ImageType
             self::EVENT_COVER_VIDEO_MOBILE,
             self::EVENT_FLYER,
             self::EVENT_HERO_PARTNER_LOGO,
+            self::EVENT_FOOTER_PARTNER_LOGO,
             self::EVENT_HERO_SIGNATURE_LOGO,
             self::EVENT_HERO_BRAND_LOGO,
             self::EVENT_ARTIST_PHOTO,
@@ -99,6 +101,7 @@ enum ImageType
             self::EVENT_SHARE_IMAGE->name => [600, 315],
             self::EVENT_FLYER->name => [600, 600],
             self::EVENT_HERO_PARTNER_LOGO->name => [100, 40],
+            self::EVENT_FOOTER_PARTNER_LOGO->name => [100, 40],
             self::EVENT_HERO_SIGNATURE_LOGO->name => [100, 40],
             self::EVENT_HERO_BRAND_LOGO->name => [100, 40],
             self::EVENT_ARTIST_PHOTO->name => [200, 200],

@@ -1,3 +1,4 @@
+import {footerPartnerLogos as footerPartnerLogosOf} from "../../../layouts/EventHomepage/PartnersStrip";
 import {useEffect, useRef, useState} from "react";
 import classes from './HomepageDesigner.module.scss';
 import {useParams} from "react-router";
@@ -62,6 +63,7 @@ const HomepageDesigner = () => {
     const existingHeroPartnerLogo = eventImagesQuery.data?.find((image) => image.type === 'EVENT_HERO_PARTNER_LOGO');
     const existingHeroSignatureLogo = eventImagesQuery.data?.find((image) => image.type === 'EVENT_HERO_SIGNATURE_LOGO');
     const existingHeroBrandLogo = eventImagesQuery.data?.find((image) => image.type === 'EVENT_HERO_BRAND_LOGO');
+    const footerPartnerLogos = footerPartnerLogosOf(eventImagesQuery.data);
     const uploadCoverVideo = useUploadEventCoverVideo();
     const deleteEventImage = useDeleteEventImage();
 
@@ -373,6 +375,35 @@ const HomepageDesigner = () => {
                                                 {t`Available once a cover video has been added.`}
                                             </Text>
                                         )}
+                                    </div>
+
+                                    <div>
+                                        <Text fw={500} size="sm" mb="xs">{t`Partner logos at the bottom of the page`}</Text>
+                                        <Text size="xs" c="dimmed" mb="xs">
+                                            {t`Shown in a Partners strip above the footer, in the order they were added. Add as many as needed.`}
+                                        </Text>
+                                        {footerPartnerLogos.map(logo => (
+                                            <div key={logo.id} style={{marginBottom: 8}}>
+                                                <ImageUploadDropzone
+                                                    imageType="EVENT_FOOTER_PARTNER_LOGO"
+                                                    entityId={eventId}
+                                                    onUploadSuccess={handleImageChange}
+                                                    onDeleteSuccess={handleImageChange}
+                                                    existingImageData={{url: logo.url, id: logo.id}}
+                                                    displayMode="compact"
+                                                />
+                                            </div>
+                                        ))}
+                                        <ImageUploadDropzone
+                                            key={`footer-partner-new-${footerPartnerLogos.length}`}
+                                            imageType="EVENT_FOOTER_PARTNER_LOGO"
+                                            entityId={eventId}
+                                            onUploadSuccess={handleImageChange}
+                                            onDeleteSuccess={handleImageChange}
+                                            existingImageData={{url: undefined, id: undefined}}
+                                            helpText={t`PNG or JPG, at least 100 x 40. Each logo is shown on a white tile.`}
+                                            displayMode="compact"
+                                        />
                                     </div>
 
                                     {form.values.homepage_theme_settings.hero_layout === 'FULLSCREEN' && (
