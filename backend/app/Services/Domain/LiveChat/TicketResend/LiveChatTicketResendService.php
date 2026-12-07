@@ -6,6 +6,7 @@ namespace HiEvents\Services\Domain\LiveChat\TicketResend;
 
 use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\LiveChatTicketResendRequestDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\LiveChatSessionDomainObject;
@@ -18,6 +19,7 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Helper\KioskSentinelEmail;
 use HiEvents\Helper\SmsPhoneNormalizer;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
+use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\LiveChatTicketResendRequestRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
@@ -39,7 +41,8 @@ use Throwable;
 /**
  * Sends the tickets again from the web chat. The visitor gives the first name and the phone number of the order;
  * a 6-digit code goes by SMS to that number (on the organizer line) and, once typed back in the chat, the order
- * confirmation is sent again to the e-mail of the order. The reply never tells whether an order was found.
+ * confirmation is sent again to the e-mail of the order. When nothing matches, the reply says so at once and asks for
+ * the e-mail of the order instead: the tickets then go straight to that address, only if it holds an order.
  */
 class LiveChatTicketResendService
 {
@@ -64,6 +67,7 @@ class LiveChatTicketResendService
         private readonly LiveChatTicketResendRequestRepositoryInterface $requestRepository,
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly OrganizerRepositoryInterface $organizerRepository,
+        private readonly EventRepositoryInterface $eventRepository,
         private readonly LiveChatVerificationCodeService $codes,
         private readonly SmsSendService $smsSendService,
         private readonly Container $container,
@@ -120,15 +124,13 @@ class LiveChatTicketResendService
             LiveChatTicketResendRequestDomainObjectAbstract::ORGANIZER_ID => $session->getOrganizerId(),
             LiveChatTicketResendRequestDomainObjectAbstract::PHONE_HASH => $phoneHash,
             LiveChatTicketResendRequestDomainObjectAbstract::ORDER_IDS => $orders->map(fn (LiveChatTicketResendCandidateDTO $order) => $order->orderId)->values()->all(),
-            LiveChatTicketResendRequestDomainObjectAbstract::STATUS => LiveChatTicketResendStatus::CODE_SENT->name,
-            LiveChatTicketResendRequestDomainObjectAbstract::CODE_HASH => $this->codes->hash($code),
+            LiveChatTicketResendRequestDomainObjectAbstract::STATUS => $orders->isNotEmpty()
+                ? LiveChatTicketResendStatus::CODE_SENT->name
+                : LiveChatTicketResendStatus::EXPIRED->name,
+            LiveChatTicketResendRequestDomainObjectAbstract::CODE_HASH => $orders->isNotEmpty() ? $this->codes->hash($code) : null,
             LiveChatTicketResendRequestDomainObjectAbstract::CODE_EXPIRES_AT => $this->codes->expiresAt(self::VALIDITY_MINUTES)->toDateTimeString(),
             LiveChatTicketResendRequestDomainObjectAbstract::IP_HASH => $this->hmac($ip),
         ]);
-
-        if ($orders->isNotEmpty()) {
-            $this->sendCode($session, $request, $normalizedPhone, $code, $locale);
-        }
 
         $this->logger->info('Live chat: ticket resend code requested', [
             'live_chat_session_id' => $session->getId(),
@@ -136,7 +138,106 @@ class LiveChatTicketResendService
             'matching_orders' => $orders->count(),
         ]);
 
-        return new LiveChatTicketResendReplyDTO([__('If this information matches an order, you will receive a code by SMS. Write it to me here.', [], $locale)]);
+        if ($orders->isEmpty()) {
+            $event = $this->eventTitle($session);
+
+            return new LiveChatTicketResendReplyDTO([$event !== null
+                ? __('I cannot find any order with this first name and this number for :event. Maybe you used another number? Otherwise, write me the e-mail address used for the order.', ['event' => $event], $locale)
+                : __('I cannot find any order with this first name and this number. Maybe you used another number? Otherwise, write me the e-mail address used for the order.', [], $locale)]);
+        }
+
+        $this->sendCode($session, $request, $normalizedPhone, $code, $locale);
+
+        return new LiveChatTicketResendReplyDTO([__('I am sending you a code at :phone. Write it to me here.', [
+            'phone' => self::maskPhone($normalizedPhone),
+        ], $locale)]);
+    }
+
+    /**
+     * The visitor gives the e-mail of the order: the tickets are sent again to that address, never to another one.
+     *
+     * @param  list<string>  $visitorTexts
+     */
+    public function resendByEmail(LiveChatSessionDomainObject $session, string $email, array $visitorTexts, string $ip): LiveChatTicketResendReplyDTO
+    {
+        $locale = $this->locale($session);
+        $email = Str::lower(trim($email));
+
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            return new LiveChatTicketResendReplyDTO([__('This e-mail address does not look valid. Can you write it again?', [], $locale)]);
+        }
+
+        if (! collect($visitorTexts)->contains(fn (string $text) => str_contains(Str::lower($text), $email))) {
+            return new LiveChatTicketResendReplyDTO([__('To send your tickets again, I need your first name and the phone number used for the order.', [], $locale)]);
+        }
+
+        $contactHash = $this->hmac('email:'.$email);
+        if ($this->limitReached($session, $contactHash)) {
+            return new LiveChatTicketResendReplyDTO(
+                messages: [__('Several codes have already been requested. I am passing your request on to the organizer, who will look into it.', [], $locale)],
+                needsFollowUp: true,
+                reason: __('ticket resend: too many codes requested'),
+            );
+        }
+
+        $orders = $this->ordersWithEmail($session, $email);
+
+        $this->requestRepository->create([
+            LiveChatTicketResendRequestDomainObjectAbstract::LIVE_CHAT_SESSION_ID => $session->getId(),
+            LiveChatTicketResendRequestDomainObjectAbstract::ORGANIZER_ID => $session->getOrganizerId(),
+            LiveChatTicketResendRequestDomainObjectAbstract::PHONE_HASH => $contactHash,
+            LiveChatTicketResendRequestDomainObjectAbstract::ORDER_IDS => $orders->map(fn (OrderDomainObject $order) => $order->getId())->values()->all(),
+            LiveChatTicketResendRequestDomainObjectAbstract::STATUS => $orders->isNotEmpty()
+                ? LiveChatTicketResendStatus::RESENT->name
+                : LiveChatTicketResendStatus::EXPIRED->name,
+            LiveChatTicketResendRequestDomainObjectAbstract::CODE_EXPIRES_AT => Carbon::now('UTC')->toDateTimeString(),
+            LiveChatTicketResendRequestDomainObjectAbstract::IP_HASH => $this->hmac($ip),
+        ]);
+
+        if ($orders->isEmpty()) {
+            return new LiveChatTicketResendReplyDTO(
+                messages: [__('I cannot find any order with this e-mail address either. I am passing your request on to the organizer, who will look into it.', [], $locale)],
+                needsFollowUp: true,
+                reason: __('ticket resend: no order found with this phone number or this e-mail address'),
+            );
+        }
+
+        try {
+            $resendEmailService = $this->container->make(SelfServiceResendEmailService::class);
+            foreach ($orders as $order) {
+                $resendEmailService->resendOrderConfirmation($order->getId(), $order->getEventId(), $ip, self::AUDIT_USER_AGENT);
+            }
+        } catch (Throwable $exception) {
+            $this->logger->error('Live chat: ticket resend by e-mail failed', [
+                'live_chat_session_id' => $session->getId(),
+                'error' => $exception->getMessage(),
+            ]);
+
+            return new LiveChatTicketResendReplyDTO(
+                messages: [__('I could not send your tickets again. I am passing this on to the organizer, who will look into it.', [], $locale)],
+                needsFollowUp: true,
+                reason: __('ticket resend: the tickets could not be sent again'),
+            );
+        }
+
+        $this->logger->info('Live chat: tickets sent again by e-mail', [
+            'live_chat_session_id' => $session->getId(),
+            'order_ids' => $orders->map(fn (OrderDomainObject $order) => $order->getId())->values()->all(),
+        ]);
+
+        return new LiveChatTicketResendReplyDTO([__('Done, I have just sent your tickets again to :email. Also check your spam folder.', [
+            'email' => $email,
+        ], $locale)]);
+    }
+
+    /**
+     * « 06…73 »: the number as the visitor knows it, only its first and last two digits shown.
+     */
+    public static function maskPhone(string $normalizedPhone): string
+    {
+        $national = preg_replace('/^\+(262|33)/', '0', $normalizedPhone) ?? $normalizedPhone;
+
+        return mb_substr($national, 0, 2).'…'.mb_substr($national, -2);
     }
 
     public function hasPendingCode(LiveChatSessionDomainObject $session): bool
@@ -360,6 +461,43 @@ class LiveChatTicketResendService
                 && self::firstNameMatches($firstName, $order->firstNames))
             ->take(self::MAX_ORDERS)
             ->values();
+    }
+
+    /**
+     * @return Collection<int, OrderDomainObject>
+     */
+    private function ordersWithEmail(LiveChatSessionDomainObject $session, string $email): Collection
+    {
+        $eventIds = $session->getEventId() !== null
+            ? [$session->getEventId()]
+            : $this->eventRepository->findWhere(['organizer_id' => $session->getOrganizerId()])
+                ->map(fn (EventDomainObject $event) => $event->getId())
+                ->all();
+        if ($eventIds === []) {
+            return collect();
+        }
+
+        return $this->orderRepository
+            ->findWhereIn(OrderDomainObjectAbstract::EVENT_ID, $eventIds, [
+                [OrderDomainObjectAbstract::EMAIL, 'ilike', $email],
+            ])
+            ->filter(fn (OrderDomainObject $order) => Str::lower(trim((string) $order->getEmail())) === $email
+                && self::isResendable($order->getStatus(), $order->getPaymentStatus(), $order->getEmail()))
+            ->take(self::MAX_ORDERS)
+            ->values();
+    }
+
+    private function eventTitle(LiveChatSessionDomainObject $session): ?string
+    {
+        if ($session->getEventId() === null) {
+            return null;
+        }
+
+        /** @var EventDomainObject|null $event */
+        $event = $this->eventRepository->findFirst($session->getEventId());
+        $title = trim((string) $event?->getTitle());
+
+        return $title !== '' ? '« '.$title.' »' : null;
     }
 
     private function limitReached(LiveChatSessionDomainObject $session, string $phoneHash): bool

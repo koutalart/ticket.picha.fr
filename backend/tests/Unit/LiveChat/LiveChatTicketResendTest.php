@@ -95,7 +95,7 @@ class LiveChatTicketResendTest extends TestCase
 
         $this->say($sessionId, self::VISITOR_MESSAGE)
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', 'Si ces infos correspondent à une commande, vous allez recevoir un code par SMS. Écrivez-le-moi ici.');
+            ->assertJsonPath('data.messages.1.content', 'Je vous envoie un code au 06…56. Écrivez-le-moi ici.');
 
         $this->assertCount(1, $this->sentSms);
         $this->assertSame('+262639123456', $this->sentSms[0]->phone);
@@ -116,21 +116,58 @@ class LiveChatTicketResendTest extends TestCase
         $this->assertNull(DB::table('live_chat_ticket_resend_requests')->value('code_hash'));
     }
 
-    public function test_no_matching_order_gets_the_same_reply_and_no_sms(): void
+    public function test_no_matching_order_is_said_at_once_and_the_email_of_the_order_is_asked(): void
     {
         $this->order(firstName: 'Awa', phone: '0639123456');
-        $sessionId = $this->openChat();
+        $sessionId = $this->openChat($this->event->id);
 
         $this->say($sessionId, self::VISITOR_MESSAGE)
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', 'Si ces infos correspondent à une commande, vous allez recevoir un code par SMS. Écrivez-le-moi ici.');
+            ->assertJsonPath('data.messages.1.content', "Je ne trouve aucune commande à ce prénom et à ce numéro pour « {$this->event->title} ». Vous avez peut-être utilisé un autre numéro ? Sinon, écrivez-moi l'e-mail utilisé pour la commande.");
 
         $this->assertSame([], $this->sentSms);
+        $this->assertSame(0, DB::table('live_chat_ticket_resend_requests')->where('status', 'CODE_SENT')->count());
+    }
+
+    public function test_tickets_go_to_the_email_of_the_order_when_the_visitor_gives_it(): void
+    {
+        $orderId = $this->order(firstName: 'Awa', phone: '0639000000');
+        $sessionId = $this->openChat($this->event->id);
+        $this->claude->shouldReceive('askWithUsage')->andReturn($this->resendAnswer(null, null, email: 'Elodie.M@gmail.com'));
+        $this->resendService->shouldReceive('resendOrderConfirmation')
+            ->once()
+            ->with($orderId, $this->event->id, Mockery::type('string'), 'PICHA live chat');
+
+        $this->say($sessionId, 'Mon mail c\'est Elodie.M@gmail.com')
+            ->assertOk()
+            ->assertJsonPath('data.messages.1.content', "C'est fait, je viens de renvoyer vos billets à elodie.m@gmail.com. Pensez à regarder dans les spams.");
+
+        $this->assertSame([], $this->sentSms);
+    }
+
+    public function test_unknown_email_is_said_and_handed_to_the_organizer(): void
+    {
+        $this->order(firstName: 'Awa', phone: '0639000000');
+        $sessionId = $this->openChat($this->event->id);
+        $this->claude->shouldReceive('askWithUsage')->andReturn($this->resendAnswer(null, null, email: 'jo@exemple.fr'));
         $this->resendService->shouldNotReceive('resendOrderConfirmation');
 
-        $this->say($sessionId, '123456')
+        $this->say($sessionId, 'jo@exemple.fr')
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', "Ce code n'est pas le bon. Essais restants : 2.");
+            ->assertJsonPath('data.messages.1.content', "Je ne trouve pas non plus de commande avec cet e-mail. Je transmets votre demande à l'organisateur, il va regarder ça.");
+
+        $this->assertTrue((bool) DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('needs_follow_up'));
+    }
+
+    public function test_an_email_the_visitor_did_not_write_is_never_used(): void
+    {
+        $this->order(firstName: 'Awa', phone: '0639000000');
+        $this->claude->shouldReceive('askWithUsage')->andReturn($this->resendAnswer(null, null, email: self::BUYER_EMAIL));
+        $this->resendService->shouldNotReceive('resendOrderConfirmation');
+
+        $this->say($this->openChat(), "J'ai pas reçu mon billet")->assertOk();
+
+        $this->assertSame(0, DB::table('live_chat_ticket_resend_requests')->count());
     }
 
     public function test_paper_tickets_sur_place_are_never_sent(): void
@@ -265,6 +302,8 @@ class LiveChatTicketResendTest extends TestCase
 
         $this->assertSame('j***@g***.com', LiveChatTicketResendService::maskEmail('Jean.Dupont@gmail.com'));
         $this->assertSame('a***@o***.fr', LiveChatTicketResendService::maskEmail('awa@orange.fr'));
+        $this->assertSame('06…73', LiveChatTicketResendService::maskPhone('+262639780773'));
+        $this->assertSame('06…78', LiveChatTicketResendService::maskPhone('+33612345678'));
 
         $this->assertSame('123456', LiveChatTicketResendService::extractCode('123 456'));
         $this->assertSame('123456', LiveChatTicketResendService::extractCode('Le code c\'est 123456'));
@@ -281,7 +320,7 @@ class LiveChatTicketResendTest extends TestCase
         return $match[1];
     }
 
-    private function resendAnswer(?string $firstName, ?string $phone, string $message = 'Je regarde ça.'): ClaudeStructuredAnswerDTO
+    private function resendAnswer(?string $firstName, ?string $phone, string $message = 'Je regarde ça.', ?string $email = null): ClaudeStructuredAnswerDTO
     {
         return new ClaudeStructuredAnswerDTO(
             data: [
@@ -293,6 +332,7 @@ class LiveChatTicketResendTest extends TestCase
                 'question_for_organizer' => null,
                 'resend_first_name' => $firstName,
                 'resend_phone' => $phone,
+                'resend_email' => $email,
             ],
             model: 'claude-haiku-5-5',
             inputTokens: 1200,
