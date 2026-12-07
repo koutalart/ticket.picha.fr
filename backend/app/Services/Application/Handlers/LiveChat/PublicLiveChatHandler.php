@@ -48,9 +48,14 @@ class PublicLiveChatHandler
      * @throws LiveChatLimitReachedException
      * @throws Throwable
      */
-    public function post(string $sessionId, string $message, string $ip): LiveChatTurnDTO
-    {
-        return $this->liveChatService->post($sessionId, $message, $ip);
+    public function post(
+        string $sessionId,
+        string $message,
+        string $ip,
+        bool $bookingButtonShown = false,
+        bool $bookingFormOnPage = false,
+    ): LiveChatTurnDTO {
+        return $this->liveChatService->post($sessionId, $message, $ip, $bookingButtonShown, $bookingFormOnPage);
     }
 
     /**

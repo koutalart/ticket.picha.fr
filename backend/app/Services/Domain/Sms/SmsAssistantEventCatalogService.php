@@ -185,16 +185,20 @@ class SmsAssistantEventCatalogService
             default => SmsAssistantTicketInfoDTO::NOT_ON_SALE,
         };
 
+        $amount = match (true) {
+            $product->isFreeType() || $price->isFree() => 0.0,
+            $product->isDonationType() => null,
+            default => $price->getPrice(),
+        };
+        $protection = (float) ($price->getRefundProtectionIncluded() ?? 0);
+
         return new SmsAssistantTicketInfoDTO(
             name: $name,
-            price: match (true) {
-                $product->isFreeType() || $price->isFree() => 0.0,
-                $product->isDonationType() => null,
-                default => $price->getPrice(),
-            },
+            price: $amount,
             currency: $event->getCurrency(),
             availability: $availability,
             description: $withDetails ? self::plainText($product->getDescription()) : null,
+            mandatoryRefundProtection: $amount !== null && $amount > 0 && $protection > 0 ? round($protection, 2) : null,
         );
     }
 

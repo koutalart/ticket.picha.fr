@@ -19,6 +19,8 @@ class LiveChatRequestDTO extends BaseDataObject
      * @param  array<int, array<string, string>>  $publications  latest publications of the organizer
      * @param  string|null  $questionContactNote  what to say about the contact details of a question kept for them
      * @param  array<int, array<string, mixed>>  $promoCodes  per event id: the highlighted public promo code still valid, with its conditions
+     * @param  bool  $bookingButtonShown  the chat window says it shows the « Réserver » button of the current event in its header
+     * @param  bool  $bookingFormOnPage  the chat window says the page behind it holds the ticket form of the current event
      */
     public function __construct(
         public readonly int $organizerId,
@@ -43,5 +45,7 @@ class LiveChatRequestDTO extends BaseDataObject
         public readonly ?string $questionContactNote = null,
         public readonly bool $ticketResendAvailable = false,
         public readonly array $promoCodes = [],
+        public readonly bool $bookingButtonShown = false,
+        public readonly bool $bookingFormOnPage = false,
     ) {}
 }
