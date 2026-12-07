@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Application\Handlers\Event;
 
+use HiEvents\Jobs\Event\PrepareEventSharingDefaultsJob;
 use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Exceptions\OrganizerNotFoundException;
@@ -40,6 +41,7 @@ class CreateEventHandler
         $event = $this->databaseManager->transaction(fn() => $this->createEvent($eventData));
 
         $this->defaultRemindersService->createForEventSafely($event);
+        PrepareEventSharingDefaultsJob::dispatch($event->getId());
 
         return $event;
     }
