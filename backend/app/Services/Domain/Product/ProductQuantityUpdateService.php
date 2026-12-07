@@ -36,6 +36,8 @@ class ProductQuantityUpdateService
 
             $this->productPriceRepository->updateWhere([
                 'quantity_sold' => DB::raw('quantity_sold + ' . $adjustment),
+                // A sale is not a change of the ticket: updated_at keeps dating its last real edit (hand-written SEO relies on it).
+                'updated_at' => DB::raw('updated_at'),
             ], [
                 'id' => $priceId,
             ]);
@@ -53,6 +55,7 @@ class ProductQuantityUpdateService
 
             $this->productPriceRepository->updateWhere([
                 'quantity_sold' => DB::raw('GREATEST(0, quantity_sold - ' . $adjustment . ')'),
+                'updated_at' => DB::raw('updated_at'),
             ], [
                 'id' => $priceId,
             ]);
