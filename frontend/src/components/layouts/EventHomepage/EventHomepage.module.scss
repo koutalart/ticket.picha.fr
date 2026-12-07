@@ -947,8 +947,12 @@ $transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 .organizerAvatar {
   width: 72px;
   height: 72px;
+  box-sizing: border-box;
+  padding: 9px;
   border-radius: $radius-md;
-  object-fit: cover;
+  background: var(--theme-surface, #fff);
+  border: 1px solid var(--theme-border, rgba(0, 0, 0, 0.08));
+  object-fit: contain;
   flex-shrink: 0;
 }
 
