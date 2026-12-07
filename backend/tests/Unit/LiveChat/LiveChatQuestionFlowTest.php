@@ -137,7 +137,7 @@ class LiveChatQuestionFlowTest extends TestCase
         $this->assertSame([
             'Le D est bien au programme samedi.',
             'Je demande confirmation et je vous redis ici.',
-            "Je la transmets à l'organisateur. Vous me laissez votre numéro ou votre e-mail pour qu'il puisse vous répondre ?",
+            "Je vérifie. Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?",
         ], $agent);
 
         $question = DB::table('live_chat_questions')->where('organizer_id', $this->organizerId)->first();
@@ -160,7 +160,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.pending_question', true);
 
         $this->assertSame(
-            ["Merci, je transmets votre question à l'organisateur, il vous répond au ".self::VISITOR.'.'],
+            ["Merci, je vérifie et je vous réponds au ".self::VISITOR.'.'],
             collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
         $question = DB::table('live_chat_questions')->first();
@@ -184,7 +184,7 @@ class LiveChatQuestionFlowTest extends TestCase
 
         $this->chat('post', '/public/live-chat/contact', $sessionId, ['email' => 'Visiteur@Example.com'])
             ->assertOk()
-            ->assertJsonPath('data.messages.0.content', "Merci, je transmets votre question à l'organisateur, il vous répond par e-mail à visiteur@example.com.")
+            ->assertJsonPath('data.messages.0.content', "Merci, je vérifie et je vous réponds par e-mail à visiteur@example.com.")
             ->assertJsonPath('data.pending_question', true);
 
         $this->assertSame('AWAITING', DB::table('live_chat_questions')->value('status'));
@@ -207,7 +207,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.ask_contact', true);
         $this->assertSame(
-            ["C'est à Mamoudzou.", "Vous pouvez me laisser un numéro ou un e-mail juste en dessous ? C'est pour que l'organisateur puisse vous répondre."],
+            ["C'est à Mamoudzou.", "Vous pouvez me laisser un numéro ou un e-mail juste en dessous ? C'est pour que je puisse vous répondre."],
             collect($second->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
         $this->assertSame(2, (int) DB::table('live_chat_questions')->value('contact_requests'));
@@ -223,7 +223,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.pending_question', true);
 
         $this->assertSame(
-            ['Bonne soirée à vous.', "Pas de souci, je transmets quand même votre question à l'organisateur. Sans numéro ni e-mail, on ne pourra pas vous prévenir : sa réponse s'affichera ici, si vous revenez sur cette page depuis le même appareil."],
+            ['Bonne soirée à vous.', "Pas de souci, je vérifie quand même. Sans numéro ni e-mail, je ne pourrai pas vous prévenir : ma réponse s'affichera ici, si vous revenez sur cette page depuis le même appareil."],
             collect($third->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
         $this->assertSame('AWAITING', DB::table('live_chat_questions')->value('status'));
@@ -243,7 +243,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.ask_contact', false);
 
         $this->assertStringContainsString(
-            "sa réponse s'affichera ici",
+            "ma réponse s'affichera ici",
             (string) collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->last(),
         );
         $this->assertNotNull(DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('contact_declined_at'));
@@ -284,7 +284,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.ask_contact', true);
 
         $this->assertSame(
-            ["Je fais suivre votre demande à l'organisateur.", "Vous me laissez votre numéro ou votre e-mail pour que l'organisateur puisse vous répondre ?"],
+            ["Je fais suivre votre demande à l'organisateur.", "Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?"],
             collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
     }

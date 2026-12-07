@@ -109,7 +109,7 @@ class LiveChatApiTest extends TestCase
         $this->chat('post', '/public/live-chat/contact', $sessionId, ['phone' => '0639 12 34 56'])
             ->assertOk()
             ->assertJsonPath('data.contact_given', true)
-            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. L'organisateur vous recontacte au +262639123456.");
+            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. Je vous recontacte au +262639123456.");
 
         $this->assertSame(0, DB::table('sms_conversations')->where('organizer_id', $this->organizerId)->count());
         Mail::assertQueued(LiveChatContactAlertMail::class, fn (LiveChatContactAlertMail $mail) => $mail->hasTo('orga@example.com'));
@@ -278,7 +278,7 @@ class LiveChatApiTest extends TestCase
         $this->chat('post', '/public/live-chat/contact', $sessionId, ['phone' => '0639 12 34 56'])
             ->assertOk()
             ->assertJsonPath('data.contact_given', true)
-            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. L'organisateur vous répond par SMS au +262639123456.");
+            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. Je vous réponds par SMS au +262639123456.");
 
         $conversation = DB::table('sms_conversations')->where('organizer_id', $this->organizerId)->first();
         $this->assertSame('+262639123456', $conversation->phone);
@@ -335,7 +335,7 @@ class LiveChatApiTest extends TestCase
 
         $conversationId = DB::table('sms_conversations')->where('organizer_id', $this->organizerId)->value('id');
         $this->assertSame(
-            ["Merci, c'est noté. L'organisateur vous répond par SMS au +262639123456.", 'Merci beaucoup', 'Merci, il vous répond vite.'],
+            ["Merci, c'est noté. Je vous réponds par SMS au +262639123456.", 'Merci beaucoup', 'Merci, il vous répond vite.'],
             DB::table('sms_messages')->where('sms_conversation_id', $conversationId)->orderBy('id')->pluck('content')->all(),
         );
     }
@@ -391,7 +391,7 @@ class LiveChatApiTest extends TestCase
 
         $this->chat('post', '/public/live-chat/contact', $sessionId, ['email' => 'Visiteur@Example.test'])
             ->assertOk()
-            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. L'organisateur vous répond par e-mail à visiteur@example.test.");
+            ->assertJsonPath('data.messages.0.content', "Merci, c'est noté. Je vous réponds par e-mail à visiteur@example.test.");
 
         $this->assertSame(0, DB::table('sms_conversations')->where('organizer_id', $this->organizerId)->count());
         $session = DB::table('live_chat_sessions')->where('public_id', $sessionId)->first();
@@ -518,7 +518,7 @@ class LiveChatApiTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.ask_contact', true);
 
-        $this->assertStringContainsString("l'organisateur", $response->json('data.messages.1.content'));
+        $this->assertStringContainsString('je reviens vers vous', $response->json('data.messages.1.content'));
         $this->assertTrue((bool) DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('needs_follow_up'));
     }
 
