@@ -11,9 +11,10 @@ import {useUrlHash} from "../../../hooks/useUrlHash.ts";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {useGetEventProductCategories} from "../../../queries/useGetProductCategories.ts";
 import {SearchBar} from "../../common/SearchBar";
-import {useState} from "react";
+import {useMemo, useState} from "react";
 import {CreateProductCategoryModal} from "../../modals/CreateProductCategoryModal";
 import {IdParam} from "../../../types.ts";
+import {useIsCurrentUserSuperAdmin} from "../../../hooks/useIsCurrentUserAdmin.ts";
 
 export const Products = () => {
     const [createProductModalOpen, {
@@ -30,7 +31,17 @@ export const Products = () => {
     const [selectedCategoryId, setSelectedCategoryId] = useState<IdParam>(undefined);
 
     const productCategoriesQuery = useGetEventProductCategories(eventId);
-    const productCategories = productCategoriesQuery?.data?.data;
+    const isSuperAdmin = useIsCurrentUserSuperAdmin();
+    const allCategories = productCategoriesQuery?.data?.data;
+    // The peace of mind option is PICHA's own fee, never one of the organizer's tickets: only PICHA admins see it here.
+    const productCategories = useMemo(() => (isSuperAdmin || !allCategories)
+        ? allCategories
+        : allCategories
+            .filter((category) => !(category.products?.length && category.products.every((product) => product.is_refund_protection)))
+            .map((category) => ({
+                ...category,
+                products: (category.products ?? []).filter((product) => !product.is_refund_protection),
+            })), [allCategories, isSuperAdmin]);
 
     useUrlHash('create-product', () => openCreateProductModal());
 
