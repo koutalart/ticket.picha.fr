@@ -958,7 +958,7 @@ class LiveChatService
                 smsConversationId: $session->getSmsConversationId(),
                 organizerName: $organizer->getName(),
                 timezone: $organizer->getTimezone() ?: 'UTC',
-                instructions: $settings->getAssistantInstructions(),
+                instructions: null,
                 tutoiement: $tutoiement,
                 contactKnown: $contactKnown,
                 currentEventId: $session->getEventId(),
