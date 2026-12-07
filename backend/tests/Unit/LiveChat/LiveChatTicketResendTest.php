@@ -127,6 +127,7 @@ class LiveChatTicketResendTest extends TestCase
 
         $this->assertSame([], $this->sentSms);
         $this->assertSame(0, DB::table('live_chat_ticket_resend_requests')->where('status', 'CODE_SENT')->count());
+        $this->assertSame('+262639123456', DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('visitor_phone'));
     }
 
     public function test_tickets_go_to_the_email_of_the_order_when_the_visitor_gives_it(): void
@@ -154,7 +155,7 @@ class LiveChatTicketResendTest extends TestCase
 
         $this->say($sessionId, 'jo@exemple.fr')
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', "Je ne trouve pas non plus de commande avec cet e-mail. Je transmets votre demande à l'organisateur, il va regarder ça.");
+            ->assertJsonPath('data.messages.1.content', "Je ne trouve pas non plus de commande avec cet e-mail. Je vérifie de mon côté et je reviens vers vous.");
 
         $this->assertTrue((bool) DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('needs_follow_up'));
     }
@@ -244,7 +245,7 @@ class LiveChatTicketResendTest extends TestCase
         }
         $this->say($sessionId, self::VISITOR_MESSAGE)
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', "Plusieurs codes ont déjà été demandés. Je transmets votre demande à l'organisateur, il va regarder ça.");
+            ->assertJsonPath('data.messages.1.content', "Plusieurs codes ont déjà été demandés. Je regarde votre commande moi-même et je reviens vers vous.");
 
         $this->assertCount(3, $this->sentSms);
         $this->assertTrue((bool) DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('needs_follow_up'));

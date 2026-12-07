@@ -75,37 +75,37 @@ class LiveChatService
     public const CONTACT_FROM_MESSAGE = 3;
 
     private const HOLDING_REPLIES_VOUS = [
-        "Je transmets votre question à l'organisateur, il va regarder ça.",
-        "Bonne question, je la fais suivre à l'organisateur pour être sûre de bien vous répondre.",
-        "Je préfère laisser l'organisateur vous répondre là-dessus, je lui transmets.",
+        'Je vérifie ça et je reviens vers vous.',
+        'Bonne question, je vérifie pour être sûre de bien vous répondre.',
+        "Je préfère vérifier avant de vous répondre là-dessus, je m'en occupe.",
     ];
 
     private const HOLDING_REPLIES_TU = [
-        "Je transmets ta question à l'organisateur, il va regarder ça.",
-        "Bonne question, je la fais suivre à l'organisateur pour être sûre de bien te répondre.",
-        "Je préfère laisser l'organisateur te répondre là-dessus, je lui transmets.",
+        'Je vérifie ça et je reviens vers toi.',
+        'Bonne question, je vérifie pour être sûre de bien te répondre.',
+        "Je préfère vérifier avant de te répondre là-dessus, je m'en occupe.",
     ];
 
     private const CONTACT_FOR_QUESTION_VOUS = [
-        "Je la transmets à l'organisateur. Vous me laissez votre numéro ou votre e-mail pour qu'il puisse vous répondre ?",
-        "Je pose la question à l'organisateur. Laissez-moi un numéro ou un e-mail pour que sa réponse vous arrive.",
-        "Je transmets à l'organisateur. Pour qu'il vous réponde, il me faut votre numéro de téléphone ou votre e-mail.",
+        'Je vérifie. Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?',
+        'Je me renseigne. Laissez-moi un numéro ou un e-mail pour que ma réponse vous arrive.',
+        'Je vérifie. Pour vous répondre, il me faut votre numéro de téléphone ou votre e-mail.',
     ];
 
     private const CONTACT_FOR_QUESTION_TU = [
-        "Je la transmets à l'organisateur. Tu me laisses ton numéro ou ton e-mail pour qu'il puisse te répondre ?",
-        "Je pose la question à l'organisateur. Laisse-moi un numéro ou un e-mail pour que sa réponse t'arrive.",
-        "Je transmets à l'organisateur. Pour qu'il te réponde, il me faut ton numéro de téléphone ou ton e-mail.",
+        'Je vérifie. Tu me laisses ton numéro ou ton e-mail pour que je puisse te répondre ?',
+        "Je me renseigne. Laisse-moi un numéro ou un e-mail pour que ma réponse t'arrive.",
+        'Je vérifie. Pour te répondre, il me faut ton numéro de téléphone ou ton e-mail.',
     ];
 
     private const CONTACT_FOR_FOLLOW_UP_VOUS = [
-        'Vous me laissez votre numéro ou votre e-mail pour que l\'organisateur puisse vous répondre ?',
-        'Laissez-moi un numéro ou un e-mail, c\'est pour que l\'organisateur puisse revenir vers vous.',
+        'Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?',
+        'Laissez-moi un numéro ou un e-mail, c\'est pour pouvoir revenir vers vous.',
     ];
 
     private const CONTACT_FOR_FOLLOW_UP_TU = [
-        'Tu me laisses ton numéro ou ton e-mail pour que l\'organisateur puisse te répondre ?',
-        'Laisse-moi un numéro ou un e-mail, c\'est pour que l\'organisateur puisse revenir vers toi.',
+        'Tu me laisses ton numéro ou ton e-mail pour que je puisse te répondre ?',
+        'Laisse-moi un numéro ou un e-mail, c\'est pour pouvoir revenir vers toi.',
     ];
 
     /**
@@ -115,23 +115,23 @@ class LiveChatService
     private const TOPICS_ASKED_AS_QUESTION = ['minor', 'accessibility'];
 
     private const CONTACT_AGAIN_VOUS = [
-        'Juste un numéro ou un e-mail dans le petit formulaire en dessous, et la réponse de l\'organisateur vous arrive directement.',
-        'Vous pouvez me laisser un numéro ou un e-mail juste en dessous ? C\'est pour que l\'organisateur puisse vous répondre.',
+        'Juste un numéro ou un e-mail dans le petit formulaire en dessous, et ma réponse vous arrive directement.',
+        'Vous pouvez me laisser un numéro ou un e-mail juste en dessous ? C\'est pour que je puisse vous répondre.',
     ];
 
     private const CONTACT_AGAIN_TU = [
-        'Juste un numéro ou un e-mail dans le petit formulaire en dessous, et la réponse de l\'organisateur t\'arrive directement.',
-        'Tu peux me laisser un numéro ou un e-mail juste en dessous ? C\'est pour que l\'organisateur puisse te répondre.',
+        'Juste un numéro ou un e-mail dans le petit formulaire en dessous, et ma réponse t\'arrive directement.',
+        'Tu peux me laisser un numéro ou un e-mail juste en dessous ? C\'est pour que je puisse te répondre.',
     ];
 
     private const WITHOUT_CONTACT_VOUS = [
-        'Pas de souci, je transmets quand même votre question à l\'organisateur. Sans numéro ni e-mail, on ne pourra pas vous prévenir : sa réponse s\'affichera ici, si vous revenez sur cette page depuis le même appareil.',
-        'D\'accord, je transmets votre question à l\'organisateur. Comme je n\'ai pas de quoi vous joindre, sa réponse s\'affichera ici quand vous reviendrez sur cette page, depuis le même appareil.',
+        'Pas de souci, je vérifie quand même. Sans numéro ni e-mail, je ne pourrai pas vous prévenir : ma réponse s\'affichera ici, si vous revenez sur cette page depuis le même appareil.',
+        'D\'accord, je vérifie. Comme je n\'ai pas de quoi vous joindre, ma réponse s\'affichera ici quand vous reviendrez sur cette page, depuis le même appareil.',
     ];
 
     private const WITHOUT_CONTACT_TU = [
-        'Pas de souci, je transmets quand même ta question à l\'organisateur. Sans numéro ni e-mail, on ne pourra pas te prévenir : sa réponse s\'affichera ici, si tu reviens sur cette page depuis le même appareil.',
-        'D\'accord, je transmets ta question à l\'organisateur. Comme je n\'ai pas de quoi te joindre, sa réponse s\'affichera ici quand tu reviendras sur cette page, depuis le même appareil.',
+        'Pas de souci, je vérifie quand même. Sans numéro ni e-mail, je ne pourrai pas te prévenir : ma réponse s\'affichera ici, si tu reviens sur cette page depuis le même appareil.',
+        'D\'accord, je vérifie. Comme je n\'ai pas de quoi te joindre, ma réponse s\'affichera ici quand tu reviendras sur cette page, depuis le même appareil.',
     ];
 
     public function __construct(
@@ -489,8 +489,8 @@ class LiveChatService
             }
 
             $holding = $this->addMessage($session, LiveChatAuthorType::AGENT, $this->isTutoiement($session->getOrganizerId())
-                ? "C'est noté, l'organisateur a tes coordonnées et te répond dès que possible."
-                : "C'est noté, l'organisateur a vos coordonnées et vous répond dès que possible.");
+                ? "C'est noté, j'ai tes coordonnées et je te réponds dès que possible."
+                : "C'est noté, j'ai vos coordonnées et je vous réponds dès que possible.");
             if ($session->getSmsConversationId() !== null) {
                 $this->handoffService->appendToConversation($settings, $session, $holding, true);
             }
@@ -520,6 +520,7 @@ class LiveChatService
             default => null,
         };
         if ($resend !== null) {
+            $session = $this->keepResendContact($session, $reply);
             $reply = new LiveChatReplyDTO(
                 messages: $resend->messages,
                 needsFollowUp: $resend->needsFollowUp,
@@ -772,10 +773,10 @@ class LiveChatService
     public static function forwardConfirmation(bool $tutoiement, ?string $phone, ?string $email): string
     {
         return match (true) {
-            $phone !== null && $tutoiement => "Merci, je transmets ta question à l'organisateur, il te répond au {$phone}.",
-            $phone !== null => "Merci, je transmets votre question à l'organisateur, il vous répond au {$phone}.",
-            $tutoiement => "Merci, je transmets ta question à l'organisateur, il te répond par e-mail à {$email}.",
-            default => "Merci, je transmets votre question à l'organisateur, il vous répond par e-mail à {$email}.",
+            $phone !== null && $tutoiement => "Merci, je vérifie et je te réponds au {$phone}.",
+            $phone !== null => "Merci, je vérifie et je vous réponds au {$phone}.",
+            $tutoiement => "Merci, je vérifie et je te réponds par e-mail à {$email}.",
+            default => "Merci, je vérifie et je vous réponds par e-mail à {$email}.",
         };
     }
 
@@ -807,12 +808,12 @@ class LiveChatService
         $hasHeldQuestion = $this->questionService->heldForSession($session->getId())->isNotEmpty();
         $confirmation = match (true) {
             $hasHeldQuestion => self::forwardConfirmation($tutoiement, $normalizedPhone, $email),
-            $bySms && $tutoiement => "Merci, c'est noté. L'organisateur te répond par SMS au {$normalizedPhone}.",
-            $bySms => "Merci, c'est noté. L'organisateur vous répond par SMS au {$normalizedPhone}.",
-            $normalizedPhone !== null && $tutoiement => "Merci, c'est noté. L'organisateur te recontacte au {$normalizedPhone}.",
-            $normalizedPhone !== null => "Merci, c'est noté. L'organisateur vous recontacte au {$normalizedPhone}.",
-            $tutoiement => "Merci, c'est noté. L'organisateur te répond par e-mail à {$email}.",
-            default => "Merci, c'est noté. L'organisateur vous répond par e-mail à {$email}.",
+            $bySms && $tutoiement => "Merci, c'est noté. Je te réponds par SMS au {$normalizedPhone}.",
+            $bySms => "Merci, c'est noté. Je vous réponds par SMS au {$normalizedPhone}.",
+            $normalizedPhone !== null && $tutoiement => "Merci, c'est noté. Je te recontacte au {$normalizedPhone}.",
+            $normalizedPhone !== null => "Merci, c'est noté. Je vous recontacte au {$normalizedPhone}.",
+            $tutoiement => "Merci, c'est noté. Je te réponds par e-mail à {$email}.",
+            default => "Merci, c'est noté. Je vous réponds par e-mail à {$email}.",
         };
 
         $turn = $this->databaseManager->transaction(function () use ($session, $settings, $normalizedPhone, $email, $confirmation, $bySms) {
@@ -1039,6 +1040,30 @@ class LiveChatService
         $contact = $session->getVisitorPhone() ?? $session->getVisitorEmail() ?? 'chat:'.$session->getPublicId();
 
         return $this->router->decide('billetterie-chat', $contact, 'chat', $content, $session->getOrganizerId())->allowed;
+    }
+
+    /**
+     * The number or e-mail given to find the tickets is kept as the contact of the chat: never asked again, and the
+     * chat joins the same person on the other channels.
+     */
+    private function keepResendContact(LiveChatSessionDomainObject $session, LiveChatReplyDTO $reply): LiveChatSessionDomainObject
+    {
+        $texts = $this->visitorTexts($session);
+        $phone = $reply->ticketResendPhone !== null ? LiveChatTicketResendService::normalizePhone($reply->ticketResendPhone) : null;
+        $digits = $phone !== null ? substr($phone, -9) : null;
+        $phoneWritten = $digits !== null && collect($texts)->contains(
+            fn (string $text) => str_contains(preg_replace('/\D+/', '', $text) ?? '', $digits)
+        );
+        $email = $reply->ticketResendEmail !== null ? Str::lower(trim($reply->ticketResendEmail)) : null;
+        $emailWritten = $email !== null && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+            && collect($texts)->contains(fn (string $text) => str_contains(Str::lower($text), $email));
+
+        $changes = array_filter([
+            LiveChatSessionDomainObjectAbstract::VISITOR_PHONE => $phoneWritten && $session->getVisitorPhone() === null ? $phone : null,
+            LiveChatSessionDomainObjectAbstract::VISITOR_EMAIL => $emailWritten && $session->getVisitorEmail() === null ? $email : null,
+        ]);
+
+        return $changes !== [] ? $this->sessionRepository->updateFromArray($session->getId(), $changes) : $session;
     }
 
     private function contactKnown(LiveChatSessionDomainObject $session): bool
