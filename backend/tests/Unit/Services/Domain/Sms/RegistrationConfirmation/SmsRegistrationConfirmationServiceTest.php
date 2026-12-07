@@ -22,6 +22,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsCustomerDirectoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsOptOutRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsRegistrationConfirmationRepositoryInterface;
+use HiEvents\Services\Domain\PublicUrl\PublicBaseUrlResolver;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsReminderAttendeeDTO;
 use HiEvents\Services\Domain\Sms\RegistrationConfirmation\SmsRegistrationConfirmationService;
@@ -209,9 +210,34 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
         $this->assertSame(['status' => 'SENT', 'sms_message_id' => 501], $this->updates[1]);
     }
 
-    public function test_the_link_and_its_label_are_removed_when_there_is_no_personal_link(): void
+    public function test_without_attendance_responses_the_second_sms_is_the_ticket_link(): void
+    {
+        $resolver = Mockery::mock(PublicBaseUrlResolver::class);
+        $resolver->shouldReceive('forEvent')->andReturn('https://ticket.picha.fr');
+        $this->app->instance(PublicBaseUrlResolver::class, $resolver);
+        $this->linkProvider->shouldReceive('findForAttendee')->andReturnNull();
+        $this->attendeeRepository->shouldReceive('findFirst')->andReturnUsing(
+            fn (int $id) => (new AttendeeDomainObject)->setId($id)->setShortId('a'.$id)->setStatus(AttendeeStatus::ACTIVE->name)
+        );
+        $this->shortLinkService->shouldReceive('shorten')->andReturnUsing(
+            fn (EventDomainObject $event, string $url) => 'https://ticket.picha.fr/q/'.(str_contains($url, '/a1') ? 'billet-a1' : 'x')
+        );
+        $this->settingsRepository->shouldReceive('findFirstWhere')->andReturn($this->settings(true, null)->setAllowAttendeeAttendanceResponse(false));
+        $this->attendees([$this->attendee(1, '+262639250206', 'Awa')]);
+
+        $this->service->sendForOrder(self::ORDER_ID);
+
+        $this->assertSame(
+            "C'est validé, votre place pour Konka Wawa est réservée. Rendez-vous le samedi 24 octobre, accueil dès 20h00. Votre billet : lien ci-dessous",
+            $this->sent[0]->content,
+        );
+        $this->assertSame('https://ticket.picha.fr/q/billet-a1', $this->links[0]->content);
+    }
+
+    public function test_the_link_and_its_label_are_removed_when_no_link_can_be_built(): void
     {
         $this->linkProvider->shouldReceive('findForAttendee')->andReturnNull();
+        $this->attendeeRepository->shouldReceive('findFirst')->andReturnNull();
         $this->attendees([$this->attendee(1, '+262639250206', 'Awa')]);
 
         $this->service->sendForOrder(self::ORDER_ID);
@@ -220,7 +246,6 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
             'Bonjour Awa, votre place pour Konka Wawa le samedi 24 octobre à 20h00 est réservée.',
             $this->sent[0]->content,
         );
-        $this->assertStringNotContainsString('http', $this->sent[0]->content);
         $this->assertSame([], $this->links);
     }
 
@@ -595,6 +620,7 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
         return (new EventSettingDomainObject)
             ->setEventId(self::EVENT_ID)
             ->setSmsRegistrationConfirmationEnabled($enabled)
-            ->setSmsRegistrationConfirmationMessage($message);
+            ->setSmsRegistrationConfirmationMessage($message)
+            ->setAllowAttendeeAttendanceResponse(true);
     }
 }
