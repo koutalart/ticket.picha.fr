@@ -299,8 +299,11 @@ $transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 .organizerPillAvatar {
   width: 28px;
   height: 28px;
+  box-sizing: border-box;
+  padding: 3px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #fff;
   border: 2px solid var(--content-bg-color);
 }
 
