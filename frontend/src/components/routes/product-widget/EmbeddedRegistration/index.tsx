@@ -1781,9 +1781,9 @@ export const EmbeddedRegistration = ({
                         {renderDeviceMemoryNote(step)}
                         {renderConsents(step)}
                         {renderAgreements()}
+                        {isPaidMode && renderIncludedProtection()}
                         {isPaidMode && SHOW_PROTECTION_AND_TOTAL_ON_CONTACT_STEP && (
                             <>
-                                {renderIncludedProtection()}
                                 {renderProtectionOffer()}
                                 {renderPayableTotal()}
                             </>
