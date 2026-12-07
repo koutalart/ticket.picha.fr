@@ -439,30 +439,30 @@ export const EmbeddedRegistration = ({
         if (!isPaidMode) {
             return;
         }
-        const pool = new Map<string, ParticipantValue[]>();
+        // Participants keep their order (participant 1 stays the buyer); new places are added at the end.
+        const remaining = new Map(selectedTicketItems.map(item => [item.key, item.quantity]));
+        const rows: ParticipantValue[] = [];
         form.values.products.forEach(participant => {
-            if (participant.line_key) {
-                pool.set(participant.line_key, [...(pool.get(participant.line_key) ?? []), participant]);
+            const left = participant.line_key ? remaining.get(participant.line_key) ?? 0 : 0;
+            if (participant.line_key && left > 0) {
+                rows.push(participant);
+                remaining.set(participant.line_key, left - 1);
             }
         });
-        form.setFieldValue('products', selectedTicketItems.flatMap(item =>
-            Array.from({length: item.quantity}, () => {
-                const base: ParticipantValue = pool.get(item.key)?.shift() ?? {
-                    key: nextParticipantKey(),
-                    line_key: item.key,
-                    first_name: '',
-                    last_name: '',
-                    birth_date: '',
-                    questions: [],
-                };
-                return {
-                    ...base,
-                    questions: questionsForProduct(item.product.id).map(question =>
-                        base.questions.find(answer => answer.question_id === question.id) ?? emptyAnswer(question)
-                    ),
-                };
-            })
-        ));
+        selectedTicketItems.forEach(item => {
+            for (let count = remaining.get(item.key) ?? 0; count > 0; count--) {
+                rows.push({key: nextParticipantKey(), line_key: item.key, first_name: '', last_name: '', birth_date: '', questions: []});
+            }
+        });
+        form.setFieldValue('products', rows.map(base => {
+            const item = selectedTicketItems.find(candidate => candidate.key === base.line_key);
+            return {
+                ...base,
+                questions: (item ? questionsForProduct(item.product.id) : []).map(question =>
+                    base.questions.find(answer => answer.question_id === question.id) ?? emptyAnswer(question)
+                ),
+            };
+        }));
     }, [isPaidMode, ticketSignature, productQuestions]);
 
     useEffect(() => {
@@ -1169,35 +1169,37 @@ export const EmbeddedRegistration = ({
         .filter(item => Number(item.product.id) === Number(productId))
         .reduce((sum, item) => sum + item.quantity, 0);
 
-    // A participant added on the participants step takes the ticket of the last participant row.
-    const lastParticipantLineKey = form.values.products[form.values.products.length - 1]?.line_key;
-    const addTargetItem = selectedTicketItems.find(item => item.key === lastParticipantLineKey)
-        ?? selectedTicketItems[selectedTicketItems.length - 1];
-    const addTargetLine = checkoutLines.find(line => line.key === addTargetItem?.key);
-    const paidPlacesLeft = addTargetItem && addTargetLine
-        ? Math.max(0, Math.min(
-            addTargetLine.max - addTargetItem.quantity,
-            getProductMaxPerOrder(addTargetItem.product) - productQuantityInSelection(addTargetItem.product.id),
-        ))
-        : 0;
+    // On the participants step, a place can be added for any ticket on sale, not only the last one chosen.
+    const addableTicketLines = checkoutLines.filter(line => line.isTicket).map(line => {
+        const quantity = selectedTicketItems.find(item => item.key === line.key)?.quantity ?? 0;
+        const step = quantity === 0 ? Math.max(1, Number(line.product.min_per_order) || 1) : 1;
+        const left = Math.max(0, Math.min(
+            line.max - quantity,
+            getProductMaxPerOrder(line.product) - productQuantityInSelection(line.product.id),
+        ));
+        return {line, quantity, step, left, canAdd: left >= step};
+    });
+    const paidPlacesLeft = addableTicketLines.reduce((sum, entry) => sum + entry.left, 0);
 
-    const addPaidParticipant = () => {
-        if (!addTargetItem || paidPlacesLeft <= 0) {
+    const addPaidParticipant = (lineKey: string) => {
+        const entry = addableTicketLines.find(candidate => candidate.line.key === lineKey);
+        if (!entry || !entry.canAdd) {
             return;
         }
         hasInteracted.current = true;
-        const participant: ParticipantValue = {
+        const added: ParticipantValue[] = Array.from({length: entry.step}, () => ({
             key: nextParticipantKey(),
-            line_key: addTargetItem.key,
+            line_key: entry.line.key,
             first_name: '',
             last_name: '',
             birth_date: '',
-            questions: questionsForProduct(addTargetItem.product.id).map(emptyAnswer),
-        };
-        const lastIndexOfLine = form.values.products.map(row => row.line_key).lastIndexOf(addTargetItem.key);
-        form.insertListItem('products', participant, lastIndexOfLine + 1);
-        setSelection(previous => ({...previous, [addTargetItem.key]: addTargetItem.quantity + 1}));
-        pendingFocus.current = participant.key;
+            questions: questionsForProduct(entry.line.product.id).map(emptyAnswer),
+        }));
+        const lastIndexOfLine = form.values.products.map(row => row.line_key).lastIndexOf(entry.line.key);
+        const insertAt = lastIndexOfLine >= 0 ? lastIndexOfLine + 1 : form.values.products.length;
+        added.forEach((participant, offset) => form.insertListItem('products', participant, insertAt + offset));
+        setSelection(previous => ({...previous, [entry.line.key]: entry.quantity + entry.step}));
+        pendingFocus.current = added[0].key;
     };
 
     const canRemoveParticipant = (participant: ParticipantValue, index: number) => {
@@ -1948,18 +1950,37 @@ export const EmbeddedRegistration = ({
                                 </span>
                             </div>
                         )}
-                        {isPaidMode && addTargetItem && (
+                        {isPaidMode && addableTicketLines.length > 0 && (
                             <div className={classes.addRow}>
-                                <button
-                                    type="button"
-                                    className={classes.addButton}
-                                    onClick={addPaidParticipant}
-                                    disabled={paidPlacesLeft <= 0}
-                                    data-focus-key="add-participant"
-                                >
-                                    <IconPlus size={18} aria-hidden="true"/>
-                                    {t`Add a participant`}
-                                </button>
+                                {addableTicketLines.length === 1 ? (
+                                    <button
+                                        type="button"
+                                        className={classes.addButton}
+                                        onClick={() => addPaidParticipant(addableTicketLines[0].line.key)}
+                                        disabled={!addableTicketLines[0].canAdd}
+                                        data-focus-key="add-participant"
+                                    >
+                                        <IconPlus size={18} aria-hidden="true"/>
+                                        {t`Add a participant`}
+                                    </button>
+                                ) : addableTicketLines.map(({line, canAdd}, lineIndex) => {
+                                    const label = lineLabel(line);
+                                    const unitPrice = formatAmount(withIncludedRefundProtection(priceWithoutFees(line.price), line.price));
+                                    return (
+                                        <button
+                                            key={line.key}
+                                            type="button"
+                                            className={classes.addButton}
+                                            onClick={() => addPaidParticipant(line.key)}
+                                            disabled={!canAdd}
+                                            aria-label={t`Add a participant: ${label}, ${unitPrice}`}
+                                            data-focus-key={lineIndex === 0 ? 'add-participant' : undefined}
+                                        >
+                                            <IconPlus size={18} aria-hidden="true"/>
+                                            {label} {unitPrice}
+                                        </button>
+                                    );
+                                })}
                                 <span className={classes.addHint}>
                                     {t`${participantsCount} of ${maxParticipants} places`}
                                 </span>
