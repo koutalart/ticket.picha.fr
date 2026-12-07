@@ -10,14 +10,15 @@ use HiEvents\DomainObjects\InvoiceDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
-use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Helper\KioskSentinelEmail;
+use HiEvents\Jobs\Attendee\SendTicketAfterAttendeeContactChangeJob;
 use HiEvents\Mail\Order\OrderFailed;
 use HiEvents\Mail\Organizer\OrderSummaryForOrganizer;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Attendee\SendAttendeeTicketService;
+use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\Email\MailBuilderService;
 use Illuminate\Mail\Mailer;
 
@@ -57,6 +58,10 @@ class SendOrderDetailsService
             $bundledTickets = $this->ticketsBundledWithSummary($order);
             $this->sendOrderSummaryEmails($order, $event, $bundledTickets);
             $this->sendAttendeeTicketEmails($order, $event, $bundledTickets);
+        }
+
+        if ($order->isOrderCompleted()) {
+            $this->sendParticipantTicketSms($order);
         }
 
         if ($order->isOrderFailed() && $order->getEmail()) {
@@ -100,8 +105,20 @@ class SendOrderDetailsService
     }
 
     /**
-     * @param  AttendeeDomainObject[]  $bundledTickets
+     * A participant who left their own phone number at checkout also gets their ticket by SMS (quiet hours respected).
      */
+    private function sendParticipantTicketSms(OrderDomainObject $order): void
+    {
+        $buyerPhone = $order->getPhone();
+        foreach ($order->getAttendees() ?? collect() as $attendee) {
+            if ($attendee->getPhone() === null || $attendee->getPhone() === '' || $attendee->getPhone() === $buyerPhone) {
+                continue;
+            }
+
+            SendTicketAfterAttendeeContactChangeJob::dispatch($attendee->getId(), $order->getEventId(), false, true);
+        }
+    }
+
     /**
      * Every address receives all of its tickets as PDF attachments, at most MAX_TICKETS_PER_EMAIL per e-mail.
      *

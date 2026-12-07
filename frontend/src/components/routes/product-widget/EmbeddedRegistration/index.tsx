@@ -116,8 +116,13 @@ interface ParticipantValue {
     first_name: string;
     last_name: string;
     birth_date: string;
+    contact?: string;
     questions: QuestionAnswerValue[];
 }
+
+const isValidParticipantContact = (value: string): boolean => value.includes('@')
+    ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    : value.replace(/[\s.\-()]/g, '').replace(/^\+/, '').match(/^\d{9,15}$/) !== null;
 
 interface DeliveryChannels {
     email: boolean;
@@ -434,30 +439,30 @@ export const EmbeddedRegistration = ({
         if (!isPaidMode) {
             return;
         }
-        const pool = new Map<string, ParticipantValue[]>();
+        // Participants keep their order (participant 1 stays the buyer); new places are added at the end.
+        const remaining = new Map(selectedTicketItems.map(item => [item.key, item.quantity]));
+        const rows: ParticipantValue[] = [];
         form.values.products.forEach(participant => {
-            if (participant.line_key) {
-                pool.set(participant.line_key, [...(pool.get(participant.line_key) ?? []), participant]);
+            const left = participant.line_key ? remaining.get(participant.line_key) ?? 0 : 0;
+            if (participant.line_key && left > 0) {
+                rows.push(participant);
+                remaining.set(participant.line_key, left - 1);
             }
         });
-        form.setFieldValue('products', selectedTicketItems.flatMap(item =>
-            Array.from({length: item.quantity}, () => {
-                const base: ParticipantValue = pool.get(item.key)?.shift() ?? {
-                    key: nextParticipantKey(),
-                    line_key: item.key,
-                    first_name: '',
-                    last_name: '',
-                    birth_date: '',
-                    questions: [],
-                };
-                return {
-                    ...base,
-                    questions: questionsForProduct(item.product.id).map(question =>
-                        base.questions.find(answer => answer.question_id === question.id) ?? emptyAnswer(question)
-                    ),
-                };
-            })
-        ));
+        selectedTicketItems.forEach(item => {
+            for (let count = remaining.get(item.key) ?? 0; count > 0; count--) {
+                rows.push({key: nextParticipantKey(), line_key: item.key, first_name: '', last_name: '', birth_date: '', questions: []});
+            }
+        });
+        form.setFieldValue('products', rows.map(base => {
+            const item = selectedTicketItems.find(candidate => candidate.key === base.line_key);
+            return {
+                ...base,
+                questions: (item ? questionsForProduct(item.product.id) : []).map(question =>
+                    base.questions.find(answer => answer.question_id === question.id) ?? emptyAnswer(question)
+                ),
+            };
+        }));
     }, [isPaidMode, ticketSignature, productQuestions]);
 
     useEffect(() => {
@@ -516,6 +521,7 @@ export const EmbeddedRegistration = ({
                         first_name: String(participant.first_name ?? ''),
                         last_name: String(participant.last_name ?? ''),
                         birth_date: String(participant.birth_date ?? ''),
+                        contact: String(participant.contact ?? ''),
                         questions: fromDraftAnswers(Array.isArray(participant.questions) ? participant.questions : []),
                     }))
                     : previous.products,
@@ -564,6 +570,8 @@ export const EmbeddedRegistration = ({
         ? isPerTicket || isAgeCheckEnabled || selectedTicketItems.some(item => questionsForProduct(item.product.id).length > 0)
         : !isSinglePersonRegistration || isAgeCheckEnabled || participantQuestions.length > 0;
 
+    const namesOnParticipantsStep = isPaidMode && isPerTicket;
+
     const phoneQuestionIndex = orderQuestions.findIndex(question => question.type === QuestionType.PHONE);
     const phoneQuestion = phoneQuestionIndex >= 0 ? orderQuestions[phoneQuestionIndex] : null;
     const isPhoneSelected = !!phoneQuestion;
@@ -571,7 +579,7 @@ export const EmbeddedRegistration = ({
     const steps = useMemo<Step[]>(() => {
         const result: Step[] = [
             ...(isPaidMode ? [{id: 'selection', kind: 'selection' as StepKind, questionIndexes: [], consentIndexes: []}] : []),
-            {id: 'name', kind: 'name', questionIndexes: [], consentIndexes: []},
+            ...(namesOnParticipantsStep ? [] : [{id: 'name', kind: 'name' as StepKind, questionIndexes: [], consentIndexes: []}]),
         ];
         const contact: Step = {
             id: 'contact',
@@ -594,7 +602,7 @@ export const EmbeddedRegistration = ({
         }
         result.push(contact);
         return result;
-    }, [orderQuestions, isPaidMode, needsParticipantsStep, phoneQuestionIndex]);
+    }, [orderQuestions, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep]);
 
     const safeStepIndex = Math.min(stepIndex, steps.length - 1);
 
@@ -742,6 +750,15 @@ export const EmbeddedRegistration = ({
                 if (isPaidMode ? isPerTicket : index > 0) {
                     if (!participant.first_name.trim()) errors[`products.${index}.first_name`] = requiredMessage;
                 }
+                if (namesOnParticipantsStep) {
+                    if (!participant.last_name.trim()) errors[`products.${index}.last_name`] = requiredMessage;
+                    if (participant.first_name.length > 40) errors[`products.${index}.first_name`] = t`First name must be under 40 characters`;
+                    if (participant.last_name.length > 40) errors[`products.${index}.last_name`] = t`Last name must be under 40 characters`;
+                    const contact = (participant.contact ?? '').trim();
+                    if (index > 0 && contact !== '' && !isValidParticipantContact(contact)) {
+                        errors[`products.${index}.contact`] = t`Enter a valid e-mail or phone number, or leave it empty.`;
+                    }
+                }
                 if (isAgeCheckEnabled && !participant.birth_date) {
                     errors[`products.${index}.birth_date`] = t`Date of birth is required`;
                 }
@@ -766,7 +783,7 @@ export const EmbeddedRegistration = ({
         if (isPaidMode && (phase === 'create' || key.startsWith('promo_code'))) {
             return key.startsWith('promo_code') ? lastStepIndex : indexOf('selection');
         }
-        if (key.startsWith('order.first_name') || key.startsWith('order.last_name')) return indexOf('name');
+        if (key.startsWith('order.first_name') || key.startsWith('order.last_name')) return indexOf(namesOnParticipantsStep ? 'participants' : 'name');
         if (key.startsWith('order.email')) return indexOf('contact');
         const questionMatch = key.match(/^order\.questions\.(\d+)/);
         if (questionMatch) {
@@ -887,8 +904,9 @@ export const EmbeddedRegistration = ({
 
     const submitPaidOrder = () => {
         const {order, products} = form.values;
-        const firstName = order.first_name.trim();
-        const lastName = order.last_name.trim();
+        const buyer = namesOnParticipantsStep && products[0] ? products[0] : order;
+        const firstName = buyer.first_name.trim();
+        const lastName = buyer.last_name.trim();
         const email = order.email.trim();
 
         const createPayload = {
@@ -916,13 +934,16 @@ export const EmbeddedRegistration = ({
                 ...selectedTicketItems.flatMap(item => Array.from({length: item.quantity}, () => item.key)).map((key, index) => {
                     const participant = products[index] ?? products[0];
                     const [product_id, product_price_id] = key.split(':').map(Number);
+                    const contact = isPerTicket && index > 0 && products[index] ? (participant.contact ?? '').trim() : '';
+                    const participantEmail = contact.includes('@') ? contact : email;
                     return {
                         product_id,
                         product_price_id,
                         first_name: isPerTicket ? participant.first_name.trim() : firstName,
                         last_name: isPerTicket ? participant.last_name.trim() : lastName,
-                        email,
-                        email_confirmation: email,
+                        email: participantEmail,
+                        email_confirmation: participantEmail,
+                        ...(contact !== '' && !contact.includes('@') ? {phone: contact} : {}),
                         birth_date: participant.birth_date,
                         questions: toAnswers(participant.questions),
                     };
@@ -1071,6 +1092,10 @@ export const EmbeddedRegistration = ({
             submitRegistration();
             return;
         }
+        if (namesOnParticipantsStep && step.kind === 'participants' && form.values.products[0]) {
+            form.setFieldValue('order.first_name', form.values.products[0].first_name.trim());
+            form.setFieldValue('order.last_name', form.values.products[0].last_name.trim());
+        }
         const nextStep = steps[safeStepIndex + 1];
         const firstParticipant = form.values.products[0];
         if (isPaidMode && isPerTicket && nextStep?.kind === 'participants' && firstParticipant
@@ -1144,35 +1169,37 @@ export const EmbeddedRegistration = ({
         .filter(item => Number(item.product.id) === Number(productId))
         .reduce((sum, item) => sum + item.quantity, 0);
 
-    // A participant added on the participants step takes the ticket of the last participant row.
-    const lastParticipantLineKey = form.values.products[form.values.products.length - 1]?.line_key;
-    const addTargetItem = selectedTicketItems.find(item => item.key === lastParticipantLineKey)
-        ?? selectedTicketItems[selectedTicketItems.length - 1];
-    const addTargetLine = checkoutLines.find(line => line.key === addTargetItem?.key);
-    const paidPlacesLeft = addTargetItem && addTargetLine
-        ? Math.max(0, Math.min(
-            addTargetLine.max - addTargetItem.quantity,
-            getProductMaxPerOrder(addTargetItem.product) - productQuantityInSelection(addTargetItem.product.id),
-        ))
-        : 0;
+    // On the participants step, a place can be added for any ticket on sale, not only the last one chosen.
+    const addableTicketLines = checkoutLines.filter(line => line.isTicket).map(line => {
+        const quantity = selectedTicketItems.find(item => item.key === line.key)?.quantity ?? 0;
+        const step = quantity === 0 ? Math.max(1, Number(line.product.min_per_order) || 1) : 1;
+        const left = Math.max(0, Math.min(
+            line.max - quantity,
+            getProductMaxPerOrder(line.product) - productQuantityInSelection(line.product.id),
+        ));
+        return {line, quantity, step, left, canAdd: left >= step};
+    });
+    const paidPlacesLeft = addableTicketLines.reduce((sum, entry) => sum + entry.left, 0);
 
-    const addPaidParticipant = () => {
-        if (!addTargetItem || paidPlacesLeft <= 0) {
+    const addPaidParticipant = (lineKey: string) => {
+        const entry = addableTicketLines.find(candidate => candidate.line.key === lineKey);
+        if (!entry || !entry.canAdd) {
             return;
         }
         hasInteracted.current = true;
-        const participant: ParticipantValue = {
+        const added: ParticipantValue[] = Array.from({length: entry.step}, () => ({
             key: nextParticipantKey(),
-            line_key: addTargetItem.key,
+            line_key: entry.line.key,
             first_name: '',
             last_name: '',
             birth_date: '',
-            questions: questionsForProduct(addTargetItem.product.id).map(emptyAnswer),
-        };
-        const lastIndexOfLine = form.values.products.map(row => row.line_key).lastIndexOf(addTargetItem.key);
-        form.insertListItem('products', participant, lastIndexOfLine + 1);
-        setSelection(previous => ({...previous, [addTargetItem.key]: addTargetItem.quantity + 1}));
-        pendingFocus.current = participant.key;
+            questions: questionsForProduct(entry.line.product.id).map(emptyAnswer),
+        }));
+        const lastIndexOfLine = form.values.products.map(row => row.line_key).lastIndexOf(entry.line.key);
+        const insertAt = lastIndexOfLine >= 0 ? lastIndexOfLine + 1 : form.values.products.length;
+        added.forEach((participant, offset) => form.insertListItem('products', participant, insertAt + offset));
+        setSelection(previous => ({...previous, [entry.line.key]: entry.quantity + entry.step}));
+        pendingFocus.current = added[0].key;
     };
 
     const canRemoveParticipant = (participant: ParticipantValue, index: number) => {
@@ -1268,6 +1295,7 @@ export const EmbeddedRegistration = ({
             first_name: participant.first_name,
             last_name: participant.last_name,
             birth_date: participant.birth_date,
+            contact: participant.contact ?? '',
             questions: toDraftAnswers(participant.questions),
         })),
         protectionOptIn,
@@ -1800,7 +1828,7 @@ export const EmbeddedRegistration = ({
                         <h2 className={classes.stepTitle} id={titleId}>{t`Who is coming?`}</h2>
                         <p className={classes.stepHelp}>
                             {isPaidMode
-                                ? (isPerTicket ? t`Enter the name of each participant.` : t`A few details for each participant.`)
+                                ? (isPerTicket ? t`Enter the first and last name of each participant. Participant 1 is the buyer.` : t`A few details for each participant.`)
                                 : maxParticipants > 1
                                     ? t`You can register up to ${maxParticipants} people, including yourself.`
                                     : t`This registration is for one person.`}
@@ -1871,9 +1899,19 @@ export const EmbeddedRegistration = ({
                                                 <TextInput
                                                     {...form.getInputProps(`products.${index}.last_name`)}
                                                     label={t`Last name`}
+                                                    withAsterisk={namesOnParticipantsStep}
                                                     classNames={fieldClassNames}
                                                 />
                                             </div>
+                                        )}
+                                        {namesOnParticipantsStep && index > 0 && (
+                                            <TextInput
+                                                {...form.getInputProps(`products.${index}.contact`)}
+                                                label={t`E-mail or phone (optional)`}
+                                                description={t`Filled in, this participant receives their own ticket. Otherwise it goes to you.`}
+                                                autoComplete="off"
+                                                classNames={fieldClassNames}
+                                            />
                                         )}
                                         {isAgeCheckEnabled && (
                                             <TextInput
@@ -1912,18 +1950,37 @@ export const EmbeddedRegistration = ({
                                 </span>
                             </div>
                         )}
-                        {isPaidMode && addTargetItem && (
+                        {isPaidMode && addableTicketLines.length > 0 && (
                             <div className={classes.addRow}>
-                                <button
-                                    type="button"
-                                    className={classes.addButton}
-                                    onClick={addPaidParticipant}
-                                    disabled={paidPlacesLeft <= 0}
-                                    data-focus-key="add-participant"
-                                >
-                                    <IconPlus size={18} aria-hidden="true"/>
-                                    {t`Add a participant`}
-                                </button>
+                                {addableTicketLines.length === 1 ? (
+                                    <button
+                                        type="button"
+                                        className={classes.addButton}
+                                        onClick={() => addPaidParticipant(addableTicketLines[0].line.key)}
+                                        disabled={!addableTicketLines[0].canAdd}
+                                        data-focus-key="add-participant"
+                                    >
+                                        <IconPlus size={18} aria-hidden="true"/>
+                                        {t`Add a participant`}
+                                    </button>
+                                ) : addableTicketLines.map(({line, canAdd}, lineIndex) => {
+                                    const label = lineLabel(line);
+                                    const unitPrice = formatAmount(withIncludedRefundProtection(priceWithoutFees(line.price), line.price));
+                                    return (
+                                        <button
+                                            key={line.key}
+                                            type="button"
+                                            className={classes.addButton}
+                                            onClick={() => addPaidParticipant(line.key)}
+                                            disabled={!canAdd}
+                                            aria-label={t`Add a participant: ${label}, ${unitPrice}`}
+                                            data-focus-key={lineIndex === 0 ? 'add-participant' : undefined}
+                                        >
+                                            <IconPlus size={18} aria-hidden="true"/>
+                                            {label} {unitPrice}
+                                        </button>
+                                    );
+                                })}
                                 <span className={classes.addHint}>
                                     {t`${participantsCount} of ${maxParticipants} places`}
                                 </span>

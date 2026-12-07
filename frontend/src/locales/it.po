@@ -318,7 +318,7 @@ msgstr ""
 msgid "{eventCount} events"
 msgstr "{eventCount} eventi"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2020
 msgid "{formattedUnitPrice} per place"
 msgstr "{formattedUnitPrice} a posto"
 
@@ -358,8 +358,8 @@ msgstr "{organizerName} - Eventi"
 msgid "{organizerName}'s first event"
 msgstr "Primo evento di {organizerName}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1911
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1928
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1949
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1985
 msgid "{participantsCount} of {maxParticipants} places"
 msgstr "{participantsCount} di {maxParticipants} posti"
 
@@ -431,7 +431,7 @@ msgstr "+ {0} in attesa di incasso"
 msgid "+ {formattedFees} in fees"
 msgstr "+ {formattedFees} di commissioni"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1600
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1628
 msgid "+ service fees, detailed before payment"
 msgstr "+ commissioni di servizio, dettagliate prima del pagamento"
 
@@ -620,7 +620,7 @@ msgstr "Una commissione, come una commissione di prenotazione o una commissione 
 msgid "A few details are missing, they're marked in red."
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1803
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
 msgid "A few details for each participant."
 msgstr "Alcune informazioni per ogni partecipante."
 
@@ -738,7 +738,7 @@ msgid "A token is saved. Paste a new one to replace it."
 msgstr ""
 
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:190
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:726
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:734
 msgid "A valid email is required"
 msgstr "È richiesto un indirizzo email valido"
 
@@ -812,7 +812,7 @@ msgstr "Accetta Invito"
 msgid "Accept SMS"
 msgstr "Accettano SMS"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2183
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2240
 msgid "Accepted cards: Visa, Mastercard"
 msgstr "Carte accettate: Visa, Mastercard"
 
@@ -999,10 +999,14 @@ msgstr ""
 msgid "Add a note"
 msgstr "Aggiungi una nota"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1908
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1925
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1946
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1964
 msgid "Add a participant"
 msgstr "Aggiungi un partecipante"
+
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1976
+msgid "Add a participant: {label}, {unitPrice}"
+msgstr "Aggiungi un partecipante: {label}, {unitPrice}"
 
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:362
 msgid "Add a partner"
@@ -1104,10 +1108,6 @@ msgstr ""
 msgid "Add instructions for offline payments (e.g., bank transfer details, where to send checks, payment deadlines)"
 msgstr "Aggiungi istruzioni per i pagamenti offline (es. dettagli del bonifico bancario, dove inviare gli assegni, scadenze di pagamento)"
 
-#: src/components/routes/loyalty/index.tsx:120
-#~ msgid "Add it to your phone, then show the QR code at the counter at each order."
-#~ msgstr "Aggiungila al telefono, poi mostra il codice QR al bancone a ogni ordine."
-
 #: src/components/routes/loyalty/index.tsx:101
 msgid "Add my card to my phone"
 msgstr "Aggiungi la mia carta al telefono"
@@ -1120,7 +1120,7 @@ msgstr "Aggiungi il mio ospite"
 msgid "Add New"
 msgstr "Aggiungi Nuovo"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1989
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2046
 msgid "Add one"
 msgstr "Aggiungi un posto"
 
@@ -1149,7 +1149,7 @@ msgstr "Aggiungi Tassa o Commissione"
 msgid "Add the number"
 msgstr "Aggiungi il numero"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2029
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2086
 msgid "Add the peace of mind option for {amount}"
 msgstr ""
 
@@ -1157,7 +1157,7 @@ msgstr ""
 msgid "Add the peace of mind option for {price}"
 msgstr "Aggiungi l'opzione serenità per {price}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2028
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2085
 msgid "Add the peace of mind option to your other tickets for {amount}"
 msgstr ""
 
@@ -1406,11 +1406,6 @@ msgctxt "events tab"
 msgid "All"
 msgstr "Tutti"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:282
-#~ msgctxt "qr status filter"
-#~ msgid "All"
-#~ msgstr "Tutti"
-
 #: src/components/routes/events/Dashboard/index.tsx:76
 msgid "All Archived Events"
 msgstr "Tutti gli eventi archiviati"
@@ -1455,12 +1450,6 @@ msgstr "Tutti i lavori falliti eliminati"
 #: src/components/routes/admin/FailedJobs/index.tsx:76
 msgid "All jobs queued for retry"
 msgstr "Tutti i lavori in coda per il nuovo tentativo"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:159
-#: src/components/routes/organizer/QrCodes/index.tsx:164
-#: src/components/routes/organizer/QrCodes/index.tsx:205
-#~ msgid "All QR codes"
-#~ msgstr ""
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:64
 msgid "All Statuses"
@@ -1542,8 +1531,8 @@ msgid "Already Refunded"
 msgstr "Già rimborsato"
 
 #: src/components/layouts/EventHomepage/AttendanceAccess/index.tsx:43
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1547
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2450
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1575
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2507
 msgid "Already registered? Manage my attendance"
 msgstr "Già iscritto? Gestisci la mia partecipazione"
 
@@ -1749,7 +1738,7 @@ msgstr "Si applica a 1 prodotto"
 
 #: src/components/common/FilterModal/index.tsx:284
 #: src/components/routes/product-widget/EmbeddedRegistration/HighlightedPromo.tsx:98
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2263
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2320
 msgid "Apply"
 msgstr "Applica"
 
@@ -1982,7 +1971,7 @@ msgstr "Artisti"
 msgid "Artists on the line-up"
 msgstr "Artisti in cartellone"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1714
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1742
 msgid "As shown on your identity document."
 msgstr "Come riportati sul documento d'identità."
 
@@ -2227,7 +2216,7 @@ msgid "attendees since 2019"
 msgstr ""
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:86
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:411
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:416
 msgid "Attendees under {ageLimit} must be accompanied by an adult registered in the same order."
 msgstr "I partecipanti con meno di {ageLimit} anni devono essere accompagnati da un adulto iscritto nello stesso ordine."
 
@@ -2790,8 +2779,8 @@ msgstr "Alla fine non puoi venire? Il tuo biglietto viene rimborsato."
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:68
 #: src/components/routes/organizer/Settings/Sections/SocialPublishingSettings/index.tsx:143
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:287
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1857
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2273
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1885
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2330
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:85
 #: src/utilites/confirmationDialog.tsx:17
@@ -3277,7 +3266,7 @@ msgstr "Scegli un account"
 msgid "Choose an event"
 msgstr "Scegli un evento"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1642
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1670
 msgid "Choose an option"
 msgstr "Scegli un'opzione"
 
@@ -3285,7 +3274,7 @@ msgstr "Scegli un'opzione"
 msgid "Choose an Organizer"
 msgstr "Scegli un organizzatore"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:713
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:721
 msgid "Choose at least {min} for {title}."
 msgstr "Scegli almeno {min} per {title}."
 
@@ -3293,7 +3282,7 @@ msgstr "Scegli almeno {min} per {title}."
 msgid "Choose at least one network"
 msgstr "Scegli almeno una rete"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:695
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:703
 msgid "Choose at least one ticket."
 msgstr "Scegli almeno un biglietto."
 
@@ -3476,7 +3465,7 @@ msgstr "Titolo finale"
 msgid "Code"
 msgstr "Codice"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2233
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2290
 msgid "Code {promoCode} applied"
 msgstr "Codice {promoCode} applicato"
 
@@ -3746,7 +3735,7 @@ msgstr "Conferma"
 msgid "Confirm Email Change"
 msgstr "Conferma Cambio Email"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Confirm my registration"
 msgstr "Conferma la mia iscrizione"
 
@@ -4288,10 +4277,6 @@ msgstr "Crea {0}"
 msgid "Create {0} Template"
 msgstr "Crea Modello {0}"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:221
-#~ msgid "Create a campaign to group the QR codes of one operation."
-#~ msgstr ""
-
 #: src/components/common/PromoCodeTable/index.tsx:129
 #: src/components/routes/event/promo-codes.tsx:35
 msgid "Create a code"
@@ -4763,7 +4748,7 @@ msgstr "I dati sono conservati su server situati in Francia (OVHcloud) e non ven
 msgid "Data Ownership"
 msgstr "Proprietà dei dati"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2180
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2237
 msgid "Data protected (GDPR)"
 msgstr "Dati protetti (GDPR)"
 
@@ -4793,12 +4778,12 @@ msgstr "Data e orari"
 #: src/components/common/AttendeeDetails/index.tsx:44
 #: src/components/common/QuestionsTable/index.tsx:373
 #: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1882
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1920
 msgid "Date of birth"
 msgstr "Data di nascita"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:136
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:746
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:763
 msgid "Date of birth is required"
 msgstr "La data di nascita è obbligatoria"
 
@@ -5338,6 +5323,10 @@ msgstr "Olandese"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1910
+msgid "E-mail or phone (optional)"
+msgstr "E-mail o telefono (facoltativo)"
+
 #: src/components/organizerTemplates/Tour/index.tsx:85
 msgid "E-ticket"
 msgstr "Biglietto elettronico"
@@ -5628,7 +5617,7 @@ msgstr "Indirizzo email"
 #: src/components/routes/product-widget/CollectInformation/index.tsx:771
 #: src/components/routes/product-widget/CollectInformation/index.tsx:772
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:144
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1753
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1781
 msgid "Email Address"
 msgstr "Indirizzo Email"
 
@@ -5883,6 +5872,10 @@ msgstr "Inserisci un oggetto e un corpo per vedere l'anteprima"
 msgid "Enter a ticket price, or choose \"Free\"."
 msgstr ""
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:759
+msgid "Enter a valid e-mail or phone number, or leave it empty."
+msgstr "Inserisci un'e-mail o un numero di telefono valido, oppure lascia vuoto."
+
 #: src/components/forms/AffiliateForm/index.tsx:91
 msgid "Enter affiliate email (optional)"
 msgstr "Inserisci email affiliato (facoltativo)"
@@ -5942,14 +5935,14 @@ msgstr "Inserisci l'indirizzo e-mail o il numero di telefono usato per l'iscrizi
 msgid "Enter the email address or phone number used to register. We will send a code to this contact only."
 msgstr "Inserisci l'indirizzo e-mail o il numero di telefono usato per l'iscrizione. Invieremo un codice solo a questo contatto."
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
+msgid "Enter the first and last name of each participant. Participant 1 is the buyer."
+msgstr "Inserisci nome e cognome di ogni partecipante. Il partecipante 1 è l'acquirente."
+
 #: src/components/common/OrganizerFontManager/index.tsx:84
 #: src/components/common/OrganizerFontManager/index.tsx:107
 msgid "Enter the font name first (letters, numbers, spaces, dots, hyphens and underscores)."
 msgstr "Inserisci prima il nome del font (lettere, numeri, spazi, punti, trattini e trattini bassi)."
-
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1803
-msgid "Enter the name of each participant."
-msgstr "Indica il nome di ogni partecipante."
 
 #: src/components/modals/EditAccountVatSettingsModal/index.tsx:124
 msgid "Enter the VAT number including country code"
@@ -6873,7 +6866,7 @@ msgstr "Gestione delle commissioni"
 #: src/components/forms/ProductForm/index.tsx:453
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:50
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:60
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2090
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2147
 msgid "Fees"
 msgstr "Commissioni"
 
@@ -6936,6 +6929,10 @@ msgstr ""
 #: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "Fill in your details above first"
 msgstr "Compila prima i tuoi dati sopra"
+
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1911
+msgid "Filled in, this participant receives their own ticket. Otherwise it goes to you."
+msgstr "Se compilato, questo partecipante riceve il proprio biglietto. Altrimenti arriva a te."
 
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "Filter by Event"
@@ -7020,8 +7017,8 @@ msgstr "Nome"
 #: src/components/routes/product-widget/CollectInformation/index.tsx:533
 #: src/components/routes/product-widget/CollectInformation/index.tsx:755
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:134
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1719
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1867
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1747
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1895
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:53
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:53
 #: src/components/routes/profile/ManageProfile/index.tsx:152
@@ -7039,7 +7036,8 @@ msgstr "Il nome è obbligatorio"
 msgid "First name must be between 1 and 50 characters"
 msgstr "Il nome deve essere compreso tra 1 e 50 caratteri"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:720
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:728
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:755
 msgid "First name must be under 40 characters"
 msgstr "Il nome deve contenere meno di 40 caratteri"
 
@@ -7174,7 +7172,7 @@ msgstr "Formato"
 #: src/components/routes/kiosk/Orders/index.tsx:289
 #: src/components/routes/kiosk/Orders/index.tsx:330
 #: src/components/routes/organizer/EventAssistant/index.tsx:433
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2020
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:69
 msgid "Free"
 msgstr "Gratuito"
@@ -7482,7 +7480,7 @@ msgstr "Ha un biglietto per {0}"
 msgid "Has not replied yet"
 msgstr "Non ha ancora risposto"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2344
 #: src/components/routes/product-widget/SelectProducts/index.tsx:393
 msgid "Have a promo code?"
 msgstr "Hai un codice promozionale?"
@@ -7762,7 +7760,7 @@ msgstr "Quanto tempo ha un cliente per completare l'acquisto dopo aver ricevuto 
 msgid "How many minutes the customer has to complete their order. We recommend at least 15 minutes"
 msgstr "Quanti minuti ha il cliente per completare il proprio ordine. Consigliamo almeno 15 minuti"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1943
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2000
 msgid "How many participants?"
 msgstr "Quanti partecipanti?"
 
@@ -7803,7 +7801,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Ungherese"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2067
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2124
 msgid "I accept the <0>terms of sale</0> and the <1>privacy policy</1>"
 msgstr "Accetto le <0>condizioni di vendita</0> e l'<1>informativa sulla privacy</1>"
 
@@ -7837,7 +7835,7 @@ msgstr "Confermo che questo è un messaggio transazionale relativo a questo even
 msgid "I don't have a poster yet"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2344
 msgid "I have an invitation code"
 msgstr "Ho un codice di invito"
 
@@ -7853,7 +7851,7 @@ msgstr "Ti avviso via email appena si libera un posto."
 msgid "I will let you know by SMS as soon as a place frees up."
 msgstr "Ti avviso via SMS appena si libera un posto."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2080
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2137
 msgid "I would like to receive news and offers from the organizer"
 msgstr "Desidero ricevere novità e offerte dall'organizzatore"
 
@@ -8083,7 +8081,7 @@ msgstr "Includi dettagli di connessione per il tuo evento online. Questi dettagl
 msgid "Include tax and fees in the price"
 msgstr "Includi tasse e commissioni nel prezzo"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1608
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1636
 #: src/components/routes/product-widget/SelectProducts/index.tsx:600
 msgid "Included by default"
 msgstr "Incluso automaticamente"
@@ -8253,11 +8251,11 @@ msgstr "Telefono non valido"
 msgid "Invalid VAT number format"
 msgstr "Formato del numero di partita IVA non valido"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2312
 msgid "Invitation code"
 msgstr "Codice di invito"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2234
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2291
 msgid "Invitation code {promoCode} applied: {0}"
 msgstr "Codice di invito {promoCode} applicato: {0}"
 
@@ -8657,8 +8655,8 @@ msgstr "Ultimo messaggio inviato {0}"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:42
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:57
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:214
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1729
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1873
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1757
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1901
 msgid "Last name"
 msgstr "Cognome"
 
@@ -8688,7 +8686,8 @@ msgstr "Cognome (facoltativo)"
 msgid "Last name is required"
 msgstr "Il cognome è obbligatorio"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:721
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:729
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:756
 msgid "Last name must be under 40 characters"
 msgstr "Il cognome deve contenere meno di 40 caratteri"
 
@@ -8984,7 +8983,7 @@ msgstr "Caricamento Webhooks"
 #: src/components/common/ReportTable/index.tsx:210
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:87
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:93
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2399
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2456
 msgid "Loading..."
 msgstr "Caricamento..."
 
@@ -9234,7 +9233,7 @@ msgstr "Max messaggi / 24h"
 msgid "Max Recipients / Message"
 msgstr "Max destinatari / messaggio"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1932
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1989
 msgid "Maximum number of places reached for this order."
 msgstr "Numero massimo di posti raggiunto per questo ordine."
 
@@ -9507,25 +9506,9 @@ msgstr "Altre opzioni (categoria, valuta, fuso orario)"
 msgid "More than 1,000"
 msgstr "Più di 1.000"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:291
-#~ msgid "Most orders"
-#~ msgstr ""
-
 #: src/components/organizerTemplates/Poster/eventData.ts:37
 msgid "Most popular"
 msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:289
-#~ msgid "Most recent"
-#~ msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:291
-#~ msgid "Most sales"
-#~ msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:290
-#~ msgid "Most scanned"
-#~ msgstr ""
 
 #: src/components/routes/admin/Dashboard/index.tsx:294
 msgid "Most Viewed Events (Last 14 Days)"
@@ -9641,10 +9624,6 @@ msgstr "Nam placerat elementum..."
 #: src/components/routes/viewer/Event.tsx:146
 msgid "Name"
 msgstr "Nome"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:292
-#~ msgid "Name (A-Z)"
-#~ msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:437
 msgid "Name and email of each attendee."
@@ -9811,7 +9790,7 @@ msgstr "Iscritti alla newsletter"
 msgid "Newsletter title"
 msgstr "Titolo della newsletter"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Next"
 msgstr "Avanti"
 
@@ -10225,10 +10204,6 @@ msgstr "Ancora Nessun Prodotto"
 msgid "No QR code matches these filters"
 msgstr ""
 
-#: src/components/routes/organizer/QrCodes/index.tsx:323
-#~ msgid "No QR codes here yet"
-#~ msgstr ""
-
 #: src/components/routes/organizer/QrCodes/QrCampaignCard.tsx:50
 msgid "No QR codes yet"
 msgstr "Ancora nessun codice QR"
@@ -10304,7 +10279,7 @@ msgid "No restriction"
 msgstr "Nessuna restrizione"
 
 #: src/components/common/NoResultsSplash/index.tsx:24
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1643
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1671
 msgid "No results"
 msgstr "Nessun risultato"
 
@@ -10471,7 +10446,7 @@ msgstr "Non entrati"
 msgid "Not entered yet"
 msgstr "Non ancora entrato"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2309
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2366
 msgid "Not me"
 msgstr ""
 
@@ -10747,10 +10722,6 @@ msgstr "Una locandina per data"
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:344
 msgid "One QR code for both stores: iPhones open the App Store, Android phones open Google Play."
 msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:178
-#~ msgid "One QR code per medium (poster, flyer, screen...), grouped by campaign. Change where a QR code leads at any time without reprinting it."
-#~ msgstr ""
 
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:365
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:658
@@ -11091,7 +11062,7 @@ msgstr "Oppure crea una campagna: Open day 2026"
 msgid "Or phone"
 msgstr "Oppure telefono"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2369
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2426
 msgid "or press Enter"
 msgstr "oppure premi Invio"
 
@@ -11658,7 +11629,7 @@ msgstr "Parzialmente rimborsato: {0}"
 msgid "Participant {0}"
 msgstr "Partecipante {0}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1823
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1851
 msgid "Participant {participantNumber}"
 msgstr "Partecipante {participantNumber}"
 
@@ -11812,7 +11783,7 @@ msgstr "Payload"
 #: src/components/common/ProgressStepper/index.tsx:19
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:443
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Payment"
 msgstr "Pagamento"
 
@@ -11907,7 +11878,7 @@ msgid "Payments will continue to flow without interruption"
 msgstr "I pagamenti continueranno a fluire senza interruzioni"
 
 #: src/components/common/Currency/index.tsx:100
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2131
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2188
 msgid "Peace of mind option included"
 msgstr ""
 
@@ -12157,7 +12128,7 @@ msgstr "Riproduci {0}"
 msgid "Play the video"
 msgstr "Riproduci il video"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:732
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:740
 msgid "Please accept the terms of sale and the privacy policy."
 msgstr "Accetta le condizioni di vendita e l'informativa sulla privacy."
 
@@ -12227,7 +12198,7 @@ msgid "Please enter a valid image URL that points to an image."
 msgstr "Inserisci un URL valido che punti a un'immagine."
 
 #: src/components/common/CheckoutQuestion/index.tsx:125
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:685
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:693
 msgid "Please enter a valid phone number (digits, spaces, +, -, ( ) only, minimum 8 characters)"
 msgstr "Inserisci un numero di telefono valido (solo cifre, spazi, +, -, ( ), almeno 8 caratteri)"
 
@@ -12350,10 +12321,6 @@ msgstr "Attendi mentre prepariamo la tua fattura..."
 #: src/components/routes/event/orders.tsx:77
 msgid "Please wait while we prepare your orders for export..."
 msgstr "Attendi mentre prepariamo i tuoi ordini per l'esportazione..."
-
-#: src/components/routes/organizer/QrCodes/QrLinkRow.tsx:99
-#~ msgid "PNG"
-#~ msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:404
 msgid "PNG or JPG, at least 100 x 40. Each logo is shown on a white tile."
@@ -12539,7 +12506,7 @@ msgid "Preview: Immediate answer, {relayLabel} can take over"
 msgstr "Anteprima: Risposta immediata, {relayLabel} può subentrare"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:198
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2351
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2408
 msgid "Previous"
 msgstr "Indietro"
 
@@ -12785,7 +12752,7 @@ msgid "Promo {promo_code} code applied"
 msgstr "Codice promo {promo_code} applicato"
 
 #: src/components/common/OrderDetails/index.tsx:89
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2312
 msgid "Promo code"
 msgstr "Codice promo"
 
@@ -12985,7 +12952,7 @@ msgid "Qty"
 msgstr "Qtà"
 
 #: src/components/forms/ProductForm/index.tsx:500
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2007
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2064
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:94
 msgid "Quantity"
 msgstr "Quantità"
@@ -12995,7 +12962,7 @@ msgstr "Quantità"
 msgid "Quantity Available"
 msgstr "Quantità Disponibile"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1973
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2030
 msgid "Quantity for {label}"
 msgstr "Quantità per {label}"
 
@@ -13386,8 +13353,8 @@ msgstr "Partecipanti registrati"
 msgid "Registered people"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1537
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2394
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1565
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2451
 msgid "Registration"
 msgstr "Iscrizione"
 
@@ -13403,7 +13370,7 @@ msgstr "SMS di conferma dell'iscrizione"
 msgid "Registration confirmed"
 msgstr "Iscrizione confermata"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2173
 msgid "Registration in the name of {name}"
 msgstr "Iscrizione a nome di {name}"
 
@@ -13419,7 +13386,7 @@ msgstr "Apertura delle iscrizioni il {day} alle {time}"
 msgid "Registration page in your colors"
 msgstr "Pagina di iscrizione con i vostri colori"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2405
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2462
 msgid "Registration progress"
 msgstr "Avanzamento dell'iscrizione"
 
@@ -13536,8 +13503,8 @@ msgstr "rimuovi"
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:118
 #: src/components/routes/organizer/Sms/KeywordsView.tsx:100
 #: src/components/routes/organizer/Sms/TeamView.tsx:110
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1832
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2237
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1860
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2294
 #: src/components/routes/product-widget/SelectProducts/index.tsx:742
 msgid "Remove"
 msgstr "Rimuovi"
@@ -13559,12 +13526,12 @@ msgstr "Rimuovi file"
 msgid "Remove filter"
 msgstr "Rimuovi filtro"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1979
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2036
 msgid "Remove one"
 msgstr "Rimuovi un posto"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1839
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1859
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1867
 msgid "Remove participant {participantNumber}"
 msgstr "Rimuovi il partecipante {participantNumber}"
 
@@ -13625,7 +13592,7 @@ msgstr "Rimuovi questo luogo"
 msgid "Remove ticket"
 msgstr "Rimuovi biglietto"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1840
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1868
 msgid "Remove?"
 msgstr "Rimuovere?"
 
@@ -14440,7 +14407,7 @@ msgstr "Pagamento sicuro"
 msgid "Secure payment"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2175
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2232
 msgid "Secure payment by Stripe"
 msgstr "Pagamento sicuro con Stripe"
 
@@ -14514,7 +14481,7 @@ msgstr "Vedi le serate"
 msgid "See the organizer's other events"
 msgstr "Vedi gli altri eventi dell'organizzatore"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2335
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2392
 msgid "See the other ticket options"
 msgstr "Vedi le altre opzioni di biglietto"
 
@@ -15492,7 +15459,7 @@ msgstr "Qualcosa è andato storto. Riprova più tardi."
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:37
 #: src/components/routes/organizer/Settings/Sections/ImageAssetSettings/index.tsx:64
 #: src/components/routes/organizer/Settings/Sections/ImageAssetSettings/index.tsx:79
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:805
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:822
 #: src/components/routes/profile/ManageProfile/index.tsx:90
 #: src/components/routes/profile/ManageProfile/index.tsx:104
 #: src/components/routes/refund-approval/index.tsx:54
@@ -15502,10 +15469,6 @@ msgstr "Qualcosa è andato storto. Riprova."
 #: src/components/routes/product-widget/SelectProducts/index.tsx:403
 msgid "Sorry, this promo code is not recognized"
 msgstr "Spiacenti, questo codice promo non è riconosciuto"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:294
-#~ msgid "Sort"
-#~ msgstr ""
 
 #: src/components/routes/admin/Attribution/index.tsx:106
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:68
@@ -15612,10 +15575,6 @@ msgstr "Ora di inizio dell'evento"
 msgid "Start with the country code, e.g. +262 639…"
 msgstr "Inizia con il prefisso internazionale, es. +262 639…"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:330
-#~ msgid "Start with the poster for your next event."
-#~ msgstr ""
-
 #: src/components/routes/organizer/EventAssistant/index.tsx:285
 msgid "Start with your poster, it will be the cover of your event."
 msgstr ""
@@ -15688,8 +15647,8 @@ msgstr "Resta aggiornato"
 msgid "Step {0} of {STEP_COUNT}"
 msgstr "Passo {0} di {STEP_COUNT}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2409
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2414
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2466
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2471
 msgid "Step {currentStepNumber} of {totalSteps}"
 msgstr "Passaggio {currentStepNumber} di {totalSteps}"
 
@@ -16137,7 +16096,7 @@ msgstr "Riepilogo Tasse"
 #: src/components/common/InlineOrderSummary/index.tsx:176
 #: src/components/forms/ProductForm/index.tsx:450
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2096
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2153
 msgid "Taxes"
 msgstr "Tasse"
 
@@ -16294,9 +16253,9 @@ msgstr "Grazie per il supporto mentre continuiamo a far crescere e migliorare la
 msgid "That invitation code is invalid"
 msgstr "Questo codice di invito non è valido"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1364
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1375
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1382
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1392
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1403
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1410
 #: src/components/routes/product-widget/SelectProducts/index.tsx:203
 #: src/components/routes/product-widget/SelectProducts/index.tsx:296
 msgid "That promo code is invalid"
@@ -16895,7 +16854,7 @@ msgstr "Questa lista di check-in non è ancora attiva"
 msgid "This check-in list is not yet active and is not available for check-ins."
 msgstr "Questa lista di check-in non è ancora attiva e non è disponibile per i check-in."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1398
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1426
 msgid "This code does not unlock any invitation for this event."
 msgstr "Questo codice non sblocca alcun invito per questo evento."
 
@@ -16929,11 +16888,11 @@ msgid "This event is not published yet"
 msgstr "Questo evento non è ancora pubblicato"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:85
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:410
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:415
 msgid "This event is restricted to attendees aged {ageLimit} or over."
 msgstr "Questo evento è riservato ai partecipanti di almeno {ageLimit} anni."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:676
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:684
 msgid "This field is required"
 msgstr "Questo campo è obbligatorio"
 
@@ -16949,10 +16908,10 @@ msgstr ""
 msgid "This information will be shown on the payment page, order summary page, and order confirmation email."
 msgstr "Queste informazioni saranno mostrate nella pagina di pagamento, nella pagina di riepilogo dell'ordine e nell'email di conferma dell'ordine."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:263
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1382
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1393
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1408
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:268
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1410
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1421
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1436
 msgid "This invitation code is not valid."
 msgstr "Questo codice di invito non è valido."
 
@@ -17081,7 +17040,7 @@ msgstr "Questo prodotto è esaurito"
 msgid "This QR code is no longer active"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1806
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1834
 msgid "This registration is for one person."
 msgstr "Questa iscrizione è per una persona."
 
@@ -17300,7 +17259,7 @@ msgstr "Biglietti per"
 msgid "tickets in the basket"
 msgstr "biglietti nel carrello"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2173
 msgid "Tickets in the name of {name}"
 msgstr "Biglietti a nome di {name}"
 
@@ -17520,8 +17479,8 @@ msgstr "Migliori organizzatori (Ultimi 14 giorni)"
 #: src/components/common/InlineOrderSummary/index.tsx:206
 #: src/components/common/OrderSummary/index.tsx:92
 #: src/components/routes/organizer/Contacts/index.tsx:116
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1596
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2101
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1624
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2158
 #: src/components/routes/viewer/Event.tsx:148
 msgid "Total"
 msgstr "Totale"
@@ -17582,7 +17541,7 @@ msgstr "Totale Rimborsato"
 msgid "Total Tax"
 msgstr "Tasse Totali"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2013
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2070
 msgid "Total tickets"
 msgstr "Totale biglietti"
 
@@ -17869,10 +17828,6 @@ msgstr "Account non attribuiti"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
 msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
 msgstr "Se non selezionato, in quel caso non parte nulla e la conversazione resta «Da gestire». I contatti del tuo team e la supervisione della piattaforma non ricevono mai una risposta automatica."
-
-#: src/components/routes/organizer/QrCodes/QrLinkRow.tsx:83
-#~ msgid "Unique"
-#~ msgstr ""
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18608,7 +18563,7 @@ msgstr "In attesa della tua decisione"
 msgid "Waiting for your reply since {0}"
 msgstr "Attende la tua risposta da {0}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1559
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1587
 msgid "Waiting list"
 msgstr "Lista d'attesa"
 
@@ -18916,7 +18871,7 @@ msgstr ""
 msgid "What is a Category?"
 msgstr "Cos'è una Categoria?"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1713
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1741
 msgid "What is your name?"
 msgstr "Come ti chiami?"
 
@@ -19096,11 +19051,11 @@ msgstr "Dove viene venduto?"
 msgid "Where it all began."
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1743
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1771
 msgid "Where should we send your confirmation?"
 msgstr "Dove dobbiamo inviare la tua conferma?"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1743
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1771
 msgid "Where should we send your tickets?"
 msgstr "Dove dobbiamo inviare i tuoi biglietti?"
 
@@ -19138,7 +19093,7 @@ msgstr "Chi può subentrare"
 msgid "Who fills in the details?"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1800
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1828
 msgid "Who is coming?"
 msgstr "Chi viene?"
 
@@ -19269,7 +19224,7 @@ msgstr "sì"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:340
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:367
 #: src/components/routes/organizer/Sms/CampaignRecipientsDrawer.tsx:104
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1847
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1875
 msgid "Yes"
 msgstr "Si"
 
@@ -19301,7 +19256,7 @@ msgstr ""
 msgid "Yes. Your teams can run the welcome themselves and only rent the equipment you need."
 msgstr "Sì. I vostri team gestiscono l'accoglienza e voi noleggiate solo l'attrezzatura necessaria."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1822
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1850
 msgid "you"
 msgstr "tu"
 
@@ -19335,15 +19290,11 @@ msgstr "Sei offline"
 msgid "You are registered"
 msgstr "Sei iscritto(a)"
 
-#: src/components/routes/product-widget/AttendeeAttendance/index.tsx:246
-#~ msgid "You can add the person coming with you. They will get their own ticket."
-#~ msgstr "Puoi aggiungere la persona che ti accompagna. Riceverà il proprio biglietto."
-
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:659
 msgid "You can change it later without reprinting the QR code."
 msgstr "Potrai cambiarlo in seguito senza ristampare il codice QR."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:711
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:719
 msgid "You can choose up to {max} for {title}."
 msgstr "Puoi scegliere fino a {max} per {title}."
 
@@ -19355,7 +19306,7 @@ msgstr "Puoi configurare commissioni di servizio aggiuntive e tasse nelle impost
 msgid "You can create a promo code which targets this product on the"
 msgstr "Puoi creare un codice promo che ha come target questo prodotto nella"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1805
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1833
 msgid "You can register up to {maxParticipants} people, including yourself."
 msgstr "Puoi iscrivere fino a {maxParticipants} persone, te compreso."
 
@@ -19566,10 +19517,6 @@ msgstr "La tua carta è pronta, {0}"
 msgid "Your card is ready, see you at the counter"
 msgstr "La tua carta è pronta, ci vediamo al bancone"
 
-#: src/components/routes/loyalty/index.tsx:136
-#~ msgid "Your card is saved. Adding it to the phone will be available very soon."
-#~ msgstr "La tua carta è salvata. L'aggiunta al telefono arriverà a breve."
-
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
 msgstr "La tua lista di check-in è stata creata con successo. Condividi il link sottostante con il tuo staff di check-in."
@@ -19590,7 +19537,7 @@ msgstr "Il tuo ordine attuale andrà perso."
 msgid "Your Details"
 msgstr "I tuoi Dettagli"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2307
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2364
 msgid "Your details stay on this device."
 msgstr ""
 
@@ -19717,7 +19664,7 @@ msgstr "Il tuo ordine è stato annullato."
 msgid "Your order is awaiting payment"
 msgstr "Il tuo ordine è in attesa di pagamento"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2327
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2384
 msgid "Your order is still reserved. Continue to payment to finish it."
 msgstr ""
 

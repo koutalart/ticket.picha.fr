@@ -318,7 +318,7 @@ msgstr ""
 msgid "{eventCount} events"
 msgstr "{EventCount} Sự kiện"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2020
 msgid "{formattedUnitPrice} per place"
 msgstr "{formattedUnitPrice} mỗi chỗ"
 
@@ -358,8 +358,8 @@ msgstr "{organizerName} - Sự kiện"
 msgid "{organizerName}'s first event"
 msgstr "Sự kiện đầu tiên của {organizerName}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1911
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1928
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1949
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1985
 msgid "{participantsCount} of {maxParticipants} places"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgstr ""
 msgid "+ {formattedFees} in fees"
 msgstr "+ {formattedFees} phí"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1600
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1628
 msgid "+ service fees, detailed before payment"
 msgstr "+ phí dịch vụ, được nêu chi tiết trước khi thanh toán"
 
@@ -620,7 +620,7 @@ msgstr "Một khoản phí, như phí đặt phòng hoặc phí dịch vụ"
 msgid "A few details are missing, they're marked in red."
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1803
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
 msgid "A few details for each participant."
 msgstr "Một vài thông tin cho mỗi người tham gia."
 
@@ -738,7 +738,7 @@ msgid "A token is saved. Paste a new one to replace it."
 msgstr ""
 
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:190
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:726
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:734
 msgid "A valid email is required"
 msgstr ""
 
@@ -812,7 +812,7 @@ msgstr "Chấp nhận lời mời"
 msgid "Accept SMS"
 msgstr "Chấp nhận SMS"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2183
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2240
 msgid "Accepted cards: Visa, Mastercard"
 msgstr "Thẻ được chấp nhận: Visa, Mastercard"
 
@@ -999,10 +999,14 @@ msgstr ""
 msgid "Add a note"
 msgstr "Thêm ghi chú"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1908
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1925
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1946
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1964
 msgid "Add a participant"
 msgstr ""
+
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1976
+msgid "Add a participant: {label}, {unitPrice}"
+msgstr "Thêm người tham gia: {label}, {unitPrice}"
 
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:362
 msgid "Add a partner"
@@ -1104,10 +1108,6 @@ msgstr ""
 msgid "Add instructions for offline payments (e.g., bank transfer details, where to send checks, payment deadlines)"
 msgstr "Thêm hướng dẫn thanh toán offline (ví dụ: chi tiết chuyển khoản ngân hàng, nơi gửi séc, thời hạn thanh toán)"
 
-#: src/components/routes/loyalty/index.tsx:120
-#~ msgid "Add it to your phone, then show the QR code at the counter at each order."
-#~ msgstr ""
-
 #: src/components/routes/loyalty/index.tsx:101
 msgid "Add my card to my phone"
 msgstr ""
@@ -1120,7 +1120,7 @@ msgstr "Thêm khách của tôi"
 msgid "Add New"
 msgstr "Thêm mới"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1989
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2046
 msgid "Add one"
 msgstr "Thêm một chỗ"
 
@@ -1149,7 +1149,7 @@ msgstr "Thêm thuế hoặc phí"
 msgid "Add the number"
 msgstr "Thêm số"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2029
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2086
 msgid "Add the peace of mind option for {amount}"
 msgstr ""
 
@@ -1157,7 +1157,7 @@ msgstr ""
 msgid "Add the peace of mind option for {price}"
 msgstr "Thêm tùy chọn an tâm với giá {price}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2028
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2085
 msgid "Add the peace of mind option to your other tickets for {amount}"
 msgstr ""
 
@@ -1406,11 +1406,6 @@ msgctxt "events tab"
 msgid "All"
 msgstr "Tất cả"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:282
-#~ msgctxt "qr status filter"
-#~ msgid "All"
-#~ msgstr "Tất cả"
-
 #: src/components/routes/events/Dashboard/index.tsx:76
 msgid "All Archived Events"
 msgstr "Tất cả sự kiện đã lưu trữ"
@@ -1455,12 +1450,6 @@ msgstr "Đã xóa tất cả công việc thất bại"
 #: src/components/routes/admin/FailedJobs/index.tsx:76
 msgid "All jobs queued for retry"
 msgstr "Tất cả công việc đã được xếp hàng để thử lại"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:159
-#: src/components/routes/organizer/QrCodes/index.tsx:164
-#: src/components/routes/organizer/QrCodes/index.tsx:205
-#~ msgid "All QR codes"
-#~ msgstr ""
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:64
 msgid "All Statuses"
@@ -1542,8 +1531,8 @@ msgid "Already Refunded"
 msgstr "Đã hoàn tiền"
 
 #: src/components/layouts/EventHomepage/AttendanceAccess/index.tsx:43
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1547
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2450
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1575
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2507
 msgid "Already registered? Manage my attendance"
 msgstr ""
 
@@ -1749,7 +1738,7 @@ msgstr "Áp dụng cho 1 sản phẩm"
 
 #: src/components/common/FilterModal/index.tsx:284
 #: src/components/routes/product-widget/EmbeddedRegistration/HighlightedPromo.tsx:98
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2263
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2320
 msgid "Apply"
 msgstr "Áp dụng"
 
@@ -1982,7 +1971,7 @@ msgstr ""
 msgid "Artists on the line-up"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1714
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1742
 msgid "As shown on your identity document."
 msgstr ""
 
@@ -2227,7 +2216,7 @@ msgid "attendees since 2019"
 msgstr ""
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:86
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:411
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:416
 msgid "Attendees under {ageLimit} must be accompanied by an adult registered in the same order."
 msgstr ""
 
@@ -2790,8 +2779,8 @@ msgstr "Không thể tham dự? Vé của bạn sẽ được hoàn tiền."
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:68
 #: src/components/routes/organizer/Settings/Sections/SocialPublishingSettings/index.tsx:143
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:287
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1857
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2273
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1885
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2330
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:85
 #: src/utilites/confirmationDialog.tsx:17
@@ -3277,7 +3266,7 @@ msgstr "Chọn một tài khoản"
 msgid "Choose an event"
 msgstr "Chọn sự kiện"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1642
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1670
 msgid "Choose an option"
 msgstr ""
 
@@ -3285,7 +3274,7 @@ msgstr ""
 msgid "Choose an Organizer"
 msgstr "Chọn một nhà tổ chức"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:713
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:721
 msgid "Choose at least {min} for {title}."
 msgstr "Chọn ít nhất {min} cho {title}."
 
@@ -3293,7 +3282,7 @@ msgstr "Chọn ít nhất {min} cho {title}."
 msgid "Choose at least one network"
 msgstr "Chọn ít nhất một mạng"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:695
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:703
 msgid "Choose at least one ticket."
 msgstr "Chọn ít nhất một vé."
 
@@ -3476,7 +3465,7 @@ msgstr "Tiêu đề kết"
 msgid "Code"
 msgstr "Mã"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2233
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2290
 msgid "Code {promoCode} applied"
 msgstr "Đã áp dụng mã {promoCode}"
 
@@ -3746,7 +3735,7 @@ msgstr "Xác nhận"
 msgid "Confirm Email Change"
 msgstr "Xác nhận thay đổi email"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Confirm my registration"
 msgstr ""
 
@@ -4288,10 +4277,6 @@ msgstr "Tạo {0}"
 msgid "Create {0} Template"
 msgstr "Tạo mẫu {0}"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:221
-#~ msgid "Create a campaign to group the QR codes of one operation."
-#~ msgstr ""
-
 #: src/components/common/PromoCodeTable/index.tsx:129
 #: src/components/routes/event/promo-codes.tsx:35
 msgid "Create a code"
@@ -4763,7 +4748,7 @@ msgstr "Dữ liệu được lưu trên máy chủ tại Pháp (OVHcloud) và kh
 msgid "Data Ownership"
 msgstr "Quyền sở hữu dữ liệu"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2180
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2237
 msgid "Data protected (GDPR)"
 msgstr "Dữ liệu được bảo vệ (GDPR)"
 
@@ -4793,12 +4778,12 @@ msgstr ""
 #: src/components/common/AttendeeDetails/index.tsx:44
 #: src/components/common/QuestionsTable/index.tsx:373
 #: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1882
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1920
 msgid "Date of birth"
 msgstr ""
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:136
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:746
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:763
 msgid "Date of birth is required"
 msgstr ""
 
@@ -5336,6 +5321,10 @@ msgstr "Tiếng Hà Lan"
 msgid "E-mail"
 msgstr ""
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1910
+msgid "E-mail or phone (optional)"
+msgstr "Email hoặc điện thoại (không bắt buộc)"
+
 #: src/components/organizerTemplates/Tour/index.tsx:85
 msgid "E-ticket"
 msgstr "Vé điện tử"
@@ -5626,7 +5615,7 @@ msgstr "Địa chỉ email"
 #: src/components/routes/product-widget/CollectInformation/index.tsx:771
 #: src/components/routes/product-widget/CollectInformation/index.tsx:772
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:144
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1753
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1781
 msgid "Email Address"
 msgstr "Địa chỉ Email"
 
@@ -5881,6 +5870,10 @@ msgstr "Nhập tiêu đề và nội dung để xem trước"
 msgid "Enter a ticket price, or choose \"Free\"."
 msgstr ""
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:759
+msgid "Enter a valid e-mail or phone number, or leave it empty."
+msgstr "Nhập email hoặc số điện thoại hợp lệ, hoặc để trống."
+
 #: src/components/forms/AffiliateForm/index.tsx:91
 msgid "Enter affiliate email (optional)"
 msgstr "Nhập email đối tác (tùy chọn)"
@@ -5940,14 +5933,14 @@ msgstr ""
 msgid "Enter the email address or phone number used to register. We will send a code to this contact only."
 msgstr ""
 
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
+msgid "Enter the first and last name of each participant. Participant 1 is the buyer."
+msgstr "Nhập họ và tên của từng người tham gia. Người tham gia 1 là người mua."
+
 #: src/components/common/OrganizerFontManager/index.tsx:84
 #: src/components/common/OrganizerFontManager/index.tsx:107
 msgid "Enter the font name first (letters, numbers, spaces, dots, hyphens and underscores)."
 msgstr ""
-
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1803
-msgid "Enter the name of each participant."
-msgstr "Nhập tên của từng người tham gia."
 
 #: src/components/modals/EditAccountVatSettingsModal/index.tsx:124
 msgid "Enter the VAT number including country code"
@@ -6871,7 +6864,7 @@ msgstr "Xử lý phí"
 #: src/components/forms/ProductForm/index.tsx:453
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:50
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:60
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2090
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2147
 msgid "Fees"
 msgstr "Các khoản phí"
 
@@ -6934,6 +6927,10 @@ msgstr ""
 #: src/components/routes/product-widget/CollectInformation/index.tsx:587
 msgid "Fill in your details above first"
 msgstr "Vui lòng điền thông tin của bạn ở trên trước"
+
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1911
+msgid "Filled in, this participant receives their own ticket. Otherwise it goes to you."
+msgstr "Nếu điền, người này sẽ nhận vé riêng. Nếu không, vé được gửi cho bạn."
 
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "Filter by Event"
@@ -7018,8 +7015,8 @@ msgstr "Tên"
 #: src/components/routes/product-widget/CollectInformation/index.tsx:533
 #: src/components/routes/product-widget/CollectInformation/index.tsx:755
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:134
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1719
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1867
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1747
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1895
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:53
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:53
 #: src/components/routes/profile/ManageProfile/index.tsx:152
@@ -7037,7 +7034,8 @@ msgstr "Tên là bắt buộc"
 msgid "First name must be between 1 and 50 characters"
 msgstr "Tên của bạn phải nằm trong khoảng từ 1 đến 50 ký tự"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:720
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:728
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:755
 msgid "First name must be under 40 characters"
 msgstr ""
 
@@ -7172,7 +7170,7 @@ msgstr "Định dạng"
 #: src/components/routes/kiosk/Orders/index.tsx:289
 #: src/components/routes/kiosk/Orders/index.tsx:330
 #: src/components/routes/organizer/EventAssistant/index.tsx:433
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2020
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:69
 msgid "Free"
 msgstr "Miễn phí"
@@ -7480,7 +7478,7 @@ msgstr "Đã có vé cho {0}"
 msgid "Has not replied yet"
 msgstr "Chưa trả lời"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2344
 #: src/components/routes/product-widget/SelectProducts/index.tsx:393
 msgid "Have a promo code?"
 msgstr "Nhập mã khuyến mãi?"
@@ -7760,7 +7758,7 @@ msgstr "Thời gian khách hàng phải hoàn tất mua hàng sau khi nhận đ�
 msgid "How many minutes the customer has to complete their order. We recommend at least 15 minutes"
 msgstr "Khách hàng phải hoàn thành đơn đơn hàng bao nhiêu phút. "
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1943
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2000
 msgid "How many participants?"
 msgstr "Bao nhiêu người tham gia?"
 
@@ -7801,7 +7799,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Tiếng Hungary"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2067
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2124
 msgid "I accept the <0>terms of sale</0> and the <1>privacy policy</1>"
 msgstr "Tôi chấp nhận <0>điều kiện bán hàng</0> và <1>chính sách quyền riêng tư</1>"
 
@@ -7835,7 +7833,7 @@ msgstr "Tôi xác nhận đây là tin nhắn giao dịch liên quan đến sự
 msgid "I don't have a poster yet"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2344
 msgid "I have an invitation code"
 msgstr ""
 
@@ -7851,7 +7849,7 @@ msgstr "Tôi sẽ báo bạn qua email ngay khi có chỗ trống."
 msgid "I will let you know by SMS as soon as a place frees up."
 msgstr "Tôi sẽ báo bạn qua SMS ngay khi có chỗ trống."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2080
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2137
 msgid "I would like to receive news and offers from the organizer"
 msgstr "Tôi muốn nhận tin tức và ưu đãi từ ban tổ chức"
 
@@ -8081,7 +8079,7 @@ msgstr "Bao gồm thông tin kết nối cho sự kiện trực tuyến của b�
 msgid "Include tax and fees in the price"
 msgstr "Bao gồm thuế và phí trong giá"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1608
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1636
 #: src/components/routes/product-widget/SelectProducts/index.tsx:600
 msgid "Included by default"
 msgstr "Tự động bao gồm"
@@ -8251,11 +8249,11 @@ msgstr "Số điện thoại không hợp lệ"
 msgid "Invalid VAT number format"
 msgstr "Định dạng số VAT không hợp lệ"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2312
 msgid "Invitation code"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2234
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2291
 msgid "Invitation code {promoCode} applied: {0}"
 msgstr ""
 
@@ -8655,8 +8653,8 @@ msgstr "Tin nhắn cuối gửi {0}"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:42
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:57
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:214
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1729
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1873
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1757
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1901
 msgid "Last name"
 msgstr "Họ"
 
@@ -8686,7 +8684,8 @@ msgstr "Họ (không bắt buộc)"
 msgid "Last name is required"
 msgstr "Họ là bắt buộc"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:721
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:729
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:756
 msgid "Last name must be under 40 characters"
 msgstr ""
 
@@ -8982,7 +8981,7 @@ msgstr "Đang tải Webhooks"
 #: src/components/common/ReportTable/index.tsx:210
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:87
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:93
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2399
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2456
 msgid "Loading..."
 msgstr "Đang tải ..."
 
@@ -9232,7 +9231,7 @@ msgstr "Tin nhắn tối đa / 24h"
 msgid "Max Recipients / Message"
 msgstr "Người nhận tối đa / tin nhắn"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1932
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1989
 msgid "Maximum number of places reached for this order."
 msgstr "Đã đạt số chỗ tối đa cho đơn hàng này."
 
@@ -9505,25 +9504,9 @@ msgstr ""
 msgid "More than 1,000"
 msgstr "Trên 1.000"
 
-#: src/components/routes/organizer/QrCodes/index.tsx:291
-#~ msgid "Most orders"
-#~ msgstr ""
-
 #: src/components/organizerTemplates/Poster/eventData.ts:37
 msgid "Most popular"
 msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:289
-#~ msgid "Most recent"
-#~ msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:291
-#~ msgid "Most sales"
-#~ msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:290
-#~ msgid "Most scanned"
-#~ msgstr ""
 
 #: src/components/routes/admin/Dashboard/index.tsx:294
 msgid "Most Viewed Events (Last 14 Days)"
@@ -9639,10 +9622,6 @@ msgstr "Nam placerat elementum..."
 #: src/components/routes/viewer/Event.tsx:146
 msgid "Name"
 msgstr "Tên"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:292
-#~ msgid "Name (A-Z)"
-#~ msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:437
 msgid "Name and email of each attendee."
@@ -9809,7 +9788,7 @@ msgstr "Người đăng ký bản tin"
 msgid "Newsletter title"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Next"
 msgstr ""
 
@@ -10223,10 +10202,6 @@ msgstr "Chưa có sản phẩm"
 msgid "No QR code matches these filters"
 msgstr ""
 
-#: src/components/routes/organizer/QrCodes/index.tsx:323
-#~ msgid "No QR codes here yet"
-#~ msgstr ""
-
 #: src/components/routes/organizer/QrCodes/QrCampaignCard.tsx:50
 msgid "No QR codes yet"
 msgstr "Chưa có mã QR"
@@ -10302,7 +10277,7 @@ msgid "No restriction"
 msgstr ""
 
 #: src/components/common/NoResultsSplash/index.tsx:24
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1643
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1671
 msgid "No results"
 msgstr "Không có kết quả"
 
@@ -10469,7 +10444,7 @@ msgstr "Chưa vào"
 msgid "Not entered yet"
 msgstr "Chưa vào cửa"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2309
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2366
 msgid "Not me"
 msgstr ""
 
@@ -10745,10 +10720,6 @@ msgstr "Mỗi ngày một áp phích"
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:344
 msgid "One QR code for both stores: iPhones open the App Store, Android phones open Google Play."
 msgstr ""
-
-#: src/components/routes/organizer/QrCodes/index.tsx:178
-#~ msgid "One QR code per medium (poster, flyer, screen...), grouped by campaign. Change where a QR code leads at any time without reprinting it."
-#~ msgstr ""
 
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:365
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:658
@@ -11089,7 +11060,7 @@ msgstr "Hoặc tạo chiến dịch: Ngày hội mở cửa 2026"
 msgid "Or phone"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2369
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2426
 msgid "or press Enter"
 msgstr ""
 
@@ -11656,7 +11627,7 @@ msgstr "Hoàn tiền một phần: {0}"
 msgid "Participant {0}"
 msgstr "Người tham dự {0}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1823
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1851
 msgid "Participant {participantNumber}"
 msgstr ""
 
@@ -11810,7 +11781,7 @@ msgstr "Tải trọng"
 #: src/components/common/ProgressStepper/index.tsx:19
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:443
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2422
 msgid "Payment"
 msgstr "Thanh toán"
 
@@ -11905,7 +11876,7 @@ msgid "Payments will continue to flow without interruption"
 msgstr "Thanh toán sẽ tiếp tục diễn ra không bị gián đoạn"
 
 #: src/components/common/Currency/index.tsx:100
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2131
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2188
 msgid "Peace of mind option included"
 msgstr ""
 
@@ -12155,7 +12126,7 @@ msgstr "Phát {0}"
 msgid "Play the video"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:732
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:740
 msgid "Please accept the terms of sale and the privacy policy."
 msgstr "Vui lòng chấp nhận điều kiện bán hàng và chính sách quyền riêng tư."
 
@@ -12225,7 +12196,7 @@ msgid "Please enter a valid image URL that points to an image."
 msgstr "Vui lòng nhập URL hình ảnh hợp lệ trỏ đến một hình ảnh."
 
 #: src/components/common/CheckoutQuestion/index.tsx:125
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:685
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:693
 msgid "Please enter a valid phone number (digits, spaces, +, -, ( ) only, minimum 8 characters)"
 msgstr ""
 
@@ -12348,10 +12319,6 @@ msgstr "Vui lòng đợi trong khi chúng tôi chuẩn bị hóa đơn của b�
 #: src/components/routes/event/orders.tsx:77
 msgid "Please wait while we prepare your orders for export..."
 msgstr "Vui lòng đợi trong khi chúng tôi chuẩn bị đơn hàng của bạn để xuất ra..."
-
-#: src/components/routes/organizer/QrCodes/QrLinkRow.tsx:99
-#~ msgid "PNG"
-#~ msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:404
 msgid "PNG or JPG, at least 100 x 40. Each logo is shown on a white tile."
@@ -12537,7 +12504,7 @@ msgid "Preview: Immediate answer, {relayLabel} can take over"
 msgstr "Xem trước: Trả lời ngay, {relayLabel} có thể tiếp nhận"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:198
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2351
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2408
 msgid "Previous"
 msgstr ""
 
@@ -12783,7 +12750,7 @@ msgid "Promo {promo_code} code applied"
 msgstr "Mã {Promo_code} đã được áp dụng"
 
 #: src/components/common/OrderDetails/index.tsx:89
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2312
 msgid "Promo code"
 msgstr "Mã khuyến mãi"
 
@@ -12981,7 +12948,7 @@ msgid "Qty"
 msgstr "SL"
 
 #: src/components/forms/ProductForm/index.tsx:500
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2007
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2064
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:94
 msgid "Quantity"
 msgstr "Số lượng"
@@ -12991,7 +12958,7 @@ msgstr "Số lượng"
 msgid "Quantity Available"
 msgstr "Số lượng có sẵn"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1973
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2030
 msgid "Quantity for {label}"
 msgstr "Số lượng cho {label}"
 
@@ -13382,8 +13349,8 @@ msgstr "Người tham dự đã đăng ký"
 msgid "Registered people"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1537
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2394
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1565
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2451
 msgid "Registration"
 msgstr ""
 
@@ -13399,7 +13366,7 @@ msgstr ""
 msgid "Registration confirmed"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2173
 msgid "Registration in the name of {name}"
 msgstr "Đăng ký dưới tên {name}"
 
@@ -13415,7 +13382,7 @@ msgstr "Mở đăng ký vào {day} lúc {time}"
 msgid "Registration page in your colors"
 msgstr "Trang đăng ký theo màu sắc của bạn"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2405
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2462
 msgid "Registration progress"
 msgstr ""
 
@@ -13532,8 +13499,8 @@ msgstr "Loại bỏ"
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:118
 #: src/components/routes/organizer/Sms/KeywordsView.tsx:100
 #: src/components/routes/organizer/Sms/TeamView.tsx:110
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1832
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2237
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1860
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2294
 #: src/components/routes/product-widget/SelectProducts/index.tsx:742
 msgid "Remove"
 msgstr "Hủy bỏ"
@@ -13555,12 +13522,12 @@ msgstr "Xóa tệp"
 msgid "Remove filter"
 msgstr "Gỡ bộ lọc"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1979
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2036
 msgid "Remove one"
 msgstr "Bớt một chỗ"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1831
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1839
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1859
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1867
 msgid "Remove participant {participantNumber}"
 msgstr ""
 
@@ -13621,7 +13588,7 @@ msgstr ""
 msgid "Remove ticket"
 msgstr "Xóa vé"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1840
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1868
 msgid "Remove?"
 msgstr "Xóa?"
 
@@ -14436,7 +14403,7 @@ msgstr "Thanh toán an toàn"
 msgid "Secure payment"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2175
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2232
 msgid "Secure payment by Stripe"
 msgstr "Thanh toán an toàn qua Stripe"
 
@@ -14510,7 +14477,7 @@ msgstr "Xem các đêm tiệc"
 msgid "See the organizer's other events"
 msgstr "Xem các sự kiện khác của nhà tổ chức"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2335
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2392
 msgid "See the other ticket options"
 msgstr ""
 
@@ -15488,7 +15455,7 @@ msgstr "Đã xảy ra lỗi. Vui lòng thử lại sau."
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:37
 #: src/components/routes/organizer/Settings/Sections/ImageAssetSettings/index.tsx:64
 #: src/components/routes/organizer/Settings/Sections/ImageAssetSettings/index.tsx:79
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:805
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:822
 #: src/components/routes/profile/ManageProfile/index.tsx:90
 #: src/components/routes/profile/ManageProfile/index.tsx:104
 #: src/components/routes/refund-approval/index.tsx:54
@@ -15498,10 +15465,6 @@ msgstr "Có gì đó không ổn. Vui lòng thử lại"
 #: src/components/routes/product-widget/SelectProducts/index.tsx:403
 msgid "Sorry, this promo code is not recognized"
 msgstr "Xin lỗi, mã khuyến mãi này không được công nhận"
-
-#: src/components/routes/organizer/QrCodes/index.tsx:294
-#~ msgid "Sort"
-#~ msgstr ""
 
 #: src/components/routes/admin/Attribution/index.tsx:106
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:68
@@ -15608,10 +15571,6 @@ msgstr "Thời gian bắt đầu sự kiện"
 msgid "Start with the country code, e.g. +262 639…"
 msgstr ""
 
-#: src/components/routes/organizer/QrCodes/index.tsx:330
-#~ msgid "Start with the poster for your next event."
-#~ msgstr ""
-
 #: src/components/routes/organizer/EventAssistant/index.tsx:285
 msgid "Start with your poster, it will be the cover of your event."
 msgstr ""
@@ -15684,8 +15643,8 @@ msgstr ""
 msgid "Step {0} of {STEP_COUNT}"
 msgstr "Bước {0}/{STEP_COUNT}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2409
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2414
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2466
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2471
 msgid "Step {currentStepNumber} of {totalSteps}"
 msgstr ""
 
@@ -16133,7 +16092,7 @@ msgstr "Tóm tắt thuế"
 #: src/components/common/InlineOrderSummary/index.tsx:176
 #: src/components/forms/ProductForm/index.tsx:450
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2096
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2153
 msgid "Taxes"
 msgstr "Thuế"
 
@@ -16290,9 +16249,9 @@ msgstr "Cảm ơn bạn đã ủng hộ trong khi chúng tôi tiếp tục phát
 msgid "That invitation code is invalid"
 msgstr "Mã mời này không hợp lệ"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1364
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1375
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1382
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1392
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1403
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1410
 #: src/components/routes/product-widget/SelectProducts/index.tsx:203
 #: src/components/routes/product-widget/SelectProducts/index.tsx:296
 msgid "That promo code is invalid"
@@ -16891,7 +16850,7 @@ msgstr "Danh sách người tham dự này chưa hoạt động"
 msgid "This check-in list is not yet active and is not available for check-ins."
 msgstr "Danh sách người tham dự này chưa hoạt động và không có sẵn để kiểm tra."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1398
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1426
 msgid "This code does not unlock any invitation for this event."
 msgstr ""
 
@@ -16925,11 +16884,11 @@ msgid "This event is not published yet"
 msgstr "Sự kiện này chưa được xuất bản"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:85
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:410
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:415
 msgid "This event is restricted to attendees aged {ageLimit} or over."
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:676
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:684
 msgid "This field is required"
 msgstr ""
 
@@ -16945,10 +16904,10 @@ msgstr ""
 msgid "This information will be shown on the payment page, order summary page, and order confirmation email."
 msgstr "Thông tin này sẽ được hiển thị trên trang thanh toán, trang tóm tắt đơn hàng và email xác nhận đơn hàng."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:263
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1382
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1393
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1408
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:268
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1410
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1421
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1436
 msgid "This invitation code is not valid."
 msgstr ""
 
@@ -17077,7 +17036,7 @@ msgstr "Sản phẩm này đã bán hết"
 msgid "This QR code is no longer active"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1806
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1834
 msgid "This registration is for one person."
 msgstr ""
 
@@ -17296,7 +17255,7 @@ msgstr "Vé cho"
 msgid "tickets in the basket"
 msgstr "vé trong giỏ"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2173
 msgid "Tickets in the name of {name}"
 msgstr "Vé đứng tên {name}"
 
@@ -17516,8 +17475,8 @@ msgstr "Nhà tổ chức hàng đầu (14 ngày qua)"
 #: src/components/common/InlineOrderSummary/index.tsx:206
 #: src/components/common/OrderSummary/index.tsx:92
 #: src/components/routes/organizer/Contacts/index.tsx:116
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1596
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2101
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1624
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2158
 #: src/components/routes/viewer/Event.tsx:148
 msgid "Total"
 msgstr "Tổng"
@@ -17578,7 +17537,7 @@ msgstr "Tổng đã hoàn lại"
 msgid "Total Tax"
 msgstr "Tổng thuế"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2013
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2070
 msgid "Total tickets"
 msgstr "Tổng tiền vé"
 
@@ -17865,10 +17824,6 @@ msgstr "Tài khoản chưa phân bổ"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
 msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
 msgstr "Nếu bỏ chọn, sẽ không gửi gì trong trường hợp đó và cuộc trò chuyện vẫn ở trạng thái \"Cần xử lý\". Các liên hệ trong nhóm của bạn và bộ phận giám sát nền tảng không bao giờ nhận được phản hồi tự động."
-
-#: src/components/routes/organizer/QrCodes/QrLinkRow.tsx:83
-#~ msgid "Unique"
-#~ msgstr ""
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18604,7 +18559,7 @@ msgstr "Đang chờ quyết định của bạn"
 msgid "Waiting for your reply since {0}"
 msgstr "Đang chờ bạn trả lời từ {0}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1559
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1587
 msgid "Waiting list"
 msgstr "Danh sách chờ"
 
@@ -18912,7 +18867,7 @@ msgstr ""
 msgid "What is a Category?"
 msgstr "Thể loại là gì?"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1713
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1741
 msgid "What is your name?"
 msgstr ""
 
@@ -19092,11 +19047,11 @@ msgstr "Bán ở đâu?"
 msgid "Where it all began."
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1743
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1771
 msgid "Where should we send your confirmation?"
 msgstr "Chúng tôi nên gửi xác nhận đến đâu?"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1743
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1771
 msgid "Where should we send your tickets?"
 msgstr ""
 
@@ -19134,7 +19089,7 @@ msgstr "Ai có thể tiếp nhận"
 msgid "Who fills in the details?"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1800
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1828
 msgid "Who is coming?"
 msgstr ""
 
@@ -19265,7 +19220,7 @@ msgstr "có"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:340
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:367
 #: src/components/routes/organizer/Sms/CampaignRecipientsDrawer.tsx:104
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1847
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1875
 msgid "Yes"
 msgstr "Có"
 
@@ -19297,7 +19252,7 @@ msgstr ""
 msgid "Yes. Your teams can run the welcome themselves and only rent the equipment you need."
 msgstr "Có. Đội ngũ của bạn tự vận hành khu đón tiếp và bạn chỉ thuê thiết bị cần thiết."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1822
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1850
 msgid "you"
 msgstr ""
 
@@ -19331,15 +19286,11 @@ msgstr "Bạn đang ngoại tuyến"
 msgid "You are registered"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeAttendance/index.tsx:246
-#~ msgid "You can add the person coming with you. They will get their own ticket."
-#~ msgstr "Bạn có thể thêm người đi cùng. Họ sẽ nhận vé riêng."
-
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:659
 msgid "You can change it later without reprinting the QR code."
 msgstr "Bạn có thể thay đổi sau mà không cần in lại mã QR."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:711
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:719
 msgid "You can choose up to {max} for {title}."
 msgstr "Bạn có thể chọn tối đa {max} cho {title}."
 
@@ -19351,7 +19302,7 @@ msgstr "Bạn có thể cấu hình phí dịch vụ và thuế bổ sung trong 
 msgid "You can create a promo code which targets this product on the"
 msgstr "Bạn có thể tạo mã khuyến mãi nhắm mục tiêu sản phẩm này trên"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1805
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1833
 msgid "You can register up to {maxParticipants} people, including yourself."
 msgstr ""
 
@@ -19562,10 +19513,6 @@ msgstr ""
 msgid "Your card is ready, see you at the counter"
 msgstr ""
 
-#: src/components/routes/loyalty/index.tsx:136
-#~ msgid "Your card is saved. Adding it to the phone will be available very soon."
-#~ msgstr ""
-
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
 msgstr "Danh sách check-in của bạn đã được tạo thành công. Chia sẻ liên kết bên dưới với nhân viên check-in của bạn."
@@ -19586,7 +19533,7 @@ msgstr "Đơn hàng hiện tại của bạn sẽ bị mất."
 msgid "Your Details"
 msgstr "Thông tin của bạn"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2307
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2364
 msgid "Your details stay on this device."
 msgstr ""
 
@@ -19713,7 +19660,7 @@ msgstr "Đơn hàng của bạn đã bị hủy."
 msgid "Your order is awaiting payment"
 msgstr "Đơn hàng của bạn đang chờ thanh toán"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2327
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2384
 msgid "Your order is still reserved. Continue to payment to finish it."
 msgstr ""
 

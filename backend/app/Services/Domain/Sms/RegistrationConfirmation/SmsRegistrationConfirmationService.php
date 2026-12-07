@@ -24,6 +24,7 @@ use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Helper\CustomerLocale;
 use HiEvents\Helper\SmsPhoneNormalizer;
+use HiEvents\Helper\Url;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
@@ -82,10 +83,15 @@ class SmsRegistrationConfirmationService
             && ! $order->getIsManuallyCreated();
     }
 
-    public static function defaultMessage(CustomerAddressForm $addressForm = CustomerAddressForm::VOUS): string
+    /**
+     * With attendance responses on, the link lets the attendee confirm or cancel; otherwise it opens their ticket.
+     */
+    public static function defaultMessage(CustomerAddressForm $addressForm = CustomerAddressForm::VOUS, bool $attendanceResponses = true): string
     {
         return __(
-            'Confirmed, your place for {evenement} is booked. See you on {date}, welcome from {heure}. Manage my attendance: {lien}',
+            $attendanceResponses
+                ? 'Confirmed, your place for {evenement} is booked. See you on {date}, welcome from {heure}. Manage my attendance: {lien}'
+                : 'Confirmed, your place for {evenement} is booked. See you on {date}, welcome from {heure}. Your ticket: {lien}',
             [],
             $addressForm === CustomerAddressForm::TU ? CustomerLocale::FRENCH_TUTOIEMENT : 'fr',
         );
@@ -121,7 +127,10 @@ class SmsRegistrationConfirmationService
 
         $template = trim((string) $settings->getSmsRegistrationConfirmationMessage());
         if ($template === '') {
-            $template = self::defaultMessage($this->customerLocaleResolver->addressFormForOrganizerId($event->getOrganizerId()));
+            $template = self::defaultMessage(
+                $this->customerLocaleResolver->addressFormForOrganizerId($event->getOrganizerId()),
+                (bool) $settings->getAllowAttendeeAttendanceResponse(),
+            );
         }
 
         $sent = 0;
@@ -199,9 +208,23 @@ class SmsRegistrationConfirmationService
             return null;
         }
 
-        $link = $this->linkProvider->findForAttendee($attendeeId);
+        $link = $this->linkProvider->findForAttendee($attendeeId) ?? $this->ticketLink($event, $attendeeId);
 
         return $link !== null ? $this->shortLinkService->shorten($event, $link) : null;
+    }
+
+    /**
+     * Without attendance responses, the purchase confirmation still carries a link: the attendee's ticket with its QR code.
+     */
+    private function ticketLink(EventDomainObject $event, int $attendeeId): ?string
+    {
+        /** @var AttendeeDomainObject|null $attendee */
+        $attendee = $this->attendeeRepository->findFirst($attendeeId);
+        if ($attendee === null || $attendee->getShortId() === null) {
+            return null;
+        }
+
+        return sprintf(Url::getPublicFrontEndUrlFromConfig(Url::ATTENDEE_TICKET, $event), $event->getId(), $attendee->getShortId());
     }
 
     private function isOptedOut(int $organizerId, string $phone): bool
