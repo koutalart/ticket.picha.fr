@@ -59,6 +59,7 @@ import {useCoverIntro} from "../../../hooks/useCoverIntro.ts";
 import {EmbeddedRegistration} from "../../routes/product-widget/EmbeddedRegistration";
 import {getEventProducts, isEmbeddedRegistrationEnabled} from "../../../utilites/embeddedRegistration.ts";
 import {RichFooter} from "./RichFooter";
+import {PartnersStrip} from "./PartnersStrip";
 import {EventFactSummary} from "../../common/EventFactSummary";
 import {useRegisteredOnDevice} from "../../../hooks/useRegisteredOnDevice.ts";
 import {AlreadyRegisteredLink, AttendanceAccessModal, RegisteredNotice} from "./AttendanceAccess";
@@ -568,6 +569,7 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
                             )}
                         />
                     )}
+                    {isEmbeddedRegistration && <PartnersStrip images={event.images}/>}
                     {isEmbeddedRegistration && event.settings?.rich_footer_enabled ? (
                         <RichFooter
                             event={event}
@@ -948,6 +950,8 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
                                     </div>
                                 )}
                             </div>
+
+                            <PartnersStrip images={event.images}/>
 
                             {/* Footer */}
                             <div className={classes.footerSection}>
