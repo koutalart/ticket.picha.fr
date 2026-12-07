@@ -28,6 +28,21 @@ export const withIncludedRefundProtection = (amount: number, price?: Pick<Produc
     Math.round((amount + getIncludedRefundProtection(price)) * 100) / 100;
 
 /**
+ * Mandatory fees of one unit (platform fee passed to the buyer and organizer service fees), computed by the server
+ * exactly like the order does, so the price shown is the price charged.
+ */
+export const getMandatoryFees = (price?: Pick<ProductPrice, 'fee_total'> | null): number =>
+    Math.max(0, Number(price?.fee_total) || 0);
+
+/**
+ * Unit price the buyer pays, mandatory fees and included protection included (taxes are left to the caller).
+ */
+export const getFeesIncludedPrice = (
+    amount: number,
+    price?: Pick<ProductPrice, 'fee_total' | 'refund_protection_included'> | null,
+): number => withIncludedRefundProtection(amount + getMandatoryFees(price), price);
+
+/**
  * The protection offered right before payment, picked like OrderRefundProtectionService (first available by order).
  */
 export const getCheckoutRefundProtection = (products: Product[]): { product: Product, price: ProductPrice } | null => {

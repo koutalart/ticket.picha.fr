@@ -514,18 +514,46 @@ textarea.fieldInput {
 }
 
 .removeButton {
-  color: $text-soft;
-
-  &:hover {
-    color: $text;
-    background: var(--er-veil-10);
-  }
-}
-
-.removeConfirm {
   flex: none;
   margin-left: auto;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--er-veil-40);
+  background: transparent;
+  color: $text;
+  font-family: var(--theme-font-family, inherit);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--er-veil-10);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.participantContactHint {
+  margin: -6px 0 0;
+  font-size: 0.9rem;
+  color: $text-muted;
+}
+
+.removeConfirm {
+  flex: 0 1 auto;
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
 }
@@ -537,7 +565,8 @@ textarea.fieldInput {
 }
 
 .removeConfirmButton {
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid var(--er-veil-40);
   background: transparent;
@@ -843,6 +872,18 @@ textarea.fieldInput {
       pointer-events: none;
       background: var(--er-bar-bg);
     }
+  }
+}
+
+.nav .legalNotice {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: right;
+  color: $text-muted;
+
+  @media (max-width: 600px) {
+    text-align: center;
+    font-size: 0.72rem;
   }
 }
 

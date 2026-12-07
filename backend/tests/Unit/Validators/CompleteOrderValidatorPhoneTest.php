@@ -61,6 +61,29 @@ class CompleteOrderValidatorPhoneTest extends TestCase
         $this->assertArrayNotHasKey('order.phone', $validator->errors()->toArray());
     }
 
+    public function test_email_is_optional_when_the_buyer_gives_a_phone(): void
+    {
+        $validator = $this->validate(['email' => null, 'email_confirmation' => null, 'phone' => '0639 12 34 56']);
+
+        $this->assertFalse($validator->fails(), json_encode($validator->errors()->toArray()));
+    }
+
+    public function test_email_or_phone_is_needed(): void
+    {
+        $validator = $this->validate(['email' => null]);
+
+        $this->assertTrue($validator->fails());
+        $this->assertArrayHasKey('order.email', $validator->errors()->toArray());
+    }
+
+    public function test_an_invalid_email_is_still_rejected_next_to_a_phone(): void
+    {
+        $validator = $this->validate(['email' => 'not-an-email', 'phone' => '0639 12 34 56']);
+
+        $this->assertTrue($validator->fails());
+        $this->assertArrayHasKey('order.email', $validator->errors()->toArray());
+    }
+
     private function validate(array $orderOverrides, array $questions = []): \Illuminate\Validation\Validator
     {
         $questionRepository = Mockery::mock(QuestionRepositoryInterface::class);

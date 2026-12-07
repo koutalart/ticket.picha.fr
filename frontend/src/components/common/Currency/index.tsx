@@ -1,10 +1,10 @@
 import React from 'react';
 import {formatCurrency} from "../../../utilites/currency.ts";
-import {Product, ProductPrice} from "../../../types.ts";
+import {Product, ProductPrice, TaxAndFeeType} from "../../../types.ts";
 import {t} from "@lingui/macro";
 import {Popover} from "@mantine/core";
 import {IconInfoCircle} from "@tabler/icons-react";
-import {getIncludedRefundProtection} from "../../../utilites/refundProtection.ts";
+import {getFeesIncludedPrice, getIncludedRefundProtection, getMandatoryFees} from "../../../utilites/refundProtection.ts";
 
 interface CurrencyProps {
     price?: number | null | undefined;
@@ -56,21 +56,23 @@ export const ProductPriceDisplay: React.FC<ProductPriceProps> = ({
                                                                    taxAndServiceFeeDisplayType = 'exclusive',
                                                                }) => {
     const includedProtection = getIncludedRefundProtection(price);
-    let displayPrice = Math.round((Number(price.price) + includedProtection) * 100) / 100;
-    const totalTaxAndFees = (price.tax_total || 0) + (price.fee_total || 0);
+    const fees = getMandatoryFees(price);
+    const taxes = Number(price.tax_total) || 0;
+    const isInclusive = taxAndServiceFeeDisplayType === 'INCLUSIVE';
+    // Mandatory fees are always part of the price shown; taxes follow the event display mode.
+    const displayPrice = getFeesIncludedPrice(Number(price.price) + (isInclusive ? taxes : 0), price);
+    const totalTaxAndFees = taxes + fees;
 
     // Order taxes and service fees for display
     const orderedFees = [...(product.taxes || [])].sort((a, b) => a.type.localeCompare(b.type));
     const feeDescriptions = orderedFees.map(fee => fee.name).join(', ');
+    const taxDescriptions = orderedFees.filter(fee => fee.type === TaxAndFeeType.Tax).map(fee => fee.name).join(', ');
 
     const getTextAppendage = () => {
-        if (taxAndServiceFeeDisplayType === 'INCLUSIVE') {
-            displayPrice += totalTaxAndFees;
+        if (isInclusive || taxes === 0) {
             return `incl. ${feeDescriptions}`;
-        } else {
-            const formattedFees = formatCurrency(totalTaxAndFees, currency);
-            return `excl. ${formattedFees} ${feeDescriptions}`;
         }
+        return `excl. ${formatCurrency(taxes, currency)} ${taxDescriptions}`;
     };
 
     const appendedText = totalTaxAndFees === 0 ? '' : (

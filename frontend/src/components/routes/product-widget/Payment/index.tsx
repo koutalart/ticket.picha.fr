@@ -9,7 +9,7 @@ import {Event} from "../../../../types.ts";
 import {Button, Group, Text} from "@mantine/core";
 import {IconBuildingBank, IconLock, IconWallet} from "@tabler/icons-react";
 import {formatCurrency} from "../../../../utilites/currency.ts";
-import {t, Trans} from "@lingui/macro";
+import {t} from "@lingui/macro";
 import {useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {
     useTransitionOrderToOfflinePaymentPublic
@@ -17,16 +17,15 @@ import {
 import {Card} from "../../../common/Card";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {showError} from "../../../../utilites/notifications.tsx";
-import {getConfig} from "../../../../utilites/config.ts";
 import classes from "./Payment.module.scss";
 import {trackEvent, AnalyticsEvents} from "../../../../utilites/analytics.ts";
-import {getAppName, getTermsOfSaleUrl} from "../../../../utilites/branding.ts";
 import {LoadingMask} from "../../../common/LoadingMask";
 import {useIsFetching} from "@tanstack/react-query";
 import {useGetOrderRefundProtectionPublic} from "../../../../queries/useGetOrderRefundProtectionPublic.ts";
 import {useUpdateOrderRefundProtectionPublic} from "../../../../mutations/useUpdateOrderRefundProtectionPublic.ts";
 import {GET_INITIATE_STRIPE_SESSION_PUBLIC_QUERY_KEY} from "../../../../queries/useCreateStripePaymentIntent.ts";
 import {RefundProtectionOption} from "./RefundProtectionOption";
+import {CheckoutLegalNotice} from "../../../common/CheckoutLegalNotice";
 
 const Payment = () => {
     const navigate = useNavigate();
@@ -139,7 +138,6 @@ const Payment = () => {
                         checked={isRefundProtectionChecked}
                         disabled={refundProtectionMutation.isPending || isStripeIntentFetching || isPaymentLoading}
                         onChange={handleRefundProtectionChange}
-                        deadlineHours={event?.settings?.refund_protection_deadline_hours ?? 0}
                     />
                 )}
                 {isStripeEnabled && (
@@ -196,20 +194,7 @@ const Payment = () => {
                     {order?.is_payment_required && (
                         <p className={classes.tosNotice}>{t`Service fees and the peace of mind option are non-refundable.`}</p>
                     )}
-                    {getConfig('VITE_TOS_URL') && (
-                        <p className={classes.tosNotice}>
-                            <Trans>
-                                By continuing, you agree to the{' '}
-                                <a
-                                    href={getTermsOfSaleUrl() as string}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {getAppName()} Terms of Service
-                                </a>
-                            </Trans>
-                        </p>
-                    )}
+                    {order?.is_payment_required && <CheckoutLegalNotice action="pay" className={classes.tosNotice}/>}
                 </div>
             </CheckoutContent>
         </>

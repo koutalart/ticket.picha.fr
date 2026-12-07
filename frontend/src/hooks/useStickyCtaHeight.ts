@@ -25,6 +25,28 @@ const publish = () => {
 type StickyTarget = RefObject<HTMLElement> | (() => HTMLElement | null | undefined);
 
 /**
+ * Space taken from the bottom of the screen up to the top of the bar, 0 when it is not pinned there.
+ * A fixed bar is measured from its own CSS offset: mobile browsers (iOS toolbars, in-app browsers) report a layout
+ * height that does not match the edge fixed elements are drawn against, which made the bar look unpinned.
+ */
+const measureFromBottom = (element: HTMLElement): number => {
+    const rect = element.getBoundingClientRect();
+    if (rect.height <= 0) {
+        return 0;
+    }
+    const style = window.getComputedStyle(element);
+    if (style.position === 'fixed') {
+        const offset = parseFloat(style.bottom);
+        return style.display === 'none' || style.visibility === 'hidden' || Number.isNaN(offset)
+            ? 0
+            : Math.round(rect.height + offset);
+    }
+    const layoutHeight = document.documentElement.clientHeight || window.innerHeight;
+    const pinned = rect.top < layoutHeight && rect.bottom >= layoutHeight - PINNED_MARGIN;
+    return pinned ? Math.round(layoutHeight - rect.top) : 0;
+};
+
+/**
  * Publishes on <html> the space a sticky buy bar takes at the bottom of the screen (--picha-sticky-cta-height,
  * measured from the bottom of the screen to the top of the bar), so that floating buttons such as the chat bubble
  * sit above it instead of covering it. Back to 0 when the bar is hidden, scrolled away or unmounted.
@@ -60,10 +82,7 @@ export const useStickyCtaHeight = (target: StickyTarget, active = true) => {
                 }
                 observed = element;
             }
-            const layoutHeight = document.documentElement.clientHeight || window.innerHeight;
-            const rect = element?.getBoundingClientRect();
-            const pinned = !!rect && rect.height > 0 && rect.top < layoutHeight && rect.bottom >= layoutHeight - PINNED_MARGIN;
-            heights.set(key, pinned && rect ? Math.round(layoutHeight - rect.top) : 0);
+            heights.set(key, element ? measureFromBottom(element) : 0);
             publish();
         };
         // Next frame, or a short timer when frames are paused or throttled (background tab, some in-app browsers).

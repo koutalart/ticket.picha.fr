@@ -29,10 +29,15 @@
   }
 }
 
+// Above any sticky buy bar pinned to the bottom of the screen (height published on <html> by useStickyCtaHeight).
 .aboveBuyBar {
   @include mixins.respond-below(sm) {
-    bottom: calc(76px + var(--picha-cookie-bar-height, env(safe-area-inset-bottom, 0px)));
+    bottom: calc(var(--picha-sticky-cta-height, 76px) + 12px);
   }
+}
+
+:global(html[data-picha-sticky-cta]) .toast:not(.top) {
+  bottom: calc(var(--picha-sticky-cta-height, 0px) + 12px);
 }
 
 .top {

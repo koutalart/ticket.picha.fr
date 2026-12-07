@@ -106,12 +106,18 @@ class SendOrderDetailsService
 
     /**
      * A participant who left their own phone number at checkout also gets their ticket by SMS (quiet hours respected).
+     * A buyer who left no e-mail gets their tickets by SMS on their phone.
      */
     private function sendParticipantTicketSms(OrderDomainObject $order): void
     {
         $buyerPhone = $order->getPhone();
+        $buyerHasNoEmail = KioskSentinelEmail::isSmsOnlyOrderEmail($order->getEmail());
         foreach ($order->getAttendees() ?? collect() as $attendee) {
-            if ($attendee->getPhone() === null || $attendee->getPhone() === '' || $attendee->getPhone() === $buyerPhone) {
+            if ($attendee->getPhone() === null || $attendee->getPhone() === '') {
+                continue;
+            }
+
+            if ($attendee->getPhone() === $buyerPhone && ! $buyerHasNoEmail) {
                 continue;
             }
 

@@ -31,6 +31,7 @@ use HiEvents\Exceptions\InvalidQuestionAnswerFileException;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\UnauthorizedException;
 use HiEvents\Helper\IdHelper;
+use HiEvents\Helper\KioskSentinelEmail;
 use HiEvents\Helper\OrderPhoneNormalizer;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
@@ -104,7 +105,7 @@ class CompleteOrderHandler
 
             $updatedOrder = $this->updateOrder($order, $orderDTO);
 
-            $this->createAttendees($orderData->products, $order, $orderDTO, $eventSettings);
+            $this->createAttendees($orderData->products, $order, $orderDTO, $updatedOrder, $eventSettings);
 
             if ($orderData->order->questions) {
                 $this->createOrderQuestions($orderDTO->questions, $order);
@@ -149,9 +150,13 @@ class CompleteOrderHandler
         Collection                $orderProducts,
         OrderDomainObject         $order,
         CompleteOrderOrderDTO     $orderDTO,
+        OrderDomainObject         $updatedOrder,
         EventSettingDomainObject  $eventSettings,
     ): void
     {
+        $orderEmail = $updatedOrder->getEmail() ?? $orderDTO->email;
+        $isSmsOnlyOrder = KioskSentinelEmail::isSmsOnlyOrderEmail($orderEmail) && $updatedOrder->getPhone() !== null;
+
         $inserts = [];
         $createdProductData = collect();
 
@@ -190,7 +195,7 @@ class CompleteOrderHandler
                 AttendeeDomainObjectAbstract::STATUS => $order->isPaymentRequired()
                     ? AttendeeStatus::AWAITING_PAYMENT->name
                     : AttendeeStatus::ACTIVE->name,
-                AttendeeDomainObjectAbstract::EMAIL => $isPerOrderCollection ? $orderDTO->email : $attendee->email,
+                AttendeeDomainObjectAbstract::EMAIL => $isPerOrderCollection ? $orderEmail : ($attendee->email ?: $orderEmail),
                 AttendeeDomainObjectAbstract::FIRST_NAME => $isPerOrderCollection ? $orderDTO->first_name : $attendee->first_name,
                 AttendeeDomainObjectAbstract::LAST_NAME => ($isPerOrderCollection ? $orderDTO->last_name : $attendee->last_name) ?? '',
                 AttendeeDomainObjectAbstract::ORDER_ID => $order->getId(),
@@ -198,7 +203,7 @@ class CompleteOrderHandler
                 AttendeeDomainObjectAbstract::SHORT_ID => $shortId,
                 AttendeeDomainObjectAbstract::LOCALE => $order->getLocale(),
                 AttendeeDomainObjectAbstract::BIRTH_DATE => $this->attendeeAgeRestrictionService->normalizeBirthDate($attendee->birth_date),
-                AttendeeDomainObjectAbstract::PHONE => $isPerOrderCollection ? null : OrderPhoneNormalizer::normalize($attendee->phone),
+                AttendeeDomainObjectAbstract::PHONE => $this->resolveAttendeePhone($attendee, $isPerOrderCollection, $isSmsOnlyOrder, $updatedOrder),
             ];
 
             $createdProductData->push(new CreatedProductDataDTO(
@@ -216,6 +221,26 @@ class CompleteOrderHandler
             order: $order,
             productPrices: $productsPrices,
         );
+    }
+
+    /**
+     * Without an e-mail, the buyer's phone receives the tickets that have no contact of their own, like the buyer's e-mail would.
+     */
+    private function resolveAttendeePhone(
+        CompleteOrderProductDataDTO $attendee,
+        bool                        $isPerOrderCollection,
+        bool                        $isSmsOnlyOrder,
+        OrderDomainObject           $updatedOrder,
+    ): ?string
+    {
+        $ownPhone = $isPerOrderCollection ? null : OrderPhoneNormalizer::normalize($attendee->phone);
+        if ($ownPhone !== null || !$isSmsOnlyOrder) {
+            return $ownPhone;
+        }
+
+        $hasOwnEmail = !$isPerOrderCollection && $attendee->email !== null && trim($attendee->email) !== '';
+
+        return $hasOwnEmail ? null : $updatedOrder->getPhone();
     }
 
     private function createOrderQuestions(Collection $questions, OrderDomainObject $order): void
@@ -378,7 +403,7 @@ class CompleteOrderHandler
                     OrderDomainObjectAbstract::ADDRESS => $orderDTO->address,
                     OrderDomainObjectAbstract::FIRST_NAME => $orderDTO->first_name,
                     OrderDomainObjectAbstract::LAST_NAME => $orderDTO->last_name,
-                    OrderDomainObjectAbstract::EMAIL => $orderDTO->email,
+                    OrderDomainObjectAbstract::EMAIL => $this->resolveBuyerEmail($order, $orderDTO),
                     OrderDomainObjectAbstract::PHONE => $this->resolveBuyerPhone($order, $orderDTO),
                     OrderDomainObjectAbstract::PAYMENT_STATUS => $order->isPaymentRequired()
                         ? OrderPaymentStatus::AWAITING_PAYMENT->name
@@ -401,6 +426,16 @@ class CompleteOrderHandler
         }
 
         return $updatedOrder;
+    }
+
+    /**
+     * A buyer who only left a phone number gets a no-mail address: e-mails skip it and the tickets go by SMS.
+     */
+    private function resolveBuyerEmail(OrderDomainObject $order, CompleteOrderOrderDTO $orderDTO): string
+    {
+        $email = $orderDTO->email !== null ? trim($orderDTO->email) : '';
+
+        return $email !== '' ? $email : KioskSentinelEmail::forSmsOnlyOrder($order->getId());
     }
 
     private function resolveBuyerPhone(OrderDomainObject $order, CompleteOrderOrderDTO $orderDTO): ?string
