@@ -75,6 +75,32 @@ export const RefundProtectionOption = ({offer, checked, disabled = false, onChan
         );
     }
 
+    if (offer.is_locked) {
+        const included = offer.is_per_ticket && offer.quantity > 1
+            ? t`${unitPrice} per ticket, included in your price`
+            : t`Included in your price`;
+
+        return (
+            <label className={classNames(classes.option, classes.checked, classes.disabled)}>
+                <IconShieldCheck size={22} className={classes.icon}/>
+                <div className={classes.body}>
+                    <div className={classes.label}>{label}</div>
+                    <div className={classes.details}>
+                        {extraFees > 0 ? `${included} ${t`+ ${formattedFees} in fees`}` : included}
+                    </div>
+                    <div className={classes.details}>{t`Your ticket refunded under the event's conditions`}</div>
+                </div>
+                <Checkbox
+                    className={classes.checkbox}
+                    checked={checked}
+                    disabled
+                    onChange={() => undefined}
+                    aria-label={label}
+                />
+            </label>
+        );
+    }
+
     return (
         <label className={classNames(classes.option, {
             [classes.checked]: checked,

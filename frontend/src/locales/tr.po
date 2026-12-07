@@ -57,7 +57,7 @@ msgstr ""
 msgid "{0, plural, one {# ticket} other {# tickets}}"
 msgstr "{0, plural, one {# bilet} other {# bilet}}"
 
-#: src/components/common/LiveChatWindow/index.tsx:617
+#: src/components/common/LiveChatWindow/index.tsx:618
 msgid "{0, select, yes {Virtual assistant of {organizerName}} other {Virtual assistant of {organizerName}}}"
 msgstr "{0, select, yes {{organizerName} sanal asistanı} other {{organizerName} sanal asistanı}}"
 
@@ -318,7 +318,7 @@ msgstr ""
 msgid "{eventCount} events"
 msgstr "{eventCount} etkinlik"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1956
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
 msgid "{formattedUnitPrice} per place"
 msgstr "Yer başına {formattedUnitPrice}"
 
@@ -396,9 +396,13 @@ msgid "{totalUses} uses"
 msgstr ""
 
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:58
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:95
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:121
 msgid "{unitPrice} per ticket"
 msgstr "Bilet başına {unitPrice}"
+
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:80
+msgid "{unitPrice} per ticket, included in your price"
+msgstr ""
 
 #: src/components/common/PromoCodeTable/index.tsx:86
 msgid "{uses} / {max} used"
@@ -422,7 +426,8 @@ msgid "+ {0} awaiting payment collection"
 msgstr ""
 
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:61
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:101
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:89
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:127
 msgid "+ {formattedFees} in fees"
 msgstr "+ {formattedFees} ücret"
 
@@ -753,7 +758,7 @@ msgstr ""
 msgid "Abandoned"
 msgstr "Terk edildi"
 
-#: src/components/layouts/EventHomepage/index.tsx:821
+#: src/components/layouts/EventHomepage/index.tsx:818
 msgid "About"
 msgstr "Hakkında"
 
@@ -807,7 +812,7 @@ msgstr "Davetiyeyi Kabul Et"
 msgid "Accept SMS"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2176
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2183
 msgid "Accepted cards: Visa, Mastercard"
 msgstr "Kabul edilen kartlar: Visa, Mastercard"
 
@@ -1035,7 +1040,7 @@ msgstr ""
 msgid "Add a team member"
 msgstr ""
 
-#: src/components/routes/event/products.tsx:63
+#: src/components/routes/event/products.tsx:74
 msgid "Add a ticket"
 msgstr ""
 
@@ -1115,7 +1120,7 @@ msgstr "Misafirimi ekle"
 msgid "Add New"
 msgstr "Yeni Ekle"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1982
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1989
 msgid "Add one"
 msgstr "Bir yer ekle"
 
@@ -1144,7 +1149,7 @@ msgstr "Vergi veya Ücret Ekle"
 msgid "Add the number"
 msgstr "Numarayı ekle"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2022
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2029
 msgid "Add the peace of mind option for {amount}"
 msgstr ""
 
@@ -1152,7 +1157,7 @@ msgstr ""
 msgid "Add the peace of mind option for {price}"
 msgstr "{price} karşılığında gönül rahatlığı seçeneğini ekle"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2021
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2028
 msgid "Add the peace of mind option to your other tickets for {amount}"
 msgstr ""
 
@@ -1190,7 +1195,7 @@ msgstr ""
 
 #: src/components/common/AddEventToCalendarButton/index.tsx:14
 #: src/components/common/AddToCalendarCTA/index.tsx:24
-#: src/components/layouts/EventHomepage/index.tsx:751
+#: src/components/layouts/EventHomepage/index.tsx:748
 msgid "Add to Calendar"
 msgstr "Takvime Ekle"
 
@@ -1507,7 +1512,7 @@ msgstr "Arama motoru indekslemesine izin ver"
 msgid "Allow search engines to index this event"
 msgstr "Arama motorlarının bu etkinliği indekslemesine izin ver"
 
-#: src/components/routes/event/products.tsx:70
+#: src/components/routes/event/products.tsx:81
 msgid "Almost sold out:"
 msgstr ""
 
@@ -1538,7 +1543,7 @@ msgstr "Zaten İade Edildi"
 
 #: src/components/layouts/EventHomepage/AttendanceAccess/index.tsx:43
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1547
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2443
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2450
 msgid "Already registered? Manage my attendance"
 msgstr ""
 
@@ -1643,12 +1648,12 @@ msgstr "Anicka etkinliği yöneten kişilerin SMS'lerine hemen yanıt verir: kay
 msgid "Anicka could not suggest a reply. Please try again or write it yourself."
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:742
+#: src/components/common/LiveChatWindow/index.tsx:743
 msgid "Anicka is writing"
 msgstr "Anicka yazıyor"
 
-#: src/components/common/LiveChatWindow/index.tsx:727
-#: src/components/common/LiveChatWindow/index.tsx:736
+#: src/components/common/LiveChatWindow/index.tsx:728
+#: src/components/common/LiveChatWindow/index.tsx:737
 msgid "Anicka:"
 msgstr "Anicka:"
 
@@ -1744,7 +1749,7 @@ msgstr "1 ürüne uygulanır"
 
 #: src/components/common/FilterModal/index.tsx:284
 #: src/components/routes/product-widget/EmbeddedRegistration/HighlightedPromo.tsx:98
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2256
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2263
 msgid "Apply"
 msgstr "Uygula"
 
@@ -2014,8 +2019,8 @@ msgstr "Atanmış Yapılandırma"
 msgid "Assigned Tier"
 msgstr "Atanan Seviye"
 
-#: src/components/common/LiveChatWindow/index.tsx:610
-#: src/components/common/LiveChatWindow/index.tsx:697
+#: src/components/common/LiveChatWindow/index.tsx:611
+#: src/components/common/LiveChatWindow/index.tsx:698
 msgid "Assistance"
 msgstr "Destek"
 
@@ -2616,7 +2621,7 @@ msgstr "Düğme Etiketi"
 msgid "Button Text"
 msgstr "Düğme Metni"
 
-#: src/components/layouts/EventHomepage/index.tsx:972
+#: src/components/layouts/EventHomepage/index.tsx:969
 msgid "Buy"
 msgstr "Satın al"
 
@@ -2786,7 +2791,7 @@ msgstr ""
 #: src/components/routes/organizer/Settings/Sections/SocialPublishingSettings/index.tsx:143
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:287
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1857
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2266
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2273
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:85
 #: src/utilites/confirmationDialog.tsx:17
@@ -2993,7 +2998,7 @@ msgid "Categories reordered successfully."
 msgstr "Kategoriler başarıyla yeniden sıralandı."
 
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:365
-#: src/components/routes/event/products.tsx:60
+#: src/components/routes/event/products.tsx:71
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:103
 msgid "Category"
 msgstr "Kategori"
@@ -3057,7 +3062,7 @@ msgstr "Hayır Kurumu"
 msgid "Chat style"
 msgstr "Sohbet stili"
 
-#: src/components/common/LiveChatWindow/index.tsx:697
+#: src/components/common/LiveChatWindow/index.tsx:698
 msgid "Chat with {ASSISTANT_NAME}"
 msgstr "{ASSISTANT_NAME} ile sohbet et"
 
@@ -3447,8 +3452,8 @@ msgstr ""
 msgid "Close sidebar"
 msgstr "Kenar çubuğunu kapat"
 
-#: src/components/common/LiveChatWindow/index.tsx:594
-#: src/components/common/LiveChatWindow/index.tsx:696
+#: src/components/common/LiveChatWindow/index.tsx:595
+#: src/components/common/LiveChatWindow/index.tsx:697
 msgid "Close the chat"
 msgstr "Sohbeti kapat"
 
@@ -3471,7 +3476,7 @@ msgstr "Kapanış başlığı"
 msgid "Code"
 msgstr "Kod"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2226
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2233
 msgid "Code {promoCode} applied"
 msgstr "{promoCode} kodu uygulandı"
 
@@ -3741,7 +3746,7 @@ msgstr "Onayla"
 msgid "Confirm Email Change"
 msgstr "E-posta Değişikliğini Onayla"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2358
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
 msgid "Confirm my registration"
 msgstr ""
 
@@ -3754,7 +3759,7 @@ msgid "Confirm New Password"
 msgstr "Yeni Şifreyi Onayla"
 
 #: src/components/layouts/EventHomepage/AttendanceAccess/index.tsx:31
-#: src/components/layouts/EventHomepage/index.tsx:537
+#: src/components/layouts/EventHomepage/index.tsx:534
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:125
 msgid "Confirm or cancel my attendance"
 msgstr ""
@@ -3918,8 +3923,8 @@ msgid "Consent text"
 msgstr ""
 
 #: src/components/common/WaitlistTable/index.tsx:149
-#: src/components/layouts/EventHomepage/index.tsx:600
-#: src/components/layouts/EventHomepage/index.tsx:946
+#: src/components/layouts/EventHomepage/index.tsx:597
+#: src/components/layouts/EventHomepage/index.tsx:943
 #: src/components/layouts/OrganizerHomepage/index.tsx:269
 #: src/components/organizerTemplates/Poster/index.tsx:84
 #: src/components/organizerTemplates/Poster/index.tsx:256
@@ -4065,7 +4070,7 @@ msgstr ""
 msgid "Control how platform fees are handled for this event"
 msgstr "Bu etkinlik için platform ücretlerinin nasıl ele alınacağını kontrol edin"
 
-#: src/components/common/LiveChatWindow/index.tsx:715
+#: src/components/common/LiveChatWindow/index.tsx:716
 msgid "Conversation"
 msgstr "Konuşma"
 
@@ -4758,7 +4763,7 @@ msgstr "Veriler Fransa'daki sunucularda (OVHcloud) saklanır ve asla satılmaz."
 msgid "Data Ownership"
 msgstr "Veri Sahipliği"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2173
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2180
 msgid "Data protected (GDPR)"
 msgstr "Veriler korunur (KVKK/GDPR)"
 
@@ -5978,7 +5983,7 @@ msgstr "Adınızı girin"
 msgid "Enter your order number."
 msgstr "Sipariş numaranızı girin."
 
-#: src/components/common/LiveChatWindow/index.tsx:503
+#: src/components/common/LiveChatWindow/index.tsx:504
 msgid "Enter your phone number or your email."
 msgstr "Telefon numaranızı veya e-postanızı girin."
 
@@ -6180,7 +6185,7 @@ msgstr "Etkinlik Detayları"
 msgid "Event duplicated successfully"
 msgstr "Etkinlik başarıyla çoğaltıldı"
 
-#: src/components/layouts/EventHomepage/index.tsx:335
+#: src/components/layouts/EventHomepage/index.tsx:332
 msgid "Event ended"
 msgstr "Etkinlik sona erdi"
 
@@ -6866,7 +6871,7 @@ msgstr "Ücret işleme"
 #: src/components/forms/ProductForm/index.tsx:453
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:50
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:60
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2083
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2090
 msgid "Fees"
 msgstr "Ücretler"
 
@@ -7080,7 +7085,7 @@ msgstr "Bu cihazda flaş mevcut değil"
 msgid "Flexible Ticketing"
 msgstr "Esnek Biletleme"
 
-#: src/components/layouts/EventHomepage/index.tsx:850
+#: src/components/layouts/EventHomepage/index.tsx:847
 msgid "Flyer: {0}"
 msgstr "Afiş: {0}"
 
@@ -7167,7 +7172,7 @@ msgstr ""
 #: src/components/routes/kiosk/Orders/index.tsx:289
 #: src/components/routes/kiosk/Orders/index.tsx:330
 #: src/components/routes/organizer/EventAssistant/index.tsx:433
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1956
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1963
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:69
 msgid "Free"
 msgstr "Ücretsiz"
@@ -7249,7 +7254,7 @@ msgctxt "lowest ticket price"
 msgid "From {formattedMinPrice}"
 msgstr ""
 
-#: src/components/layouts/EventHomepage/index.tsx:975
+#: src/components/layouts/EventHomepage/index.tsx:972
 msgid "from {lowestPriceLabel}"
 msgstr "{lowestPriceLabel} başlayan fiyatlarla"
 
@@ -7348,7 +7353,7 @@ msgstr "Almanca"
 msgid "Get directions"
 msgstr ""
 
-#: src/components/layouts/EventHomepage/index.tsx:806
+#: src/components/layouts/EventHomepage/index.tsx:803
 msgid "Get Directions"
 msgstr "Yol Tarifi Al"
 
@@ -7374,7 +7379,7 @@ msgid "Get started"
 msgstr "Başlayın"
 
 #: src/components/layouts/EventDedicatedPage/index.tsx:123
-#: src/components/layouts/EventHomepage/index.tsx:542
+#: src/components/layouts/EventHomepage/index.tsx:539
 msgid "Get Tickets"
 msgstr "Bilet Al"
 
@@ -7475,7 +7480,7 @@ msgstr "{0} için bileti var"
 msgid "Has not replied yet"
 msgstr "Henüz yanıt vermedi"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2280
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
 #: src/components/routes/product-widget/SelectProducts/index.tsx:393
 msgid "Have a promo code?"
 msgstr "Promosyon kodunuz var mı?"
@@ -7533,7 +7538,7 @@ msgstr "Merhaba {SMS_FIRST_NAME_VARIABLE}, kapılar saat 19:00'da açılıyor."
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Merhaba, giriş ne kadar ve parti nerede?"
 
-#: src/components/common/LiveChatWindow/index.tsx:578
+#: src/components/common/LiveChatWindow/index.tsx:579
 msgid "Hello! Ask me your question about our events, I will answer right away."
 msgstr "Merhaba! Etkinliklerimizle ilgili sorunu sor, hemen yanıtlayayım."
 
@@ -7796,7 +7801,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Macarca"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2060
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2067
 msgid "I accept the <0>terms of sale</0> and the <1>privacy policy</1>"
 msgstr "<0>Satış koşullarını</0> ve <1>gizlilik politikasını</1> kabul ediyorum"
 
@@ -7830,7 +7835,7 @@ msgstr "Bunun bu etkinlikle ilgili işlemsel bir mesaj olduğunu onaylıyorum"
 msgid "I don't have a poster yet"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2280
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2287
 msgid "I have an invitation code"
 msgstr ""
 
@@ -7846,11 +7851,11 @@ msgstr "Bir yer açılır açılmaz size e-posta ile haber vereceğim."
 msgid "I will let you know by SMS as soon as a place frees up."
 msgstr "Bir yer açılır açılmaz size SMS ile haber vereceğim."
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2073
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2080
 msgid "I would like to receive news and offers from the organizer"
 msgstr "Organizatörden haber ve teklif almak istiyorum"
 
-#: src/components/common/LiveChatWindow/index.tsx:815
+#: src/components/common/LiveChatWindow/index.tsx:816
 msgid "I'm booking my place"
 msgstr "Yerimi ayırıyorum"
 
@@ -8081,9 +8086,13 @@ msgstr "Fiyata vergi ve ücretleri dahil et"
 msgid "Included by default"
 msgstr "Otomatik olarak dahil"
 
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:107
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:133
 msgid "Included in every order for this event."
 msgstr "Bu etkinliğin her siparişine dahildir."
+
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:81
+msgid "Included in your price"
+msgstr ""
 
 #: src/components/common/CheckInListList/index.tsx:101
 msgid "Includes {0} products"
@@ -8242,11 +8251,11 @@ msgstr ""
 msgid "Invalid VAT number format"
 msgstr "Geçersiz KDV numarası formatı"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2248
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
 msgid "Invitation code"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2227
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2234
 msgid "Invitation code {promoCode} applied: {0}"
 msgstr ""
 
@@ -8447,7 +8456,7 @@ msgstr "John"
 msgid "Johnson"
 msgstr "Johnson"
 
-#: src/components/layouts/EventHomepage/index.tsx:777
+#: src/components/layouts/EventHomepage/index.tsx:774
 msgid "Join from anywhere"
 msgstr "Her yerden katılın"
 
@@ -8719,7 +8728,7 @@ msgstr "Son Tetiklenme"
 msgid "Last Used"
 msgstr "Son Kullanım"
 
-#: src/components/common/LiveChatWindow/index.tsx:789
+#: src/components/common/LiveChatWindow/index.tsx:790
 msgid "Later"
 msgstr "Daha sonra"
 
@@ -8973,7 +8982,7 @@ msgstr "Webhook'lar Yükleniyor"
 #: src/components/common/ReportTable/index.tsx:210
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:87
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:93
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2392
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2399
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -9262,7 +9271,7 @@ msgstr ""
 
 #: src/components/common/AttendeeTable/index.tsx:184
 #: src/components/common/ContactOrganizerModal/ContactOrganizerForm.tsx:79
-#: src/components/common/LiveChatWindow/index.tsx:826
+#: src/components/common/LiveChatWindow/index.tsx:827
 #: src/components/common/OrdersTable/index.tsx:258
 #: src/components/modals/SendMessageModal/index.tsx:358
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:178
@@ -9800,7 +9809,7 @@ msgstr "Bülten aboneleri"
 msgid "Newsletter title"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2358
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
 msgid "Next"
 msgstr ""
 
@@ -10405,7 +10414,7 @@ msgid "No. The platform works in the browser, on a computer, tablet or smartphon
 msgstr "Hayır. Platform tarayıcıda; bilgisayar, tablet veya akıllı telefonda çalışır. Karşılama için gerekirse ekipmanı biz sağlarız."
 
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:63
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:110
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:136
 msgid "Non-refundable option: it is what guarantees your ticket refund."
 msgstr "İade edilmeyen seçenek: biletinizin iadesini garanti eden odur."
 
@@ -10460,7 +10469,7 @@ msgstr "Giriş yapmayanlar"
 msgid "Not entered yet"
 msgstr "Henüz giriş yapmadı"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2302
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2309
 msgid "Not me"
 msgstr ""
 
@@ -10780,7 +10789,7 @@ msgid "Ongoing"
 msgstr "Devam Eden"
 
 #: src/components/common/EventCard/index.tsx:93
-#: src/components/common/LiveChatWindow/index.tsx:605
+#: src/components/common/LiveChatWindow/index.tsx:606
 #: src/components/forms/ProductForm/index.tsx:312
 #: src/components/routes/event/EventDashboard/index.tsx:34
 #: src/components/routes/event/EventDashboard/index.tsx:82
@@ -10808,7 +10817,7 @@ msgstr ""
 msgid "Online event"
 msgstr ""
 
-#: src/components/layouts/EventHomepage/index.tsx:775
+#: src/components/layouts/EventHomepage/index.tsx:772
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:164
 msgid "Online Event"
 msgstr "Çevrimiçi Etkinlik"
@@ -10945,7 +10954,7 @@ msgstr "Stripe Panosunu Aç"
 msgid "Open the customer file"
 msgstr "Müşteri kartını aç"
 
-#: src/components/layouts/EventHomepage/index.tsx:849
+#: src/components/layouts/EventHomepage/index.tsx:846
 msgid "Open the event flyer"
 msgstr "Etkinlik afişini aç"
 
@@ -11080,7 +11089,7 @@ msgstr "Ya da bir kampanya oluştur: Açık gün 2026"
 msgid "Or phone"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2362
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2369
 msgid "or press Enter"
 msgstr ""
 
@@ -11381,7 +11390,7 @@ msgid "Organized by"
 msgstr ""
 
 #: src/components/common/AdminEventsTable/index.tsx:87
-#: src/components/layouts/EventHomepage/index.tsx:860
+#: src/components/layouts/EventHomepage/index.tsx:857
 #: src/components/modals/EditUserModal/index.tsx:55
 #: src/components/modals/InviteUserModal/index.tsx:47
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:96
@@ -11791,7 +11800,7 @@ msgstr "Yük"
 #: src/components/common/ProgressStepper/index.tsx:19
 #: src/components/forms/StripeCheckoutForm/index.tsx:126
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:443
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2358
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2365
 msgid "Payment"
 msgstr "Ödeme"
 
@@ -11886,15 +11895,15 @@ msgid "Payments will continue to flow without interruption"
 msgstr "Ödemeler kesintisiz devam edecek"
 
 #: src/components/common/Currency/index.tsx:100
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2124
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2131
 msgid "Peace of mind option included"
 msgstr ""
 
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:89
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:115
 msgid "Peace of mind option included for tickets above {threshold}: {mandatoryAmount}"
 msgstr ""
 
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:90
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:116
 msgid "Peace of mind option included: {mandatoryAmount}"
 msgstr ""
 
@@ -12514,7 +12523,7 @@ msgid "Preview: Immediate answer, {relayLabel} can take over"
 msgstr "Önizleme: Anında yanıt, {relayLabel} devralabilir"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:198
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2344
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2351
 msgid "Previous"
 msgstr ""
 
@@ -12634,7 +12643,7 @@ msgstr "Yazdırma"
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: src/components/common/LiveChatWindow/index.tsx:582
+#: src/components/common/LiveChatWindow/index.tsx:583
 #: src/components/layouts/EventHomepage/RichFooter/index.tsx:160
 #: src/components/layouts/EventHomepage/RichFooter/index.tsx:265
 #: src/components/routes/event/HomepageDesigner/FooterSettingsPanel.tsx:182
@@ -12760,7 +12769,7 @@ msgid "Promo {promo_code} code applied"
 msgstr "Promosyon {promo_code} kodu uygulandı"
 
 #: src/components/common/OrderDetails/index.tsx:89
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2248
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2255
 msgid "Promo code"
 msgstr "Promosyon kodu"
 
@@ -12958,7 +12967,7 @@ msgid "Qty"
 msgstr "Adet"
 
 #: src/components/forms/ProductForm/index.tsx:500
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2000
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2007
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:94
 msgid "Quantity"
 msgstr "Miktar"
@@ -12968,7 +12977,7 @@ msgstr "Miktar"
 msgid "Quantity Available"
 msgstr "Mevcut Miktar"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1966
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1973
 msgid "Quantity for {label}"
 msgstr "{label} için adet"
 
@@ -13325,8 +13334,8 @@ msgstr "Kayıt Ol"
 msgid "Register another person"
 msgstr ""
 
-#: src/components/layouts/EventHomepage/index.tsx:542
-#: src/components/layouts/EventHomepage/index.tsx:972
+#: src/components/layouts/EventHomepage/index.tsx:539
+#: src/components/layouts/EventHomepage/index.tsx:969
 msgid "Register for free"
 msgstr ""
 
@@ -13360,7 +13369,7 @@ msgid "Registered people"
 msgstr ""
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1537
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2387
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2394
 msgid "Registration"
 msgstr ""
 
@@ -13376,7 +13385,7 @@ msgstr ""
 msgid "Registration confirmed"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2109
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
 msgid "Registration in the name of {name}"
 msgstr "{name} adına kayıt"
 
@@ -13392,7 +13401,7 @@ msgstr "Kayıtlar {day} saat {time} itibarıyla açılıyor"
 msgid "Registration page in your colors"
 msgstr "Sizin renklerinizde kayıt sayfası"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2398
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2405
 msgid "Registration progress"
 msgstr ""
 
@@ -13510,7 +13519,7 @@ msgstr "kaldır"
 #: src/components/routes/organizer/Sms/KeywordsView.tsx:100
 #: src/components/routes/organizer/Sms/TeamView.tsx:110
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1832
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2230
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2237
 #: src/components/routes/product-widget/SelectProducts/index.tsx:742
 msgid "Remove"
 msgstr "Kaldır"
@@ -13532,7 +13541,7 @@ msgstr "Dosyayı kaldır"
 msgid "Remove filter"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1972
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1979
 msgid "Remove one"
 msgstr "Bir yer çıkar"
 
@@ -13730,7 +13739,7 @@ msgstr "Fatura Adresi Gerekli"
 msgid "Required"
 msgstr "Gerekli"
 
-#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:106
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:132
 msgid "Required for tickets above {threshold}."
 msgstr ""
 
@@ -14297,7 +14306,7 @@ msgstr ""
 msgid "Search a QR code or an event…"
 msgstr ""
 
-#: src/components/routes/event/products.tsx:78
+#: src/components/routes/event/products.tsx:89
 msgid "Search a ticket"
 msgstr ""
 
@@ -14413,7 +14422,7 @@ msgstr "Güvenli Ödeme"
 msgid "Secure payment"
 msgstr ""
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2168
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2175
 msgid "Secure payment by Stripe"
 msgstr "Stripe ile güvenli ödeme"
 
@@ -14487,7 +14496,7 @@ msgstr ""
 msgid "See the organizer's other events"
 msgstr "Organizatörün diğer etkinliklerini gör"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2328
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2335
 msgid "See the other ticket options"
 msgstr ""
 
@@ -14681,8 +14690,8 @@ msgstr "Hızlı satılıyor 🔥"
 msgid "Seminar"
 msgstr "Seminer"
 
-#: src/components/common/LiveChatWindow/index.tsx:784
-#: src/components/common/LiveChatWindow/index.tsx:840
+#: src/components/common/LiveChatWindow/index.tsx:785
+#: src/components/common/LiveChatWindow/index.tsx:841
 #: src/components/routes/auth/Login/index.tsx:160
 #: src/components/routes/my-tickets/index.tsx:202
 #: src/components/routes/organizer/Publications/CommentsPanel.tsx:67
@@ -15040,7 +15049,7 @@ msgid "Share"
 msgstr "Paylaş"
 
 #: src/components/common/ShareIcon/index.tsx:30
-#: src/components/layouts/EventHomepage/index.tsx:719
+#: src/components/layouts/EventHomepage/index.tsx:716
 #: src/components/modals/ShareModal/index.tsx:37
 #: src/components/modals/ShareModal/index.tsx:165
 #: src/components/modals/ShareModal/index.tsx:186
@@ -15373,7 +15382,7 @@ msgid "Sold out"
 msgstr "Tükendi"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:114
-#: src/components/layouts/EventHomepage/index.tsx:348
+#: src/components/layouts/EventHomepage/index.tsx:345
 msgid "Sold Out"
 msgstr "Tükendi"
 
@@ -15657,8 +15666,8 @@ msgstr ""
 msgid "Step {0} of {STEP_COUNT}"
 msgstr "Adım {0} / {STEP_COUNT}"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2402
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2407
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2409
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2414
 msgid "Step {currentStepNumber} of {totalSteps}"
 msgstr ""
 
@@ -16106,7 +16115,7 @@ msgstr "Vergi Özeti"
 #: src/components/common/InlineOrderSummary/index.tsx:176
 #: src/components/forms/ProductForm/index.tsx:450
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:54
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2089
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2096
 msgid "Taxes"
 msgstr "Vergiler"
 
@@ -16287,7 +16296,7 @@ msgstr ""
 msgid "The artists"
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:702
+#: src/components/common/LiveChatWindow/index.tsx:703
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Asistan şu anda yanıt veremiyor. Mesajınızı bırakın, organizatör e-postayla yanıt verecek."
 
@@ -16317,7 +16326,7 @@ msgstr ""
 msgid "The change could not be saved. Please try again."
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:748
+#: src/components/common/LiveChatWindow/index.tsx:749
 msgid "The chat could not start."
 msgstr "Sohbet başlatılamadı."
 
@@ -16597,8 +16606,8 @@ msgstr ""
 msgid "The price of the ticket is applied automatically. Tick to add this attendee free of charge."
 msgstr "Bilet fiyatı otomatik olarak uygulanır. Bu katılımcıyı ücretsiz eklemek için işaretleyin."
 
-#: src/components/common/LiveChatWindow/index.tsx:801
-#: src/components/common/LiveChatWindow/index.tsx:803
+#: src/components/common/LiveChatWindow/index.tsx:802
+#: src/components/common/LiveChatWindow/index.tsx:804
 msgid "The prices"
 msgstr "Fiyatlar"
 
@@ -16695,8 +16704,8 @@ msgstr "Biletler yazdırma kuyruğuna eklenemedi. Yeniden deneyin veya biletleri
 msgid "The time must be in the HH:MM format"
 msgstr "Saat SS:DD biçiminde olmalı"
 
-#: src/components/common/LiveChatWindow/index.tsx:809
-#: src/components/common/LiveChatWindow/index.tsx:811
+#: src/components/common/LiveChatWindow/index.tsx:810
+#: src/components/common/LiveChatWindow/index.tsx:812
 msgid "The times"
 msgstr "Saatler"
 
@@ -16880,12 +16889,12 @@ msgstr "Bu kod satışları izlemek için kullanılacaktır. Yalnızca harfler, 
 msgid "This color combination may be hard to read for some users"
 msgstr "Bu renk kombinasyonu bazı kullanıcılar için okunması zor olabilir"
 
-#: src/components/common/LiveChatWindow/index.tsx:508
+#: src/components/common/LiveChatWindow/index.tsx:509
 #: src/components/common/LiveChatWindow/LiveChatRefundCard.tsx:91
 msgid "This email does not look valid."
 msgstr "Bu e-posta geçerli görünmüyor."
 
-#: src/components/layouts/EventHomepage/index.tsx:763
+#: src/components/layouts/EventHomepage/index.tsx:760
 msgid "This event has ended"
 msgstr "Bu etkinlik sona erdi"
 
@@ -17026,7 +17035,7 @@ msgstr "Bu organizatör profili henüz yayınlanmadı"
 msgid "This personal link is not valid. Please use the link from your latest email."
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:512
+#: src/components/common/LiveChatWindow/index.tsx:513
 msgid "This phone number does not look valid."
 msgstr "Bu telefon numarası geçerli görünmüyor."
 
@@ -17239,7 +17248,7 @@ msgstr "Biletler"
 #: src/components/routes/event/EventDashboard/index.tsx:232
 #: src/components/routes/event/GettingStarted/index.tsx:83
 #: src/components/routes/event/OrdersPage/OrderList.tsx:154
-#: src/components/routes/event/products.tsx:54
+#: src/components/routes/event/products.tsx:65
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:97
 #: src/components/routes/my-tickets/index.tsx:84
 msgid "Tickets"
@@ -17253,7 +17262,7 @@ msgstr ""
 msgid "Tickets are automatically offered to waitlisted customers when capacity becomes available."
 msgstr "Kapasite uygun olduğunda biletler bekleme listesindeki müşterilere otomatik olarak sunulur."
 
-#: src/components/layouts/EventHomepage/index.tsx:355
+#: src/components/layouts/EventHomepage/index.tsx:352
 msgid "Tickets Available"
 msgstr "Mevcut Biletler"
 
@@ -17269,7 +17278,7 @@ msgstr "Biletler"
 msgid "tickets in the basket"
 msgstr "sepetteki biletler"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2109
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2116
 msgid "Tickets in the name of {name}"
 msgstr "Biletler {name} adına"
 
@@ -17490,7 +17499,7 @@ msgstr "En İyi Organizatörler (Son 14 Gün)"
 #: src/components/common/OrderSummary/index.tsx:92
 #: src/components/routes/organizer/Contacts/index.tsx:116
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1596
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2094
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2101
 #: src/components/routes/viewer/Event.tsx:148
 msgid "Total"
 msgstr "Toplam"
@@ -17551,7 +17560,7 @@ msgstr "Toplam İade Edilen"
 msgid "Total Tax"
 msgstr "Toplam Vergi"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2006
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2013
 msgid "Total tickets"
 msgstr "Toplam bilet"
 
@@ -17610,7 +17619,7 @@ msgstr "Ödeme beklemedeyse doğru"
 msgid "Trust"
 msgstr "Güven"
 
-#: src/components/common/LiveChatWindow/index.tsx:749
+#: src/components/common/LiveChatWindow/index.tsx:750
 msgid "Try again"
 msgstr "Tekrar dene"
 
@@ -18632,7 +18641,7 @@ msgstr "Ödemenizi işleyemedik. Lütfen tekrar deneyin veya destek ile iletişi
 msgid "We could not save your answer. Please try again."
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:528
+#: src/components/common/LiveChatWindow/index.tsx:529
 msgid "We could not save your details. Please try again."
 msgstr "Bilgileriniz kaydedilemedi. Lütfen tekrar deneyin."
 
@@ -18933,7 +18942,7 @@ msgstr ""
 msgid "What you need to do:"
 msgstr "Yapmanız gerekenler:"
 
-#: src/components/routes/event/products.tsx:55
+#: src/components/routes/event/products.tsx:66
 msgid "What you sell, at what price and in what quantity."
 msgstr ""
 
@@ -19156,7 +19165,7 @@ msgstr "Sonraki satışlarınızdan kesilir"
 msgid "Without an event, the button opens your organizer page."
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:722
+#: src/components/common/LiveChatWindow/index.tsx:723
 msgid "Without contact details, messages are deleted after 90 days."
 msgstr "İletişim bilgisi olmadan mesajlar 90 gün sonra silinir."
 
@@ -19206,7 +19215,7 @@ msgstr ""
 msgid "Write your message here..."
 msgstr "Mesajınızı buraya yazın..."
 
-#: src/components/common/LiveChatWindow/index.tsx:826
+#: src/components/common/LiveChatWindow/index.tsx:827
 msgid "Write your question..."
 msgstr "Sorunuzu yazın..."
 
@@ -19458,7 +19467,7 @@ msgstr "Siz misafirlerinizi karşılayın, gerisini biz hallederiz"
 msgid "You will have to mark an order as paid manually. This can be done on the manage order page."
 msgstr "Bir siparişi elle ödenmiş olarak işaretlemeniz gerekecek. Bu, sipariş yönetimi sayfasından yapılabilir."
 
-#: src/components/common/LiveChatWindow/index.tsx:736
+#: src/components/common/LiveChatWindow/index.tsx:737
 msgid "You:"
 msgstr "Siz:"
 
@@ -19559,7 +19568,7 @@ msgstr "Mevcut siparişiniz kaybolacak."
 msgid "Your Details"
 msgstr "Bilgileriniz"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2300
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2307
 msgid "Your details stay on this device."
 msgstr ""
 
@@ -19632,7 +19641,7 @@ msgstr "Her sayfada logonuz, renkleriniz ve tarzınız"
 msgid "Your loyalty card QR code"
 msgstr ""
 
-#: src/components/common/LiveChatWindow/index.tsx:827
+#: src/components/common/LiveChatWindow/index.tsx:828
 msgid "Your message"
 msgstr "Mesajınız"
 
@@ -19645,7 +19654,7 @@ msgstr "Mesajınız gönderildi"
 msgid "Your message has been sent successfully!"
 msgstr "Mesajınız başarıyla gönderildi!"
 
-#: src/components/common/LiveChatWindow/index.tsx:849
+#: src/components/common/LiveChatWindow/index.tsx:850
 msgid "Your messages are answered by the organizer's automatic assistant and passed on to the organizer if needed. Without contact details they are deleted after 90 days."
 msgstr "Mesajlarınız organizatörün otomatik asistanı tarafından yanıtlanır ve gerekirse organizatöre iletilir. İletişim bilgisi olmadan 90 gün sonra silinir."
 
@@ -19661,8 +19670,8 @@ msgstr "Adınız"
 msgid "Your new password must be at least 8 characters long."
 msgstr "Yeni şifreniz en az 8 karakter uzunluğunda olmalıdır."
 
-#: src/components/common/LiveChatWindow/index.tsx:772
 #: src/components/common/LiveChatWindow/index.tsx:773
+#: src/components/common/LiveChatWindow/index.tsx:774
 msgid "Your number or your email"
 msgstr "Numaran veya e-postan"
 
@@ -19686,7 +19695,7 @@ msgstr "Siparişiniz iptal edildi."
 msgid "Your order is awaiting payment"
 msgstr "Siparişiniz ödeme bekliyor"
 
-#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2320
+#: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2327
 msgid "Your order is still reserved. Continue to payment to finish it."
 msgstr ""
 
@@ -19830,6 +19839,10 @@ msgstr "Ekipleriniz karşılamayı platformla yürütür; biz de kullanıma haz�
 #: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:38
 msgid "Your ticket for"
 msgstr "Biletiniz"
+
+#: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:91
+msgid "Your ticket refunded under the event's conditions"
+msgstr ""
 
 #: src/components/routes/landing/index.tsx:561
 msgid "Your ticket was sent by e-mail. Lost it? Find it from the login page with your e-mail address."
