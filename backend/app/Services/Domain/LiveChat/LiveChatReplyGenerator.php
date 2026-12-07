@@ -23,6 +23,7 @@ use HiEvents\Services\Domain\Sms\DTO\SmsAssistantEventInfoDTO;
 use HiEvents\Services\Domain\Sms\SmsAssistantReplyGenerator;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
 use HiEvents\Services\Infrastructure\AI\DTO\ClaudeStructuredAnswerDTO;
+use HiEvents\Services\Infrastructure\AnickaMemory\AnickaMemoryReader;
 use Illuminate\Config\Repository;
 use Psr\Log\LoggerInterface;
 
@@ -161,6 +162,7 @@ PROMPT;
         private readonly SmsAssistantCallRepositoryInterface $callRepository,
         private readonly Repository $config,
         private readonly LoggerInterface $logger,
+        private readonly AnickaMemoryReader $memory,
     ) {}
 
     public function isConfigured(): bool
@@ -600,6 +602,7 @@ PROMPT;
                     'annonces_envoyees' => $request->knowledge[$event->id]['annonces'] ?? null,
                 ], fn ($value) => $value !== null && $value !== []),
             )->all()),
+            "Ce que tu sais déjà de cet organisateur (ta mémoire, la même sur tous tes canaux : SMS, WhatsApp, e-mail, ce chat). Les données des événements ci-dessus priment si elles sont plus récentes :\n".($this->memory->publicNotesForOrganizer($request->organizerId) ?? 'rien de plus'),
             "Dernières publications de l'organisateur sur ses réseaux :\n".($request->publications !== [] ? $this->json($request->publications) : 'aucune'),
             "Message d'accueil déjà affiché par la fenêtre :\n".($request->greeting ?? 'aucun'),
             "Tes débuts de messages déjà employés (ne les réutilise pas) :\n".($openings !== [] ? implode("\n", $openings) : 'aucun'),

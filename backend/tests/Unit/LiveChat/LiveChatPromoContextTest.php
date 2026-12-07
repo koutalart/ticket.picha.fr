@@ -152,6 +152,7 @@ class LiveChatPromoContextTest extends TestCase
             $calls,
             new Repository(['services' => ['live_chat' => ['daily_limit' => 300, 'model' => 'claude-haiku-5-5']]]),
             new NullLogger,
+            new \HiEvents\Services\Infrastructure\AnickaMemory\AnickaMemoryReader(new Repository([]), new NullLogger),
         );
 
         $reply = $generator->generate(new LiveChatRequestDTO(

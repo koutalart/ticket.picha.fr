@@ -55,6 +55,11 @@ return [
         'detached_line_transition_days' => (int) env('HTTPSMS_DETACHED_LINE_TRANSITION_DAYS', 30),
     ],
 
+    // Shared memory of Anicka (picha-vps /data/anicka/memoire, mounted read-only): clients/<client>/public.md.
+    'anicka_memory' => [
+        'path' => env('ANICKA_MEMORY_PATH', '/anicka-memoire'),
+    ],
+
     // Central SMS queue (picha-sms-file): urgent SMS are handed over at once, campaigns are paced by the queue.
     'une_anicka' => [
         'enabled' => filter_var(env('UNE_ANICKA_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
