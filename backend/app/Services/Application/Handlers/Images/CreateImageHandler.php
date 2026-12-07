@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\Images;
 
+use HiEvents\Jobs\Event\PrepareEventSharingDefaultsJob;
 use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\ImageDomainObject;
@@ -65,13 +66,19 @@ class CreateImageHandler
 
         $this->deleteExistingImages($imageData, $entityType);
 
-        return $this->imageUploadService->upload(
+        $image = $this->imageUploadService->upload(
             image: $imageData->image,
             entityId: $imageData->entityId,
             entityType: $entityType,
             imageType: $imageData->imageType->name,
             accountId: $imageData->accountId,
         );
+
+        if ($imageData->imageType === ImageType::EVENT_COVER) {
+            PrepareEventSharingDefaultsJob::dispatch($imageData->entityId);
+        }
+
+        return $image;
     }
 
     /**

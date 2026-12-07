@@ -9,6 +9,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Event\DTO\UpdateEventStatusDTO;
 use HiEvents\Services\Domain\Sms\Reminder\SmsDefaultRemindersService;
 use HiEvents\DomainObjects\Status\EventStatus;
+use HiEvents\Jobs\Event\PrepareEventSharingDefaultsJob;
 use HiEvents\Jobs\Event\Webhook\DispatchEventWebhookJob;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use Illuminate\Database\DatabaseManager;
@@ -35,6 +36,10 @@ readonly class UpdateEventStatusHandler
         $event = $this->databaseManager->transaction(function () use ($updateEventStatusDTO) {
             return $this->updateEventStatus($updateEventStatusDTO);
         });
+
+        if ($updateEventStatusDTO->status === EventStatus::LIVE->name) {
+            PrepareEventSharingDefaultsJob::dispatch($event->getId());
+        }
 
         if ($updateEventStatusDTO->status === EventStatus::ARCHIVED->name) {
             $this->defaultRemindersService->cancelPendingForEventSafely($event->getId());
