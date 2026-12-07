@@ -290,13 +290,10 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
     const {phase: coverIntroPhase, onPlaying: onCoverPlaying} = useCoverIntro(coverVideoSource);
     const coverVideoData = event?.images?.find((image) => image.url === coverVideoSource)
         ?? event?.images?.find((image) => image.type === 'EVENT_COVER_VIDEO');
-    const coverVideoAspectRatio = coverVideoData?.width && coverVideoData?.height
-        ? `${coverVideoData.width} / ${coverVideoData.height}`
-        : '16 / 9';
     const coverRatio = coverVideo
         ? (coverVideoData?.width && coverVideoData?.height ? coverVideoData.width / coverVideoData.height : 16 / 9)
         : (coverImageData?.width && coverImageData?.height ? coverImageData.width / coverImageData.height : 0);
-    const isWideCover = coverRatio > 16 / 9 + 0.01;
+    const isTallCover = coverRatio > 0 && coverRatio < TALL_COVER_RATIO;
     const flyer = event?.images?.find((image) => image.type === 'EVENT_FLYER')?.url;
     const heroPartnerLogo = event?.images?.find((image) => image.type === 'EVENT_HERO_PARTNER_LOGO')?.url;
     const heroSignatureLogo = event?.images?.find((image) => image.type === 'EVENT_HERO_SIGNATURE_LOGO')?.url;
@@ -615,13 +612,13 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
                                         <div
                                             className={classes.coverWrapper}
                                             ref={coverWrapperRef}
-                                            data-wide={isWideCover || undefined}
-                                            style={coverVideo ? {
-                                                '--cover-aspect-ratio': coverVideoAspectRatio,
-                                            } as React.CSSProperties : (coverImageData?.width && coverImageData?.height) ? {
-                                                '--cover-aspect-ratio': `${coverImageData.width} / ${coverImageData.height}`,
-                                            } as React.CSSProperties : undefined}
+                                            data-wide
+                                            data-tall={isTallCover || undefined}
+                                            style={{'--cover-aspect-ratio': COVER_BAND_ASPECT} as React.CSSProperties}
                                         >
+                                            {isTallCover && coverImage && (
+                                                <img src={coverImage} alt="" aria-hidden="true" className={classes.coverBackdrop}/>
+                                            )}
                                             {coverImageData?.lqip_base64 && (
                                                 <img
                                                     src={coverImageData.lqip_base64}
@@ -1014,5 +1011,8 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
 };
 
 const MIN_COVER_HEIGHT_FOR_BADGE = 140;
+// Card hero: a thin 32:9 band (1920x540) whatever the image, cropped to fill; a tall poster sits on a blurred copy of itself.
+const COVER_BAND_ASPECT = '32 / 9';
+const TALL_COVER_RATIO = 1.2;
 
 export default EventHomepage;
