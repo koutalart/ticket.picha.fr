@@ -212,7 +212,8 @@ class LiveChatApiTest extends TestCase
                     && str_contains($content[0]['text'], 'Test Event')
                     && str_contains($content[0]['text'], '"page_consultee": true')
                     && str_contains($content[0]['text'], '"reponse": "Oui, gratuit"')
-                    && str_contains($content[0]['text'], "Consigne de l'organisateur :\nDites bonjour")
+                    && str_contains($content[0]['text'], "Consigne de l'organisateur :\naucune")
+                    && ! str_contains($content[0]['text'], 'Dites bonjour')
                     && str_contains($content[0]['text'], 'Visiteur : Quel est le prix du billet ?')
                     && in_array('ask_contact', $schema['required'], true);
             })
