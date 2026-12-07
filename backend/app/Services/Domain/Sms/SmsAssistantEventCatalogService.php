@@ -16,6 +16,7 @@ use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Services\Domain\Event\EventShareUrlService;
 use HiEvents\Services\Domain\Product\ProductFilterService;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantEventInfoDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantTicketInfoDTO;
@@ -37,6 +38,7 @@ class SmsAssistantEventCatalogService
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
         private readonly ProductFilterService $productFilterService,
+        private readonly EventShareUrlService $shareUrlService,
     ) {}
 
     /**
@@ -98,7 +100,7 @@ class SmsAssistantEventCatalogService
             startsAt: $this->localDate($event->getStartDate(), $timezone),
             endsAt: $this->localDate($event->getEndDate(), $timezone),
             venue: $this->venue($settings),
-            url: $event->getEventUrl(),
+            url: $this->shareUrlService->forEvent($event),
             tickets: $tickets,
             id: $withDetails ? $event->getId() : null,
             description: $withDetails ? self::plainText($event->getDescription()) : null,

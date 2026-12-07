@@ -1,4 +1,5 @@
 import {FormEvent, KeyboardEvent, useEffect, useRef, useState} from "react";
+import {linkify} from '../../../utilites/linkify';
 import {ActionIcon, Anchor, Button, Drawer, Text, Textarea, TextInput, VisuallyHidden} from "@mantine/core";
 import {useMediaQuery} from "@mantine/hooks";
 import {useQueryClient} from "@tanstack/react-query";
@@ -734,7 +735,7 @@ export const LiveChatWindow = ({opened, onClose, organizer, eventId, event, onBo
                                     className={`${classes.bubble} ${message.author_type === 'VISITOR' ? classes.visitor : classes.agent}`}
                                 >
                                     <VisuallyHidden>{message.author_type === 'VISITOR' ? t(i18n)`You:` : t(i18n)`Anicka:`}</VisuallyHidden>
-                                    {message.content}
+                                    {message.author_type === 'VISITOR' ? message.content : linkify(message.content)}
                                     {bubbleMeta(message.created_at, message.author_type === 'VISITOR' ? tickState(message, index) : undefined)}
                                 </div>
                             ))}
