@@ -61,6 +61,16 @@ class ChatwootLiveChatMirrorService
         return 'chatwoot:live-chat:conversation:'.$chatwootConversationId;
     }
 
+    public static function contactKey(int $sessionId): string
+    {
+        return 'chatwoot:live-chat:contact:'.$sessionId;
+    }
+
+    public static function linkedKey(int $sessionId): string
+    {
+        return 'chatwoot:live-chat:linked:'.$sessionId;
+    }
+
     public function isEnabled(): bool
     {
         return $this->client->isLiveChatEnabled();
@@ -87,6 +97,47 @@ class ChatwootLiveChatMirrorService
         $incoming = $message->getAuthorType() === LiveChatAuthorType::VISITOR->name;
 
         $this->client->createMessage($chatwootConversationId, (string) $message->getContent(), $incoming);
+        $this->linkContact($session, (int) $chatwootConversationId);
+    }
+
+    /**
+     * Once the visitor gives a number or an e-mail, the chat joins the Chatwoot contact of that person (the one of
+     * their SMS, WhatsApp and e-mails): every channel of Anicka then reads the same thread.
+     */
+    private function linkContact(LiveChatSessionDomainObject $session, int $chatwootConversationId): void
+    {
+        $phone = $session->getVisitorPhone();
+        $email = $session->getVisitorEmail() !== null ? strtolower($session->getVisitorEmail()) : null;
+        $fingerprint = self::fingerprint($phone, $email);
+        if ($fingerprint === null || $this->cache->get(self::linkedKey($session->getId())) === $fingerprint) {
+            return;
+        }
+
+        try {
+            $contactId = $this->cache->get(self::contactKey($session->getId()))
+                ?? $this->client->conversationContactId($chatwootConversationId);
+            if ($contactId === null) {
+                return;
+            }
+
+            $existing = $this->client->findContact($phone, $email);
+            if ($existing !== null && $existing !== (int) $contactId) {
+                $this->client->mergeContacts($existing, (int) $contactId);
+                $contactId = $existing;
+            } elseif ($existing === null) {
+                $this->client->updateContact((int) $contactId, $phone, $email);
+            }
+        } catch (ChatwootUnavailableException) {
+            return;
+        }
+
+        $this->cache->put(self::contactKey($session->getId()), (int) $contactId, self::LINK_TTL_SECONDS);
+        $this->cache->put(self::linkedKey($session->getId()), $fingerprint, self::LINK_TTL_SECONDS);
+    }
+
+    private static function fingerprint(?string $phone, ?string $email): ?string
+    {
+        return $phone === null && $email === null ? null : ($phone ?? '').'|'.($email ?? '');
     }
 
     public function sessionIdFor(int $chatwootConversationId): ?int
@@ -117,6 +168,11 @@ class ChatwootLiveChatMirrorService
         ], $this->client->liveChatInboxId());
 
         $this->cache->put(self::sessionKey($session->getId()), $chatwootConversationId, self::LINK_TTL_SECONDS);
+        $this->cache->put(self::contactKey($session->getId()), $contactId, self::LINK_TTL_SECONDS);
+        $fingerprint = self::fingerprint($session->getVisitorPhone(), $session->getVisitorEmail() !== null ? strtolower($session->getVisitorEmail()) : null);
+        if ($fingerprint !== null) {
+            $this->cache->put(self::linkedKey($session->getId()), $fingerprint, self::LINK_TTL_SECONDS);
+        }
         $this->cache->put(self::conversationKey($chatwootConversationId), $session->getId(), self::LINK_TTL_SECONDS);
 
         $this->client->createMessage(
