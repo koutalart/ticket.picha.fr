@@ -198,6 +198,7 @@ class CompleteOrderHandler
                 AttendeeDomainObjectAbstract::SHORT_ID => $shortId,
                 AttendeeDomainObjectAbstract::LOCALE => $order->getLocale(),
                 AttendeeDomainObjectAbstract::BIRTH_DATE => $this->attendeeAgeRestrictionService->normalizeBirthDate($attendee->birth_date),
+                AttendeeDomainObjectAbstract::PHONE => $isPerOrderCollection ? null : OrderPhoneNormalizer::normalize($attendee->phone),
             ];
 
             $createdProductData->push(new CreatedProductDataDTO(

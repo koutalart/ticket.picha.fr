@@ -385,7 +385,7 @@ export const QuestionsTable = ({questions}: QuestionsTableProp) => {
 
     const eventSettingsQuery = useGetEventSettings(eventId);
     const updateSettingsMutation = useUpdateEventSettings();
-    const collectionMethod = eventSettingsQuery.data?.attendee_details_collection_method || 'PER_ORDER';
+    const collectionMethod = eventSettingsQuery.data?.attendee_details_collection_method || 'PER_TICKET';
     const isPerOrderCollection = collectionMethod === 'PER_ORDER';
 
     const existingTitles = new Set(questions.map((question) => question.title?.trim().toLowerCase()));
