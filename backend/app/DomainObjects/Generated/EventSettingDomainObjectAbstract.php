@@ -139,7 +139,7 @@ abstract class EventSettingDomainObjectAbstract extends \HiEvents\DomainObjects\
     protected ?int $invoice_payment_terms_days = null;
     protected ?string $invoice_notes = null;
     protected array|string|null $ticket_design_settings = null;
-    protected string $attendee_details_collection_method = 'PER_TICKET';
+    protected string $attendee_details_collection_method = 'PER_ORDER';
     protected bool $show_marketing_opt_in = true;
     protected bool $allow_copy_details_to_all_attendees = true;
     protected array|string|null $homepage_theme_settings = null;

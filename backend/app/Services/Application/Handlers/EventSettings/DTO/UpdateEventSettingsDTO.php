@@ -144,7 +144,7 @@ class UpdateEventSettingsDTO extends BaseDTO
             homepage_body_background_color: '#7a5eb9',
             homepage_background_type: HomepageBackgroundType::MIRROR_COVER_IMAGE,
             require_attendee_details: false,
-            attendee_details_collection_method: AttendeeDetailsCollectionMethod::PER_TICKET,
+            attendee_details_collection_method: AttendeeDetailsCollectionMethod::PER_ORDER,
             order_timeout_in_minutes: 0,
             website_url: null,
             maps_url: null,
