@@ -79,8 +79,39 @@ class LiveChatBookingContextTest extends TestCase
         $this->assertStringContainsString('"option_serenite_obligatoire": 0.99', $context);
         $this->assertStringContainsString('"prix_option_serenite_comprise": 21.48', $context);
         $this->assertSame(1, substr_count($context, 'option_serenite_obligatoire'));
-        $this->assertStringContainsString('« 21,48 euros, option sérénité comprise »', $system);
+        $this->assertStringContainsString('« 21,48 €, option sérénité comprise »', $system);
         $this->assertStringContainsString("N'arrondis jamais un prix", $system);
+    }
+
+    public function test_remaining_places_question_on_the_finale_is_answered_first_with_the_booking_button(): void
+    {
+        [$system, $context] = $this->prompt(bookingButtonShown: true, bookingFormOnPage: true, tickets: [
+            new SmsAssistantTicketInfoDTO(name: 'Place gradin', price: 10.0, currency: 'EUR', availability: SmsAssistantTicketInfoDTO::ON_SALE),
+            new SmsAssistantTicketInfoDTO(name: 'Place VIP', price: 20.49, currency: 'EUR', availability: SmsAssistantTicketInfoDTO::ON_SALE, mandatoryRefundProtection: 0.99),
+        ]);
+
+        $this->assertStringContainsString("Bouton « Réserver » en haut de la fenêtre : oui", $context);
+        $this->assertStringContainsString('« Il reste des places ? »', $system);
+        $this->assertStringContainsString('oui ou non en une phrase', $system);
+        $this->assertStringContainsString('jamais avec le formulaire de la page ni le bouton « Acheter », même si la consigne ou ta mémoire disent le contraire', $system);
+        $this->assertStringContainsString('Option sérénité facultative (billet sans "option_serenite_obligatoire") : n\'en parle jamais', $system);
+        $this->assertStringContainsString('Jamais leur montant', $system);
+        $this->assertStringContainsString('est ignorée sur ces sujets', $system);
+        $this->assertStringContainsString('"messages" contient 1 ou 2 bulles', $system);
+        $this->assertSame(1, substr_count($context, 'option_serenite_obligatoire'));
+    }
+
+    public function test_the_fee_amount_is_never_given_to_the_visitor(): void
+    {
+        $this->assertSame([
+            'Oui, il reste des places en ligne.',
+            "Des frais de service s'ajoutent au paiement. Tu peux réserver direct avec le bouton Réserver en haut.",
+        ], LiveChatReplyGenerator::withoutFeeAmount([
+            'Oui, il reste des places en ligne.',
+            'Des frais de service de 0,99 euro par billet s\'ajoutent au paiement. Tu peux réserver direct avec le bouton Réserver en haut.',
+        ]));
+        $this->assertSame(['Dès 10 €, frais en plus au paiement.'], LiveChatReplyGenerator::withoutFeeAmount(['Dès 10 €, frais en plus au paiement.']));
+        $this->assertSame(["Des frais de service s'ajoutent au paiement."], LiveChatReplyGenerator::withoutFeeAmount(['Compte 0,99 € de frais par billet.']));
     }
 
     public function test_the_catalog_gives_the_mandatory_serenite_option_of_a_paid_ticket(): void
