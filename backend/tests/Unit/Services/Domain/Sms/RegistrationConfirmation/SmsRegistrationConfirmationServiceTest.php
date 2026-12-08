@@ -157,6 +157,10 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
             return (new SmsMessageDomainObject)->setId(500 + count($this->sent));
         })->byDefault();
 
+        $resolver = Mockery::mock(PublicBaseUrlResolver::class);
+        $resolver->shouldReceive('forEvent')->andReturn('https://ticket.picha.fr');
+        $this->app->instance(PublicBaseUrlResolver::class, $resolver);
+
         $this->shortLinkService = Mockery::mock(SmsShortLinkService::class);
         $this->shortLinkService->shouldReceive('shorten')->andReturnUsing(
             fn (EventDomainObject $event, string $url) => 'https://ticket.picha.fr/q/'.(preg_match('~/(a\d+)\?~', $url, $m) ? $m[1] : 'x')
@@ -473,6 +477,59 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
         $this->assertSame('Déjà confirmé pour ce numéro', $this->claims[2]['failure_reason']);
     }
 
+    public function test_several_tickets_on_the_buyer_phone_receive_the_whole_order_link(): void
+    {
+        $this->orderLinks();
+        $this->attendees([
+            $this->attendee(1, '0639 25 02 06', 'Awa'),
+            $this->attendee(2, '+262639250206', 'Ali'),
+            $this->attendee(3, null, 'Zaïna'),
+            $this->attendee(4, '+262639250208', 'Saïd'),
+        ]);
+
+        $result = $this->service->sendForOrder(self::ORDER_ID);
+
+        $this->assertSame(2, $result->sent);
+        $this->assertSame('https://ticket.picha.fr/q/commande', $this->links[0]->content);
+        $this->assertSame('+262639250206', $this->links[0]->phone);
+        $this->assertSame('https://ticket.picha.fr/q/a4', $this->links[1]->content);
+        $this->assertSame('+262639250208', $this->links[1]->phone);
+    }
+
+    public function test_a_ticket_without_phone_is_reached_through_the_order_link(): void
+    {
+        $this->orderLinks();
+        $this->attendees([
+            $this->attendee(1, '+262639250206', 'Awa'),
+            $this->attendee(2, null, 'Ali'),
+        ]);
+
+        $this->service->sendForOrder(self::ORDER_ID);
+
+        $this->assertSame(['https://ticket.picha.fr/q/commande'], array_map(fn (SendSmsDTO $sms) => $sms->content, $this->links));
+    }
+
+    public function test_a_single_ticket_keeps_its_own_link(): void
+    {
+        $this->orderLinks();
+        $this->attendees([$this->attendee(1, '+262639250206', 'Awa')]);
+
+        $this->service->sendForOrder(self::ORDER_ID);
+
+        $this->assertSame('https://ticket.picha.fr/q/a1', $this->links[0]->content);
+    }
+
+    private function orderLinks(): void
+    {
+        $this->shortLinkService->shouldReceive('shorten')->andReturnUsing(
+            fn (EventDomainObject $event, string $url) => 'https://ticket.picha.fr/q/'.(
+                $url === 'https://ticket.picha.fr/checkout/'.self::EVENT_ID.'/o_abc/summary'
+                    ? 'commande'
+                    : (preg_match('~/(a\d+)\?~', $url, $m) ? $m[1] : 'x')
+            )
+        );
+    }
+
     public function test_a_number_confirmed_by_an_earlier_order_is_not_confirmed_again(): void
     {
         $this->storeConfirmation(attendeeId: 70, eventId: self::EVENT_ID, phone: '+262639250206', status: 'SENT');
@@ -610,6 +667,7 @@ class SmsRegistrationConfirmationServiceTest extends TestCase
     {
         return (new OrderDomainObject)
             ->setId(self::ORDER_ID)
+            ->setShortId('o_abc')
             ->setEventId(self::EVENT_ID)
             ->setStatus(OrderStatus::COMPLETED->name)
             ->setIsManuallyCreated(false);
