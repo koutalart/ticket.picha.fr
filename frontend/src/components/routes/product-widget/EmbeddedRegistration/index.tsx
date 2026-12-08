@@ -586,12 +586,12 @@ export const EmbeddedRegistration = ({
     const contactOnParticipantsStep = false;
     const isContactStep = (current?: Step) => !!current
         && (current.kind === 'contact' || (contactOnParticipantsStep && current.kind === 'participants'));
-    const isEmailOptional = namesOnParticipantsStep;
+    const isDeliveryStep = namesOnParticipantsStep;
 
     const phoneQuestionIndex = orderQuestions.findIndex(question => question.type === QuestionType.PHONE);
     const phoneQuestion = phoneQuestionIndex >= 0 ? orderQuestions[phoneQuestionIndex] : null;
     const isPhoneSelected = !!phoneQuestion;
-    const isBuyerPhoneRequired = isEmailOptional || isPhoneSelected;
+    const isBuyerPhoneRequired = isDeliveryStep || isPhoneSelected;
     const buyerPhonePath = phoneQuestion ? `order.questions.${phoneQuestionIndex}.response.answer` : 'order.phone';
     const buyerPhone = () => {
         const {order} = form.getValues();
@@ -758,8 +758,8 @@ export const EmbeddedRegistration = ({
 
         if (isContactStep(current)) {
             const email = order.email.trim();
-            if (!(isEmailOptional && email === '') && !EMAIL_PATTERN.test(email)) {
-                errors['order.email'] = isEmailOptional ? t`Enter a valid e-mail or leave it empty.` : t`A valid email is required`;
+            if (!EMAIL_PATTERN.test(email)) {
+                errors['order.email'] = t`A valid email is required`;
             }
             const phone = buyerPhone();
             if (isBuyerPhoneRequired && phone === '') {
@@ -957,7 +957,7 @@ export const EmbeddedRegistration = ({
                 last_name: lastName,
                 email,
                 email_confirmation: email,
-                ...(isEmailOptional ? {phone: buyerPhone()} : {}),
+                ...(isDeliveryStep ? {phone: buyerPhone()} : {}),
                 address: {},
                 questions: orderAnswersForSubmit(),
                 opted_into_marketing: order.opted_into_marketing,
@@ -1892,7 +1892,6 @@ export const EmbeddedRegistration = ({
                         )}
                         {renderDeviceMemoryNote(step)}
                         {renderConsents(step)}
-                        {renderAgreements()}
                         {isPaidMode && SHOW_PROTECTION_AND_TOTAL_ON_CONTACT_STEP && (
                             <>
                                 {renderProtectionOffer()}
@@ -2076,7 +2075,6 @@ export const EmbeddedRegistration = ({
                                 {renderDeviceMemoryNote(step)}
                                 <div className={classes.summaryCode}>{renderCodeRow()}</div>
                                 {renderConsents(step)}
-                                {renderAgreements()}
                             </>
                         )}
                     </>
@@ -2190,26 +2188,6 @@ export const EmbeddedRegistration = ({
         );
     };
 
-    const consentClassNames = {
-        root: classes.consent,
-        body: classes.consentBody,
-        label: classes.consentLabel,
-        input: classes.consentInput,
-        error: classes.fieldError,
-    };
-
-    const renderAgreements = () => event.settings?.show_marketing_opt_in !== false && (
-        <div className={classes.consents}>
-            <Checkbox
-                {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
-                color="var(--event-primary-color)"
-                iconColor="var(--event-accent-contrast)"
-                classNames={consentClassNames}
-                label={t`I would like to receive news and offers from the organizer`}
-            />
-        </div>
-    );
-
     const renderBuyerContactFields = () => (
         <div className={classes.fieldRow}>
             <TextInput
@@ -2228,8 +2206,8 @@ export const EmbeddedRegistration = ({
                 {...form.getInputProps('order.email')}
                 data-sync-path="order.email"
                 type="email"
-                label={t`E-mail (optional)`}
-                description={t`Without an e-mail, your tickets arrive by SMS.`}
+                label={t`E-mail`}
+                withAsterisk
                 name="email"
                 autoComplete="email"
                 inputMode="email"
@@ -2251,7 +2229,6 @@ export const EmbeddedRegistration = ({
         if (!sendToOthers && !filled) {
             return (
                 <div className={classes.othersDelivery}>
-                    <p className={classes.participantContactHint}>{t`All tickets are sent to you.`}</p>
                     <button type="button" className={classes.linkButton} onClick={() => setSendToOthers(true)}>
                         {t`Send their ticket directly to the other participants`}
                     </button>
