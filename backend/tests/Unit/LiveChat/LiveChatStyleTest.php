@@ -52,20 +52,20 @@ class LiveChatStyleTest extends TestCase
         $this->app->instance(ClaudeStructuredOutputClient::class, $claude);
     }
 
-    public function test_config_is_classic_without_avatar_by_default(): void
+    public function test_config_is_messaging_without_avatar_by_default(): void
     {
         $this->getJson("/public/organizers/{$this->organizerId}/live-chat")
             ->assertOk()
             ->assertJsonPath('data.enabled', true)
-            ->assertJsonPath('data.style', 'CLASSIC')
+            ->assertJsonPath('data.style', 'MESSAGING')
             ->assertJsonPath('data.avatar_url', null);
     }
 
-    public function test_new_settings_rows_default_to_the_classic_style(): void
+    public function test_new_settings_rows_default_to_the_messaging_style(): void
     {
         $this->insertSettings();
 
-        $this->assertSame('CLASSIC', DB::table('organizer_sms_settings')->where('organizer_id', $this->organizerId)->value('live_chat_style'));
+        $this->assertSame('MESSAGING', DB::table('organizer_sms_settings')->where('organizer_id', $this->organizerId)->value('live_chat_style'));
     }
 
     public function test_config_gives_the_messaging_style_and_the_avatar(): void
