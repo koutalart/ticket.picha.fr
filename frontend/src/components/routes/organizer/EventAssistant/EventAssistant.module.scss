@@ -1,9 +1,9 @@
-$cream: #f8f7f4;
-$ink: #0b0b12;
-$muted: #6b6b73;
-$line: #e4e2dd;
-$violet: #6d28d9;
-$serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+$cream: #f7f6fa;
+$ink: #14121c;
+$muted: #6b6878;
+$line: #e6e3ee;
+$violet: #40296c;
+$serif: 'Outfit', sans-serif;
 
 .page {
   min-height: 100vh;
@@ -59,10 +59,10 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 .title {
   font-family: $serif;
   font-weight: 700;
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
+  font-size: clamp(28px, 4.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
 }
 
 .subtitle {
@@ -77,8 +77,8 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 .dropzone {
   width: 100%;
   background: #fff;
-  border: 2px dashed #cfcbc3;
-  border-radius: 32px;
+  border: 2px dashed #d6d1e2;
+  border-radius: 16px;
   padding: 56px 24px;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
@@ -86,7 +86,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   &:hover,
   &[data-accept] {
     border-color: $ink;
-    background: #fdfcfa;
+    background: #faf9fc;
   }
 
   &[data-reject] {
@@ -120,9 +120,9 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: $ink;
+  background: $violet;
   color: #fff;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 12px 28px;
   font-weight: 600;
   font-size: 16px;
@@ -177,7 +177,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   gap: 32px;
   background: #fff;
   border: 1.5px solid $line;
-  border-radius: 28px;
+  border-radius: 16px;
   padding: 32px;
 
   @media (max-width: 760px) {
@@ -312,7 +312,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .segmented {
-  background: #f1efeb;
+  background: #efedf4;
   height: 48px;
   padding: 4px;
 }
@@ -409,13 +409,13 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .primaryButton {
-  background: $ink;
+  background: $violet;
   height: 56px;
   padding: 0 28px;
   font-size: 17px;
 
   &:hover {
-    background: #26262f;
+    background: #34215a;
   }
 }
 
@@ -473,7 +473,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
 .progressBar {
   height: 100%;
-  background: $ink;
+  background: $violet;
   transition: width 250ms ease;
 }
 
@@ -491,20 +491,23 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 10px;
-  min-height: 220px;
+  min-height: 0;
+  & > svg {
+    color: $violet;
+  }
   padding: 24px;
   background: #fff;
   border: 1.5px solid $line;
-  border-radius: 28px;
+  border-radius: 16px;
   text-align: left;
   color: $ink;
   cursor: pointer;
   transition: border-color 150ms ease, transform 150ms ease;
 
   &:hover {
-    border-color: $ink;
+    border-color: $violet;
     transform: translateY(-2px);
   }
 
@@ -517,7 +520,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ede4ff;
+  background: #ece7f6;
   color: $violet;
   border-radius: 999px;
   padding: 4px 12px;
@@ -580,7 +583,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   gap: 8px;
   min-height: 48px;
   border: 1.5px dashed $line;
-  border-radius: 999px;
+  border-radius: 10px;
   background: none;
   color: $muted;
   font-size: 15px;
@@ -602,6 +605,10 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
 
     > button {
+      margin-top: 12px;
+    }
+
+    &.withLabels > button {
       margin-top: 36px;
     }
 
@@ -640,7 +647,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   color: #fff;
 
   &:hover {
-    background: #5b21b6;
+    background: #34215a;
   }
 }
 
@@ -649,7 +656,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   width: 100%;
   max-height: 320px;
   object-fit: cover;
-  border-radius: 24px;
+  border-radius: 16px;
   border: 1.5px solid $line;
   margin-bottom: 16px;
 }
@@ -657,7 +664,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 .summary {
   background: #fff;
   border: 1.5px solid $line;
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -702,13 +709,13 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .publishButton {
-  background: $ink;
+  background: $violet;
   height: 56px;
   font-size: 17px;
   margin-top: 20px;
 
   &:hover {
-    background: #26262f;
+    background: #34215a;
   }
 }
 
@@ -748,8 +755,8 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #efede8;
-  border-radius: 999px;
+  background: #efedf4;
+  border-radius: 10px;
   padding: 12px 18px;
   font-size: 15px;
   margin-bottom: 16px;
@@ -781,4 +788,10 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   margin: 0;
   color: #b35c00;
   font-size: 13px;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  margin-right: auto;
 }

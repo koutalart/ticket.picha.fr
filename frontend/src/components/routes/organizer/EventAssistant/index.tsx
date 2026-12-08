@@ -320,7 +320,7 @@ const EventAssistant = () => {
                 <IconArrowLeft size={18}/> {returnToSummary ? <Trans>Back to summary</Trans> : <Trans>Back</Trans>}
             </button>
             {primary ?? (
-                <Button type="submit" size="lg" radius="xl" className={classes.primaryButton} rightSection={<IconArrowRight size={18}/>}>
+                <Button type="submit" size="lg" radius="md" className={classes.primaryButton} rightSection={<IconArrowRight size={18}/>}>
                     <Trans>Continue</Trans>
                 </Button>
             )}
@@ -332,21 +332,11 @@ const EventAssistant = () => {
     const renderStart = () => (
         <>
             <h1 className={classes.title}><Trans>Create your event.</Trans></h1>
-            <p className={classes.subtitle}>
-                {isSignedIn
-                    ? <Trans>Choose how to start. Everything is saved automatically.</Trans>
-                    : <Trans>Choose how to start. Everything is saved automatically, and you'll create your account when you publish.</Trans>}
-            </p>
             <div className={classes.choices}>
                 <button type="button" className={classes.choice} onClick={() => goTo('upload')}>
                     {aiEnabled && <span className={classes.badge}><IconSparkles size={14}/> <Trans>Recommended</Trans></span>}
                     <IconWand size={28} stroke={1.5}/>
                     <span className={classes.choiceTitle}><Trans>I have a poster</Trans></span>
-                    <span className={classes.choiceText}>
-                        {aiEnabled
-                            ? <Trans>Upload your poster, the AI fills in everything. You check it step by step.</Trans>
-                            : <Trans>Upload your poster, it will be the cover of your event.</Trans>}
-                    </span>
                 </button>
                 <button type="button" className={classes.choice} onClick={() => {
                     posterFile.current = null;
@@ -355,7 +345,6 @@ const EventAssistant = () => {
                 }}>
                     <IconPencil size={28} stroke={1.5}/>
                     <span className={classes.choiceTitle}><Trans>I'll fill it in myself</Trans></span>
-                    <span className={classes.choiceText}><Trans>A few simple questions, one at a time. No poster needed.</Trans></span>
                 </button>
             </div>
         </>
@@ -364,11 +353,6 @@ const EventAssistant = () => {
     const renderUpload = () => (
         <>
             <h1 className={classes.title}><Trans>Upload your poster.</Trans></h1>
-            <p className={classes.subtitle}>
-                {aiEnabled
-                    ? <Trans>The AI reads the poster and fills in the form. You can check or change everything afterwards.</Trans>
-                    : <Trans>It will be the cover of your event.</Trans>}
-            </p>
 
             {readPoster.isPending ? (
                 <div className={classes.reading}>
@@ -415,8 +399,7 @@ const EventAssistant = () => {
     const renderTitle = () => (
         <>
             <h1 className={classes.title}><Trans>What's your event called?</Trans></h1>
-            <p className={classes.subtitle}><Trans>The name people will see on the ticketing page.</Trans></p>
-            <TextInput size="lg" radius="xl" classNames={inputClasses} value={draft.title} maxLength={150} autoFocus
+            <TextInput size="lg" radius="md" classNames={inputClasses} value={draft.title} maxLength={150} autoFocus
                        placeholder={t`E.g. Open day at Mayotte la 1ère`} error={errors.title}
                        onChange={(event) => update({title: event.currentTarget.value})}/>
             {footer()}
@@ -426,16 +409,14 @@ const EventAssistant = () => {
     const renderDate = () => (
         <>
             <h1 className={classes.title}><Trans>When is your event?</Trans></h1>
-            <p className={classes.subtitle}>
-                {draft.occurrences.length > 1
-                    ? <Trans>One event will be created per date, each with its own venue.</Trans>
-                    : <Trans>Start date and time.</Trans>}
-            </p>
+            {draft.occurrences.length > 1 && (
+                <p className={classes.subtitle}><Trans>One event will be created per date, each with its own venue.</Trans></p>
+            )}
             <div className={classes.stack}>
                 {draft.occurrences.map((occurrence, index) => (
                     <div key={index} className={classes.occurrence}>
                         <div className={classes.occurrenceRow}>
-                            <TextInput type="datetime-local" size="lg" radius="xl" classNames={inputClasses} className={classes.grow}
+                            <TextInput type="datetime-local" size="lg" radius="md" classNames={inputClasses} className={classes.grow}
                                        aria-label={t`Start date and time`} value={occurrence.startDate} error={errors[`start${index}`]}
                                        onChange={(event) => updateOccurrence(index, {startDate: event.currentTarget.value})}/>
                             {draft.occurrences.length > 1 && (
@@ -452,7 +433,7 @@ const EventAssistant = () => {
                             <p className={classes.hourHint}><Trans>Add the start time if you know it.</Trans></p>
                         )}
                         {occurrence.hasEndDate ? (
-                            <TextInput type="datetime-local" size="md" radius="xl" classNames={inputClasses} label={t`Ends`}
+                            <TextInput type="datetime-local" size="md" radius="md" classNames={inputClasses} label={t`Ends`}
                                        value={occurrence.endDate} min={occurrence.startDate || undefined} error={errors[`end${index}`]}
                                        onChange={(event) => updateOccurrence(index, {endDate: event.currentTarget.value})}
                                        rightSection={
@@ -480,10 +461,9 @@ const EventAssistant = () => {
     const renderVenue = () => (
         <>
             <h1 className={classes.title}><Trans>Where is it happening?</Trans></h1>
-            <p className={classes.subtitle}><Trans>Venue and town. (Optional)</Trans></p>
             <div className={classes.stack}>
                 {draft.occurrences.map((occurrence, index) => (
-                    <TextInput key={index} size="lg" radius="xl" classNames={inputClasses} maxLength={255}
+                    <TextInput key={index} size="lg" radius="md" classNames={inputClasses} maxLength={255}
                                autoFocus={index === 0}
                                label={draft.occurrences.length > 1 ? describeOccurrence(occurrence) : undefined}
                                placeholder={t`E.g. Le 5/5, Mamoudzou`} value={occurrence.venue}
@@ -497,14 +477,13 @@ const EventAssistant = () => {
     const renderDescription = () => (
         <>
             <h1 className={classes.title}><Trans>Describe your event</Trans></h1>
-            <p className={classes.subtitle}><Trans>Make people want to come in a few lines. (Optional)</Trans></p>
-            <Textarea autosize minRows={4} maxRows={12} radius="lg" size="md" classNames={{input: classes.textarea}}
+            <Textarea autosize minRows={4} maxRows={12} radius="md" size="md" classNames={{input: classes.textarea}}
                       value={draft.description} maxLength={5000} aria-label={t`Description`}
                       placeholder={t`E.g. A night of shatta and afro with the best DJs of the island.`}
                       onChange={(event) => update({description: event.currentTarget.value})}/>
             {aiEnabled && (
                 <div className={classes.aiRow}>
-                    <span className={classes.aiHint}><Trans>The AI rewrites your text into a clear description that ranks well on Google.</Trans></span>
+                    <span/>
                     <div className={classes.aiActions}>
                         {previousDescription !== null && (
                             <button type="button" className={classes.smallLink} onClick={() => {
@@ -514,7 +493,7 @@ const EventAssistant = () => {
                                 <Trans>Go back to my text</Trans>
                             </button>
                         )}
-                        <Button type="button" radius="xl" size="xs" className={classes.aiButton}
+                        <Button type="button" radius="md" size="xs" className={classes.aiButton}
                                 leftSection={<IconSparkles size={14}/>} loading={improveDescription.isPending}
                                 disabled={draft.description.trim().length < 10} onClick={handleImprove}>
                             <Trans>Improve with AI</Trans>
@@ -539,17 +518,17 @@ const EventAssistant = () => {
                             </h2>
                         )}
                         {occurrence.tickets.map((ticket, index) => (
-                            <div key={index} className={classes.ticketRow}>
+                            <div key={index} className={index === 0 ? `${classes.ticketRow} ${classes.withLabels}` : classes.ticketRow}>
                                 {occurrence.tickets.length > 1 && (
-                                    <TextInput size="md" radius="xl" classNames={inputClasses} className={classes.ticketName}
-                                               label={t`Ticket rate`} placeholder={t`E.g. Presale`} maxLength={100} value={ticket.title}
+                                    <TextInput size="md" radius="md" classNames={inputClasses} className={classes.ticketName}
+                                               label={index === 0 ? t`Ticket rate` : undefined} aria-label={t`Ticket rate`} placeholder={t`E.g. Presale`} maxLength={100} value={ticket.title}
                                                onChange={(event) => updateTicket(occurrenceIndex, index, {title: event.currentTarget.value})}/>
                                 )}
-                                <NumberInput size="md" radius="xl" classNames={inputClasses} label={t`Price (€)`} min={0} hideControls
+                                <NumberInput size="md" radius="md" classNames={inputClasses} label={index === 0 ? t`Price (€)` : undefined} aria-label={t`Price (€)`} min={0} hideControls
                                              decimalScale={2} decimalSeparator={i18n.locale.startsWith('fr') ? ',' : '.'}
                                              value={ticket.price} error={errors[`price${occurrenceIndex}-${index}`]}
                                              onChange={(value) => updateTicket(occurrenceIndex, index, {price: value === '' ? '' : Number(value)})}/>
-                                <NumberInput size="md" radius="xl" classNames={inputClasses} label={t`Quantity`} min={1} hideControls
+                                <NumberInput size="md" radius="md" classNames={inputClasses} label={index === 0 ? t`Quantity` : undefined} aria-label={t`Quantity`} min={1} hideControls
                                              allowDecimal={false} allowNegative={false} placeholder={t`Unlimited`} value={ticket.quantity}
                                              onChange={(value) => updateTicket(occurrenceIndex, index, {quantity: value === '' ? '' : Number(value)})}/>
                                 {occurrence.tickets.length > 1 && (
@@ -579,8 +558,7 @@ const EventAssistant = () => {
             <h1 className={classes.title}><Trans>Who are you?</Trans></h1>
             {isSignedIn ? (
                 <>
-                    <p className={classes.subtitle}><Trans>Choose who is organizing this event.</Trans></p>
-                    <Select size="lg" radius="xl" classNames={inputClasses} value={organizerId} error={errors.organizerId}
+                    <Select size="lg" radius="md" classNames={inputClasses} value={organizerId} error={errors.organizerId}
                             onChange={(value) => {
                                 setErrors({});
                                 setOrganizerId(value);
@@ -589,19 +567,18 @@ const EventAssistant = () => {
                 </>
             ) : (
                 <>
-                    <p className={classes.subtitle}><Trans>Used to create your account when you publish.</Trans></p>
                     <div className={classes.stack}>
-                        <TextInput size="lg" radius="xl" classNames={inputClasses} label={t`Your name`} autoFocus
+                        <TextInput size="lg" radius="md" classNames={inputClasses} label={t`Your name`} autoFocus
                                    autoComplete="name" value={draft.name} error={errors.name} maxLength={100}
                                    onChange={(event) => update({name: event.currentTarget.value})}/>
-                        <TextInput size="lg" radius="xl" classNames={inputClasses} label={t`Name of the organization`}
+                        <TextInput size="lg" radius="md" classNames={inputClasses} label={t`Name of the organization`}
                                    placeholder={t`E.g. Innocent Event, Le 5/5 Mamoudzou`} value={draft.organization}
                                    error={errors.organization} maxLength={100}
                                    onChange={(event) => update({organization: event.currentTarget.value})}/>
-                        <TextInput size="lg" radius="xl" classNames={inputClasses} label={t`Email`} type="email"
+                        <TextInput size="lg" radius="md" classNames={inputClasses} label={t`Email`} type="email"
                                    autoComplete="email" placeholder={t`you@example.com`} value={draft.email} error={errors.email}
                                    onChange={(event) => update({email: event.currentTarget.value})}/>
-                        <TextInput size="lg" radius="xl" classNames={inputClasses} label={t`Phone`} type="tel"
+                        <TextInput size="lg" radius="md" classNames={inputClasses} label={t`Phone`} type="tel"
                                    autoComplete="tel" placeholder="0639 12 34 56" value={draft.phone} error={errors.phone} maxLength={25}
                                    onChange={(event) => update({phone: event.currentTarget.value})}/>
                     </div>
@@ -630,22 +607,20 @@ const EventAssistant = () => {
     const renderSummary = () => (
         <>
             <h1 className={classes.title}><Trans>All set.</Trans></h1>
-            <p className={classes.subtitle}>
-                {isSignedIn
-                    ? <Trans>Check your event, then publish it.</Trans>
-                    : <Trans>Check your event, then publish it. You'll create your account at the next step.</Trans>}
-            </p>
             {poster && <img src={poster} alt="" className={classes.summaryPoster}/>}
             <div className={classes.summary}>
                 {summaryRow(t`Title`, draft.title, 'title')}
-                {summaryRow(several ? t`Dates` : t`Date`, draft.occurrences.map((occurrence, index) => (
-                    <div key={index}>{describeOccurrence(occurrence)}</div>
-                )), 'date')}
-                {summaryRow(t`Venue`, draft.occurrences.some((item) => item.venue.trim())
-                    ? draft.occurrences.map((occurrence, index) => (
-                        <div key={index}>{several ? `${describeOccurrence(occurrence)} : ` : ''}{occurrence.venue || t`Not set`}</div>
-                    ))
-                    : <span className={classes.muted}><Trans>Not set</Trans></span>, 'venue')}
+                {several
+                    ? summaryRow(t`Dates`, draft.occurrences.map((occurrence, index) => (
+                        <div key={index}>{[describeOccurrence(occurrence), occurrence.venue.trim()].filter(Boolean).join(', ')}</div>
+                    )), 'date')
+                    : (
+                        <>
+                            {summaryRow(t`Date`, describeOccurrence(draft.occurrences[0]), 'date')}
+                            {summaryRow(t`Venue`, draft.occurrences[0].venue.trim()
+                                || <span className={classes.muted}><Trans>Not set</Trans></span>, 'venue')}
+                        </>
+                    )}
                 {summaryRow(t`Description`, draft.description
                     ? <span className={classes.preLine}>{draft.description}</span>
                     : <span className={classes.muted}><Trans>Not set</Trans></span>, 'description')}
@@ -673,21 +648,15 @@ const EventAssistant = () => {
                 <p className={classes.fieldHint}><Trans>{draft.occurrences.length} events will be created, one per date.</Trans></p>
             )}
             {publishError && !publishOpen && <p className={classes.error}>{publishError}</p>}
-            <Button type="button" size="lg" radius="xl" fullWidth className={classes.publishButton}
+            <Button type="button" size="lg" radius="md" fullWidth className={classes.publishButton}
                     loading={publishing && !publishOpen} rightSection={<IconArrowRight size={18}/>} onClick={startPublication}>
                 {several ? <Trans>Publish my events</Trans> : <Trans>Publish my event</Trans>}
             </Button>
-            <p className={classes.publishHint}>
-                {isSignedIn
-                    ? <Trans>Your event goes online right away.</Trans>
-                    : <Trans>When you publish, a PICHA Ticket account is created with the email you gave.</Trans>}
-                {hasPaidTickets && (
-                    <>
-                        {' '}
-                        <Trans>Paid tickets go on sale as soon as your Stripe account is connected.</Trans>
-                    </>
-                )}
-            </p>
+            {hasPaidTickets && (
+                <p className={classes.publishHint}>
+                    <Trans>Paid tickets go on sale as soon as your Stripe account is connected.</Trans>
+                </p>
+            )}
             <div className={classes.footer}>
                 <button type="button" className={classes.backLink} onClick={back}>
                     <IconArrowLeft size={18}/> <Trans>Back</Trans>
@@ -704,6 +673,7 @@ const EventAssistant = () => {
     return (
         <div className={classes.page}>
             <header className={classes.header}>
+                <img src="/logos/picha-ai.png" alt="PICHA Ticket" className={classes.logo}/>
                 {isSignedIn || !isPublicEntry ? (
                     <NavLink to={exitUrl} className={classes.backLink}>
                         <IconArrowLeft size={18}/> <Trans>Dashboard</Trans>

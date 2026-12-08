@@ -41,7 +41,7 @@ export const PublishModal = ({opened, email, mode, loading, error, onClose, onEd
     const isLogin = mode === 'login';
 
     return (
-        <Modal opened={opened} onClose={onClose} centered radius={28} padding={32} size="md"
+        <Modal opened={opened} onClose={onClose} centered radius={16} padding={32} size="md"
                classNames={{content: classes.modal, header: classes.modalHeader}}
                title={<span className={classes.modalTitle}>
                    {isLogin ? <Trans>You already have an account</Trans> : <Trans>Publish your event</Trans>}
@@ -49,18 +49,18 @@ export const PublishModal = ({opened, email, mode, loading, error, onClose, onEd
             <form onSubmit={submit} noValidate>
                 <p className={classes.modalText}>
                     {isLogin
-                        ? <Trans>This email already has a PICHA Ticket account. Enter your password to publish. Your draft is saved.</Trans>
-                        : <Trans>Choose a password to create your account. Your draft is saved.</Trans>}
+                        ? <Trans>This email already has a PICHA Ticket account. Enter your password to publish.</Trans>
+                        : <Trans>Choose a password to create your account.</Trans>}
                 </p>
                 <div className={classes.modalEmail}>
                     <span><Trans>Email:</Trans> <strong>{email}</strong></span>
                     <button type="button" className={classes.smallLink} onClick={onEditEmail}><Trans>Edit</Trans></button>
                 </div>
                 <PasswordInput
-                    label={isLogin ? t`Password` : t`Password (account creation)`}
+                    label={t`Password`}
                     placeholder={t`8 characters minimum`}
                     size="lg"
-                    radius="xl"
+                    radius="md"
                     autoFocus
                     autoComplete={isLogin ? 'current-password' : 'new-password'}
                     classNames={{input: classes.input, label: classes.label}}
@@ -68,7 +68,7 @@ export const PublishModal = ({opened, email, mode, loading, error, onClose, onEd
                     error={localError ?? error}
                     onChange={(event) => setPassword(event.currentTarget.value)}
                 />
-                <Button type="submit" size="lg" radius="xl" fullWidth loading={loading} className={classes.publishButton}>
+                <Button type="submit" size="lg" radius="md" fullWidth loading={loading} className={classes.publishButton}>
                     {isLogin ? <Trans>Sign in and publish</Trans> : <Trans>Create my account and publish</Trans>}
                 </Button>
                 <div className={classes.modalFooter}>
