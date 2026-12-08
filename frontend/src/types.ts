@@ -1663,6 +1663,17 @@ export interface SmsOptOut {
     created_at: string;
 }
 
+export interface SmsSubscription {
+    id: number;
+    first_name: string;
+    phone: string;
+    source: string | null;
+    consented_at: string;
+    unsubscribed_at: string | null;
+    opted_out: boolean;
+    is_active: boolean;
+}
+
 export type SmsAssistantOutcome = 'DRAFT' | 'NEEDS_HUMAN';
 
 export interface SmsAssistantPreview {

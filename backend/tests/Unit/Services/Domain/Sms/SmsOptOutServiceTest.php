@@ -7,6 +7,7 @@ use HiEvents\Exceptions\InvalidSmsPhoneNumberException;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Repository\Interfaces\SmsOptOutRepositoryInterface;
 use HiEvents\Services\Domain\Sms\SmsOptOutService;
+use HiEvents\Services\Domain\Sms\SmsSubscriptionService;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -15,6 +16,8 @@ class SmsOptOutServiceTest extends TestCase
 {
     private SmsOptOutRepositoryInterface|MockInterface $repository;
 
+    private SmsSubscriptionService|MockInterface $subscriptionService;
+
     private SmsOptOutService $service;
 
     protected function setUp(): void
@@ -22,7 +25,9 @@ class SmsOptOutServiceTest extends TestCase
         parent::setUp();
 
         $this->repository = Mockery::mock(SmsOptOutRepositoryInterface::class);
-        $this->service = new SmsOptOutService($this->repository);
+        $this->subscriptionService = Mockery::mock(SmsSubscriptionService::class);
+        $this->subscriptionService->shouldReceive('unsubscribe')->andReturn(0)->byDefault();
+        $this->service = new SmsOptOutService($this->repository, $this->subscriptionService);
     }
 
     public function test_manual_opt_out_normalizes_the_number(): void
@@ -36,6 +41,14 @@ class SmsOptOutServiceTest extends TestCase
             ->andReturn((new SmsOptOutDomainObject)->setId(1));
 
         $this->assertSame(1, $this->service->addManual(4, '0639 12 34 56')->getId());
+    }
+
+    public function test_manual_opt_out_closes_the_sms_list_subscriptions_of_the_number(): void
+    {
+        $this->repository->shouldReceive('findFirstWhere')->andReturn((new SmsOptOutDomainObject)->setId(3));
+        $this->subscriptionService->shouldReceive('unsubscribe')->once()->with(4, '+262639123456')->andReturn(1);
+
+        $this->service->addManual(4, '0639 12 34 56');
     }
 
     public function test_existing_opt_out_is_returned(): void

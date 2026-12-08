@@ -45,6 +45,7 @@ class SmsUnattributedSmsService
         private readonly SmsInboundService $inboundService,
         private readonly SmsLineService $lineService,
         private readonly DatabaseManager $databaseManager,
+        private readonly SmsSubscriptionService $subscriptionService,
     ) {}
 
     public function isKnown(string $providerMessageId): bool
@@ -271,6 +272,8 @@ class SmsUnattributedSmsService
 
     private function optOut(int $organizerId, string $phone): void
     {
+        $this->subscriptionService->unsubscribe($organizerId, $phone);
+
         if ($this->conversationService->isOptedOut($organizerId, $phone)) {
             return;
         }

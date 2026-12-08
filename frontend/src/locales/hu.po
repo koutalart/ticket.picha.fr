@@ -102,6 +102,10 @@ msgstr "{0} | Események és koncertek{where}, hivatalos jegyértékesítés"
 msgid "{0} accept emails"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:83
+msgid "{0} active subscriber(s)"
+msgstr "{0} aktív feliratkozó"
+
 #: src/components/routes/event/Webhooks/index.tsx:24
 #: src/components/routes/organizer/Settings/Sections/WebhookSettings/index.tsx:24
 msgid "{0} Active Webhooks"
@@ -593,7 +597,7 @@ msgstr "Lemondási értesítés elküldve ide:"
 msgid "A computer on the venue network runs the PICHA print relay. It picks up the tickets printed from this station and sends them to the Zebra."
 msgstr "A helyszín hálózatán egy számítógép futtatja a PICHA nyomtatási továbbítót. Átveszi az erről az állomásról nyomtatott jegyeket, és elküldi őket a Zebrának."
 
-#: src/components/routes/organizer/Sms/index.tsx:88
+#: src/components/routes/organizer/Sms/index.tsx:89
 msgid "A customer who replies STOP is automatically unsubscribed from your SMS."
 msgstr "Aki STOP-pal válaszol, automatikusan leiratkozik az SMS-eiről."
 
@@ -2747,7 +2751,7 @@ msgid "Campaign source (utm parameters), referring site and landing page, kept 9
 msgstr ""
 
 #: src/components/routes/organizer/QrCodes/index.tsx:230
-#: src/components/routes/organizer/Sms/index.tsx:116
+#: src/components/routes/organizer/Sms/index.tsx:117
 msgid "Campaigns"
 msgstr "Kampányok"
 
@@ -3812,7 +3816,7 @@ msgstr ""
 msgid "Connect Documentation"
 msgstr "Dokumentáció csatlakoztatása"
 
-#: src/components/routes/organizer/Sms/index.tsx:96
+#: src/components/routes/organizer/Sms/index.tsx:97
 msgid "Connect PICHA SMS in Settings"
 msgstr "PICHA SMS csatlakoztatása a Beállításokban"
 
@@ -3911,6 +3915,7 @@ msgid "Connection Details"
 msgstr "Csatlakozási adatok"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:110
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:99
 msgid "Consent date"
 msgstr ""
 
@@ -4070,7 +4075,7 @@ msgstr "Szabályozza, hogyan kezelje a platformdíjakat ezen eseménynél"
 msgid "Conversation"
 msgstr "Beszélgetés"
 
-#: src/components/routes/organizer/Sms/index.tsx:114
+#: src/components/routes/organizer/Sms/index.tsx:115
 msgid "Conversations"
 msgstr "Beszélgetések"
 
@@ -4597,7 +4602,7 @@ msgstr "Egyedi sablon"
 msgid "Customer"
 msgstr "Ügyfél"
 
-#: src/components/routes/organizer/Sms/index.tsx:185
+#: src/components/routes/organizer/Sms/index.tsx:191
 msgid "Customer file"
 msgstr "Ügyféladatlap"
 
@@ -6502,6 +6507,7 @@ msgid "Export"
 msgstr "Exportálás"
 
 #: src/components/routes/organizer/Contacts/index.tsx:312
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:77
 msgid "Export (CSV)"
 msgstr ""
 
@@ -7024,6 +7030,7 @@ msgstr "Első számla száma"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:41
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:56
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:174
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:96
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:207
 #: src/components/routes/product-widget/CollectInformation/index.tsx:534
 #: src/components/routes/product-widget/CollectInformation/index.tsx:756
@@ -8571,7 +8578,7 @@ msgstr "Kulcsszó bekapcsolva"
 msgid "Keyword removed"
 msgstr "Kulcsszó eltávolítva"
 
-#: src/components/routes/organizer/Sms/index.tsx:118
+#: src/components/routes/organizer/Sms/index.tsx:120
 msgid "Keywords"
 msgstr "Kulcsszavak"
 
@@ -9798,7 +9805,7 @@ msgstr "Új aláírókulcs létrehozva"
 msgid "New Signups"
 msgstr "Új regisztrációk"
 
-#: src/components/routes/organizer/Sms/index.tsx:105
+#: src/components/routes/organizer/Sms/index.tsx:106
 msgid "New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "Az új SMS-ek nem érkeznek ide, és a válaszaid nem lesznek elküldve. Ellenőrizd, hogy a telefon be van-e kapcsolva, csatlakozik-e az internethez, és fut-e a PICHA SMS alkalmazás."
 
@@ -10337,10 +10344,12 @@ msgid "No SMS campaign yet. The statistics of your SMS campaigns (delivery, clic
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber matches your search."
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber yet."
 msgstr ""
 
@@ -11938,6 +11947,10 @@ msgstr "Azok, akik beleegyeztek a híreid fogadásába, az eseményoldalak lábl
 msgid "People who clicked"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:54
+msgid "People who signed up to your SMS list from your website. A person who replies STOP is unsubscribed automatically. The export only contains the active subscribers."
+msgstr "Akik a weboldaladon feliratkoztak az SMS-listádra. Aki STOP-pal válaszol, automatikusan leiratkozik. Az export csak az aktív feliratkozókat tartalmazza."
+
 #: src/components/common/QuestionsTable/index.tsx:338
 msgid "Per Attendee"
 msgstr "Résztvevőnként"
@@ -12036,6 +12049,7 @@ msgstr "Személyre szabott QR-kódos karszalagok az Ön színeivel és logójáv
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:60
 #: src/components/routes/organizer/Contacts/index.tsx:112
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:97
 #: src/components/routes/viewer/Event.tsx:92
 msgid "Phone"
 msgstr "Telefon"
@@ -13510,7 +13524,7 @@ msgstr "Emlékeztetve"
 msgid "Reminder updated"
 msgstr ""
 
-#: src/components/routes/organizer/Sms/index.tsx:115
+#: src/components/routes/organizer/Sms/index.tsx:116
 msgid "Reminders"
 msgstr "Emlékeztetők"
 
@@ -13680,6 +13694,7 @@ msgid "Replaces ticket.picha.fr and the PICHA logo with the organizer custom dom
 msgstr "A ticket.picha.fr címet és a PICHA logót a szervező saját domainjére és e-mail logójára cseréli. Nincs hatása, ha a szervezőnek nincs saját domainje."
 
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:111
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
 msgid "Replied STOP"
 msgstr "STOP-pal válaszolt"
 
@@ -14353,6 +14368,11 @@ msgstr "Keresés eseménynév alapján..."
 #: src/components/routes/admin/Events/index.tsx:80
 msgid "Search by event title or organizer..."
 msgstr "Keresés esemény cím vagy szervező alapján..."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:65
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:66
+msgid "Search by first name, phone or source"
+msgstr "Keresés keresztnév, telefon vagy forrás szerint"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:142
 msgid "Search by job name or exception..."
@@ -15320,7 +15340,7 @@ msgstr "SMS-kampány"
 msgid "SMS history"
 msgstr "SMS előzmények"
 
-#: src/components/routes/organizer/Sms/index.tsx:94
+#: src/components/routes/organizer/Sms/index.tsx:95
 msgid "SMS is not connected yet."
 msgstr "Az SMS még nincs csatlakoztatva."
 
@@ -15332,7 +15352,11 @@ msgstr "SMS-kulcsszó"
 msgid "SMS keywords"
 msgstr "SMS-kulcsszavak"
 
-#: src/components/routes/organizer/Sms/index.tsx:86
+#: src/components/routes/organizer/Sms/index.tsx:118
+msgid "SMS list"
+msgstr "SMS-lista"
+
+#: src/components/routes/organizer/Sms/index.tsx:87
 msgid "SMS messages"
 msgstr "SMS-üzenetek"
 
@@ -15511,6 +15535,7 @@ msgstr "Sajnáljuk, ez a promóciós kód nem felismerhető."
 #: src/components/routes/organizer/Contacts/index.tsx:120
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:109
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:98
 msgid "Source"
 msgstr "Forrás"
 
@@ -15669,6 +15694,7 @@ msgstr "A statisztikák a fiók létrehozásának dátumán alapulnak"
 #: src/components/routes/event/OrdersPage/OrderList.tsx:156
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:62
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:100
 #: src/components/routes/refund-approval/index.tsx:94
 #: src/components/routes/viewer/Event.tsx:93
 msgid "Status"
@@ -15782,11 +15808,16 @@ msgstr "Tárgy:"
 msgid "Subscribe"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:22
+msgid "Subscribed"
+msgstr "Feliratkozott"
+
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:57
 msgid "Subscriber unsubscribed"
 msgstr "Feliratkozó leiratkoztatva"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:45
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:43
 msgid "Subscribers exported"
 msgstr ""
 
@@ -16156,7 +16187,7 @@ msgstr "Adók, díjak, láthatóság, értékesítési időszak, termék kiemel�
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:288
 #: src/components/routes/organizer/Sms/ConversationList.tsx:121
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:140
-#: src/components/routes/organizer/Sms/index.tsx:119
+#: src/components/routes/organizer/Sms/index.tsx:121
 msgid "Team"
 msgstr ""
 
@@ -16599,7 +16630,7 @@ msgstr ""
 msgid "The personal link lets the attendee find their registration again. When there is none for an attendee, the link and its label are left out of the message."
 msgstr "A személyes linkkel a résztvevő újra megtalálja a regisztrációját. Ha egy résztvevőnek nincs ilyen, a link és a címkéje kimarad az üzenetből."
 
-#: src/components/routes/organizer/Sms/index.tsx:104
+#: src/components/routes/organizer/Sms/index.tsx:105
 msgid "The phone went offline {0}. New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "A telefon offline lett: {0}. Az új SMS-ek nem érkeznek ide, és a válaszaid nem lesznek elküldve. Ellenőrizd, hogy a telefon be van-e kapcsolva, csatlakozik-e az internethez, és fut-e a PICHA SMS alkalmazás."
 
@@ -17782,6 +17813,7 @@ msgid "Unable to duplicate product. Please check the your details"
 msgstr "Nem sikerült másolni a terméket. Kérjük, ellenőrizze adatait."
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:47
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:45
 msgid "Unable to export the subscribers"
 msgstr ""
 
@@ -17989,6 +18021,10 @@ msgstr ""
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:55
 msgid "Unsubscribe {0}? Do this when the person asks to unsubscribe or to have their data erased. The address leaves the list and the export, and a past registration will never add it back: only a new consent will."
 msgstr "Leiratkoztatod: {0}? Tedd ezt, ha a személy leiratkozást vagy adatai törlését kéri. A cím kikerül a listából és az exportból, és egy korábbi regisztráció soha nem adja hozzá újra: csak egy új hozzájárulás."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
+msgid "Unsubscribed"
+msgstr "Leiratkozott"
 
 #: src/components/routes/organizer/Sms/CustomerCard.tsx:46
 #: src/components/routes/organizer/Sms/customerSummary.ts:35
@@ -18780,7 +18816,7 @@ msgstr "Öt számjegyű ellenőrző kódot küldtünk ide:"
 msgid "Web chat"
 msgstr "Webes csevegés"
 
-#: src/components/routes/organizer/Sms/index.tsx:117
+#: src/components/routes/organizer/Sms/index.tsx:119
 msgid "Web chats"
 msgstr "Webes csevegések"
 
@@ -19770,7 +19806,7 @@ msgstr "Fizetése sikertelen volt, kérjük, próbálja újra."
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "Fizetése sikertelen volt. Kérjük, próbálja újra."
 
-#: src/components/routes/organizer/Sms/index.tsx:102
+#: src/components/routes/organizer/Sms/index.tsx:103
 msgid "Your PICHA SMS phone is offline"
 msgstr "A PICHA SMS telefonod offline"
 

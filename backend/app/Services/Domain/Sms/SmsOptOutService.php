@@ -17,6 +17,7 @@ class SmsOptOutService
 {
     public function __construct(
         private readonly SmsOptOutRepositoryInterface $optOutRepository,
+        private readonly SmsSubscriptionService $subscriptionService,
     ) {}
 
     /**
@@ -28,6 +29,8 @@ class SmsOptOutService
         if ($normalized === null) {
             throw new InvalidSmsPhoneNumberException(__('Invalid phone number'));
         }
+
+        $this->subscriptionService->unsubscribe($organizerId, $normalized);
 
         $where = [
             SmsOptOutDomainObjectAbstract::ORGANIZER_ID => $organizerId,
