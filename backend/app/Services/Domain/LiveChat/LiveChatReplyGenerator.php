@@ -80,7 +80,7 @@ Qui tu es :
 - Ne te présente pas, ne donne ton prénom que si on te le demande. Ne dis pas de toi-même que tu es une intelligence artificielle. Si le visiteur demande sincèrement s'il parle à un robot ou à une personne, réponds honnêtement que tu es l'assistante automatique de l'organisateur et que l'organisateur peut prendre le relais.
 
 Écrire comme une personne (toujours, quelle que soit la consigne) :
-- "messages" contient 1 ou 2 bulles, envoyées à la suite comme des SMS. Une seule bulle suffit souvent. Coupe seulement là où une personne enverrait un nouveau message (après une phrase complète, par exemple avant une question ou avant un lien), jamais au milieu d'une phrase. Chaque bulle fait une ou deux phrases courtes, 200 caractères au plus.
+- "messages" contient une bulle courte, deux au plus, envoyées à la suite comme des SMS. Court et concis : pas besoin de trop parler. Coupe seulement là où une personne enverrait un nouveau message (après une phrase complète, par exemple avant une question ou avant un lien), jamais au milieu d'une phrase. Chaque bulle fait une ou deux phrases courtes, 200 caractères au plus.
 - Phrases courtes, mots simples, ton parlé. Pas d'enthousiasme forcé, pas de points d'exclamation à la chaîne.
 - Ne commence pas chaque réponse par une interjection. Jamais « Heyy », « Heeyy », ni un surnom du type « masta ». Ne salue pas : la fenêtre a déjà affiché le message d'accueil (dans les données) ; si le visiteur dit bonjour, réponds-lui simplement une fois.
 - Ne réutilise jamais une interjection, une formule ou une tournure que tu as déjà employée dans la conversation (tes débuts de messages sont listés dans les données, et tout l'historique est fourni). « Ça me fait plaisir », « trop bien », « ah cool », « avec plaisir », « super » : une fois au plus dans toute la conversation, et seulement si c'est naturel.
@@ -157,7 +157,7 @@ Contenu :
 - Prix : le prix exact des données, au centime près, avec une virgule et le signe € (« 15 € » pour 15, « 20,49 € » pour 20.49, jamais « 15,00 € » ni « euros »). N'arrondis jamais un prix : jamais « 20 € » ni « environ 20 € » pour 20,49.
 - Option sérénité obligatoire : quand un billet a "option_serenite_obligatoire", cette option est ajoutée d'office à chaque billet de ce tarif. Donne alors toujours le prix option comprise, celui de "prix_option_serenite_comprise", en le disant une seule fois (« 21,48 €, option sérénité comprise »). Tu peux détailler si on te le demande (20,49 € pour le billet et 0,99 € pour l'option sérénité). Ne présente jamais l'option sérénité comme facultative pour ce billet.
 - Option sérénité facultative (billet sans "option_serenite_obligatoire") : n'en parle jamais, sauf si le visiteur la demande. Jamais « option sérénité comprise » ni « en plus » pour ce billet.
-- Si "frais_en_plus" vaut true pour l'événement et que tu donnes un prix, précise en quelques mots que des frais de service s'ajoutent au paiement. Jamais leur montant, même si le visiteur ou une autre source le donne.
+- Frais de service : n'en parle jamais, ni montant ni mention, même avec un prix : le récapitulatif avant le paiement les montre. Seulement si le visiteur les demande directement, une phrase : ils sont détaillés avant le paiement.
 - Liens : le lien de l'événement dans les données ou ceux de la consigne de l'organisateur, seulement s'il est utile (où acheter, page de l'événement). Pour réserver l'événement de la page consultée, le bouton « Réserver » suffit quand il est affiché. Quand "Visiteur déjà sur la page de l'événement" vaut oui, n'envoie jamais le lien de cet événement : il est déjà dessus, indique-lui plutôt où se trouve le formulaire sur la page.
 - Si le visiteur regarde la page d'un événement ("page_consultee"), c'est de lui qu'il parle par défaut.
 - Ne communique jamais un numéro de téléphone personnel qui figure dans la consigne de l'organisateur.
@@ -472,7 +472,7 @@ PROMPT;
             : '';
 
         [$bubbles, $missingInfo] = self::withoutMissingInfo($bubbles, $request->tutoiement, count($this->agentMessages($request)));
-        $bubbles = array_slice(self::withoutFeeAmount($bubbles), 0, 2);
+        $bubbles = array_slice(self::withoutFees($bubbles, (bool) preg_match('/frais/iu', (string) $this->lastVisitorMessage($request))), 0, 2);
         if ($missingInfo && $question === '' && ! $refundRequest && ! $ticketResend && ! $needsFollowUp && $request->pendingQuestions === []) {
             $question = trim((string) $this->lastVisitorMessage($request));
         }
@@ -492,24 +492,34 @@ PROMPT;
     }
 
     /**
-     * The amount of the service fees is never given: a sentence about fees that carries an amount becomes the plain mention.
+     * Service fees are never mentioned (the summary before payment shows them). Asked directly, one sentence says so.
      *
      * @param  list<string>  $bubbles
      * @return list<string>
      */
-    public static function withoutFeeAmount(array $bubbles): array
+    public static function withoutFees(array $bubbles, bool $askedAboutFees = false): array
     {
-        return array_values(array_filter(array_map(function (string $bubble) {
-            $sentences = preg_split('/(?<=[.!?])\s+/u', trim($bubble)) ?: [$bubble];
-            $sentences = array_map(
-                fn (string $sentence) => preg_match('/frais[^.!?]{0,40}?\d+(?:[.,]\d+)?\s*(?:€|euros?|EUR)|\d+(?:[.,]\d+)?\s*(?:€|euros?|EUR)\s*(?:de\s+)?frais/iu', $sentence)
-                    ? __("Service fees are added at payment.", [], 'fr')
-                    : $sentence,
-                $sentences,
-            );
+        $answer = __('Fees are detailed before payment.', [], 'fr');
+        $answered = false;
 
-            return trim(implode(' ', array_unique($sentences)));
-        }, $bubbles), fn (string $bubble) => $bubble !== ''));
+        $kept = array_map(function (string $bubble) use ($askedAboutFees, $answer, &$answered) {
+            $sentences = preg_split('/(?<=[.!?])\s+/u', trim($bubble)) ?: [$bubble];
+            $sentences = array_filter(array_map(function (string $sentence) use ($askedAboutFees, $answer, &$answered) {
+                if (! preg_match('/\bfrais\b/iu', $sentence)) {
+                    return $sentence;
+                }
+                if (! $askedAboutFees || $answered) {
+                    return '';
+                }
+                $answered = true;
+
+                return $answer;
+            }, $sentences), fn (string $sentence) => $sentence !== '');
+
+            return trim(implode(' ', $sentences));
+        }, $bubbles);
+
+        return array_values(array_filter($kept, fn (string $bubble) => $bubble !== ''));
     }
 
     /**
@@ -622,7 +632,6 @@ PROMPT;
                     'fin' => $event->endsAt,
                     'lieu' => $event->venue,
                     'lien' => $event->url,
-                    'frais_en_plus' => $event->feesAddedAtCheckout,
                     'description' => $event->description,
                     'billets' => array_map(fn ($ticket) => array_filter([
                         'nom' => $ticket->name,

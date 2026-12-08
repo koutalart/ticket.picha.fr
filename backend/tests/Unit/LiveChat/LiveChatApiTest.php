@@ -217,14 +217,14 @@ class LiveChatApiTest extends TestCase
                     && str_contains($content[0]['text'], 'Visiteur : Quel est le prix du billet ?')
                     && in_array('ask_contact', $schema['required'], true);
             })
-            ->andReturn($this->answer('Le billet est à 25 euros — frais de service en plus • au paiement.'));
+            ->andReturn($this->answer('Le billet est à 25 euros — en vente • en ligne.'));
 
         $this->chat('post', '/public/live-chat/messages', $sessionId, ['message' => 'Quel est le prix du billet ?'])
             ->assertOk()
             ->assertJsonCount(2, 'data.messages')
             ->assertJsonPath('data.messages.0.author_type', 'VISITOR')
             ->assertJsonPath('data.messages.1.author_type', 'AGENT')
-            ->assertJsonPath('data.messages.1.content', 'Le billet est à 25 euros, frais de service en plus, au paiement.')
+            ->assertJsonPath('data.messages.1.content', 'Le billet est à 25 euros, en vente, en ligne.')
             ->assertJsonPath('data.ask_contact', false);
 
         $call = DB::table('sms_assistant_calls')->where('organizer_id', $this->organizerId)->first();
