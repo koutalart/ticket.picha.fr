@@ -172,11 +172,15 @@ msgstr "{0} créé avec succès"
 msgid "{0} events"
 msgstr "{0} événements"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:73
+#: src/components/routes/organizer/EventAssistant/index.tsx:673
+msgid "{0} events will be created, one per date."
+msgstr "{0} événements seront créés, un par date."
+
+#: src/components/routes/organizer/EventAssistant/draft.ts:221
 msgid "{0} from {1}"
 msgstr "{0} à partir de {1}"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:76
+#: src/components/routes/organizer/EventAssistant/draft.ts:224
 msgid "{0} from {1} to {2}"
 msgstr "{0} de {1} à {2}"
 
@@ -210,6 +214,10 @@ msgstr "{0} commandes, {1} événements"
 #: src/components/routes/events/Dashboard/index.tsx:140
 msgid "{0} organizers"
 msgstr "{0} organisateurs"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:658
+msgid "{0} places"
+msgstr "{0} places"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:445
 #: src/components/routes/event/EventDashboard/index.tsx:200
@@ -576,6 +584,10 @@ msgstr "500 à 1 000"
 msgid "6-digit code received by email"
 msgstr "Code à 6 chiffres reçu par e-mail"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:61
+msgid "8 characters minimum"
+msgstr "8 caractères minimum"
+
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:149
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:105
 msgid "94103"
@@ -618,20 +630,24 @@ msgid "A fee, like a booking fee or a service fee"
 msgstr "Des frais, comme des frais de réservation ou des frais de service"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:241
-msgid "A few details are missing, they're marked in red."
-msgstr "Il manque quelques informations, elles sont indiquées en rouge."
+#~ msgid "A few details are missing, they're marked in red."
+#~ msgstr "Il manque quelques informations, elles sont indiquées en rouge."
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1913
 msgid "A few details for each participant."
 msgstr "Quelques informations pour chaque participant."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:358
+msgid "A few simple questions, one at a time. No poster needed."
+msgstr "Quelques questions simples, une à la fois. Aucun visuel requis."
+
 #: src/components/routes/organizer/EventAssistant/index.tsx:537
-msgid "A few words to make people want to come (optional)"
-msgstr "Quelques mots pour donner envie de venir (facultatif)"
+#~ msgid "A few words to make people want to come (optional)"
+#~ msgstr "Quelques mots pour donner envie de venir (facultatif)"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:526
-msgid "A few words to make people want to come. You can also leave it for later."
-msgstr "Quelques mots pour donner envie de venir. Vous pouvez aussi le faire plus tard."
+#~ msgid "A few words to make people want to come. You can also leave it for later."
+#~ msgstr "Quelques mots pour donner envie de venir. Vous pouvez aussi le faire plus tard."
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:35
 msgid "A fixed amount per product. E.g, $0.50 per product"
@@ -1025,6 +1041,10 @@ msgstr "Ajouter un lieu"
 msgid "Add a question"
 msgstr "Ajouter une question"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:565
+msgid "Add a rate (presale, at the door, VIP)"
+msgstr "Ajouter un tarif (prévente, sur place, VIP)"
+
 #: src/components/routes/organizer/Settings/Sections/SmsReplyTemplates/index.tsx:96
 msgid "Add a reply template"
 msgstr "Ajouter une réponse toute faite"
@@ -1069,13 +1089,21 @@ msgstr "Ajouter un artiste"
 msgid "Add an attendee"
 msgstr "Ajouter un participant"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:466
+msgid "Add an end date"
+msgstr "Ajouter une date de fin"
+
 #: src/components/routes/organizer/EventAssistant/index.tsx:401
-msgid "Add an end time"
-msgstr "Ajouter une heure de fin"
+#~ msgid "Add an end time"
+#~ msgstr "Ajouter une heure de fin"
 
 #: src/components/routes/organizer/Settings/Sections/MetaConversionsApiSettings/index.tsx:124
 msgid "Add and enable your Facebook Pixel in the Tracking & Analytics section first: the Conversions API sends events to that pixel."
 msgstr "Ajoutez et activez d'abord votre Pixel Facebook dans la section Suivi et statistiques : l'API Conversions envoie les événements vers ce pixel."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:473
+msgid "Add another date"
+msgstr "Ajouter une autre date"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:138
 msgid "Add any notes about the attendee. These will not be visible to the attendee."
@@ -1165,6 +1193,10 @@ msgstr "Ajouter l'option sérénité à vos autres billets pour {amount}"
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:31
 #~ msgid "Add the peace of mind option to your other tickets for {price}"
 #~ msgstr "Ajouter l'option sérénité à vos autres billets pour {price}"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:452
+msgid "Add the start time if you know it."
+msgstr "Ajoutez l'heure de début si vous la connaissez."
 
 #: src/components/common/AddToCalendarCTA/index.tsx:20
 msgid "Add this event to your calendar"
@@ -1451,6 +1483,10 @@ msgstr "Tous les travaux échoués supprimés"
 #: src/components/routes/admin/FailedJobs/index.tsx:76
 msgid "All jobs queued for retry"
 msgstr "Tous les travaux en file d'attente pour réessai"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:632
+msgid "All set."
+msgstr "Tout est prêt."
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:64
 msgid "All Statuses"
@@ -2038,6 +2074,10 @@ msgstr "Associez votre marque à nos événements."
 msgid "Associations and professional networks"
 msgstr "Associations et réseaux professionnels"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:34
+msgid "At least 8 characters."
+msgstr "8 caractères minimum."
+
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:37
 #: src/components/modals/CreateWebhookModal/index.tsx:37
 msgid "At least one event type must be selected"
@@ -2373,8 +2413,9 @@ msgstr "Organisateur génial Ltd."
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:433
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:247
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:289
-#: src/components/routes/organizer/EventAssistant/index.tsx:508
-#: src/components/routes/organizer/EventAssistant/index.tsx:575
+#: src/components/routes/organizer/EventAssistant/index.tsx:320
+#: src/components/routes/organizer/EventAssistant/index.tsx:693
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:76
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:711
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:134
 msgid "Back"
@@ -2414,6 +2455,10 @@ msgstr "Retour aux messages"
 #: src/components/routes/organizer/Reports/ReportLayout/index.tsx:42
 msgid "Back to Reports"
 msgstr "Retour aux rapports"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:320
+msgid "Back to summary"
+msgstr "Retour au résumé"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/EmbeddedWaitlist.tsx:115
 msgid "Back to tickets"
@@ -3032,6 +3077,10 @@ msgstr "Changer de parcours"
 msgid "Change request sent"
 msgstr "Demande de modification envoyée"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:388
+msgid "Change the poster"
+msgstr "Changer de visuel"
+
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:964
 msgid "Change to give back: {0}"
 msgstr "Monnaie à rendre : {0}"
@@ -3115,6 +3164,14 @@ msgstr "Vérifier le code"
 #: src/components/routes/welcome/index.tsx:144
 msgid "Check your email"
 msgstr "Vérifiez votre e-mail"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:635
+msgid "Check your event, then publish it."
+msgstr "Vérifiez votre événement puis publiez."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:636
+msgid "Check your event, then publish it. You'll create your account at the next step."
+msgstr "Vérifiez votre événement puis publiez. Vous créerez votre compte à l'étape suivante."
 
 #: src/components/routes/auth/Login/index.tsx:133
 #: src/components/routes/my-tickets/index.tsx:174
@@ -3243,9 +3300,13 @@ msgstr "Choisir d'abord une catégorie"
 msgid "Choose a color for your background"
 msgstr "Choisissez une couleur pour votre arrière-plan"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:303
+#: src/components/routes/organizer/EventAssistant/index.tsx:398
 msgid "Choose a file"
 msgstr "Choisir un fichier"
+
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:53
+msgid "Choose a password to create your account. Your draft is saved."
+msgstr "Choisissez un mot de passe pour créer votre compte. Votre brouillon est sauvegardé."
 
 #: src/components/common/CheckoutQuestion/index.tsx:282
 msgid "Choose a PDF file (5 MB max)"
@@ -3260,8 +3321,8 @@ msgid "Choose a style, check the preview, then create it."
 msgstr "Choisissez un style, vérifiez l'aperçu, puis créez-le."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:358
-msgid "Choose a type"
-msgstr "Choisissez un type"
+#~ msgid "Choose a type"
+#~ msgstr "Choisissez un type"
 
 #: src/components/common/ThemeFontControl/index.tsx:83
 msgid "Choose a typeface that matches your brand. Fonts are self-hosted via Bunny Fonts."
@@ -3310,6 +3371,14 @@ msgstr "Choisissez comment la date de l'événement s'affiche sur le billet"
 msgid "Choose how the French pages of the ticketing site address your customers: event page, booking, order confirmation and ticket."
 msgstr "Choisissez comment les pages en français de la billetterie s'adressent à vos clients : page de l'événement, réservation, confirmation de commande et billet."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:338
+msgid "Choose how to start. Everything is saved automatically, and you'll create your account when you publish."
+msgstr "Choisissez comment commencer. Tout est sauvegardé automatiquement, et vous créerez votre compte à la publication."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:337
+msgid "Choose how to start. Everything is saved automatically."
+msgstr "Choisissez comment commencer. Tout est sauvegardé automatiquement."
+
 #: src/components/organizerTemplates/Tour/index.tsx:414
 msgid "Choose my city"
 msgstr "Choisir ma ville"
@@ -3350,7 +3419,8 @@ msgstr "Choisissez les billets à annuler."
 msgid "Choose what it opens: your link page, an event, a website."
 msgstr "Choisissez ce qu'il ouvre : votre page de liens, un événement, un site."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:232
+#: src/components/routes/organizer/EventAssistant/index.tsx:161
+#: src/components/routes/organizer/EventAssistant/index.tsx:582
 msgid "Choose who is organizing this event."
 msgstr "Choisissez qui organise cet événement."
 
@@ -3932,6 +4002,7 @@ msgstr "Texte du consentement"
 #: src/components/organizerTemplates/Tour/index.tsx:429
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:69
 #: src/components/routes/organizer/Contacts/index.tsx:374
+#: src/components/routes/organizer/EventAssistant/index.tsx:668
 msgid "Contact"
 msgstr "Contact"
 
@@ -4029,7 +4100,7 @@ msgstr "Contenu"
 #: src/components/common/WidgetEditor/index.tsx:222
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:425
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:249
-#: src/components/routes/organizer/EventAssistant/index.tsx:513
+#: src/components/routes/organizer/EventAssistant/index.tsx:324
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:716
 #: src/components/routes/product-widget/SelectProducts/index.tsx:723
 msgid "Continue"
@@ -4391,6 +4462,10 @@ msgstr "Créer un modèle personnalisé"
 msgid "Create Event"
 msgstr "Créer un événement"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:72
+msgid "Create my account and publish"
+msgstr "Créer mon compte et publier"
+
 #: src/components/routes/events/Dashboard/index.tsx:171
 msgid "Create new"
 msgstr "Créer un nouveau"
@@ -4430,8 +4505,8 @@ msgid "Create the contact"
 msgstr "Créer le contact"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:580
-msgid "Create the event"
-msgstr "Créer l'événement"
+#~ msgid "Create the event"
+#~ msgstr "Créer l'événement"
 
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:719
 msgid "Create the QR code"
@@ -4464,7 +4539,7 @@ msgstr "Créez votre événement"
 msgid "Create your event page, send your invitations and track replies. Every registrant receives a personal ticket with a unique QR code."
 msgstr "Créez la page de votre événement, envoyez vos invitations et suivez les réponses. Chaque inscrit reçoit un billet nominatif avec son QR code unique."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:281
+#: src/components/routes/organizer/EventAssistant/index.tsx:334
 msgid "Create your event."
 msgstr "Créez votre événement."
 
@@ -4740,7 +4815,7 @@ msgstr "Sombre"
 #: src/components/layouts/Event/index.tsx:97
 #: src/components/layouts/Event/index.tsx:139
 #: src/components/routes/event/EventDashboard/index.tsx:125
-#: src/components/routes/organizer/EventAssistant/index.tsx:594
+#: src/components/routes/organizer/EventAssistant/index.tsx:709
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
@@ -4772,6 +4847,7 @@ msgstr "Données protégées (RGPD)"
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:29
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:124
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:120
+#: src/components/routes/organizer/EventAssistant/index.tsx:641
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:56
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:24
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:176
@@ -4818,6 +4894,7 @@ msgstr "Date : {dateRange}"
 
 #: src/components/organizerTemplates/Tour/index.tsx:108
 #: src/components/organizerTemplates/Tour/index.tsx:201
+#: src/components/routes/organizer/EventAssistant/index.tsx:641
 msgid "Dates"
 msgstr "Dates"
 
@@ -4989,6 +5066,10 @@ msgstr "Danemark"
 msgid "Describe the change in a few words."
 msgstr "Décrivez la modification en quelques mots."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:499
+msgid "Describe your event"
+msgstr "Décrivez votre événement"
+
 #: src/components/forms/ProductCategoryForm/index.tsx:39
 #: src/components/forms/ProductForm/index.tsx:324
 #: src/components/forms/TaxAndFeeForm/index.tsx:81
@@ -4996,7 +5077,8 @@ msgstr "Décrivez la modification en quelques mots."
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:326
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:338
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:94
-#: src/components/routes/organizer/EventAssistant/index.tsx:536
+#: src/components/routes/organizer/EventAssistant/index.tsx:502
+#: src/components/routes/organizer/EventAssistant/index.tsx:649
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:86
 msgid "Description"
 msgstr "Description"
@@ -5251,6 +5333,7 @@ msgstr "Téléchargement de la facture"
 msgid "Draft"
 msgstr "Brouillon"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:717
 #: src/components/routes/organizer/Publications/PostFormModal.tsx:104
 msgid "Draft saved"
 msgstr "Brouillon enregistré"
@@ -5261,8 +5344,8 @@ msgid "Drafts"
 msgstr "Brouillons"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:302
-msgid "Drag it in, or"
-msgstr "Glissez-la ici, ou"
+#~ msgid "Drag it in, or"
+#~ msgstr "Glissez-la ici, ou"
 
 #: src/components/routes/organizer/Publications/MediaUploader.tsx:143
 msgid "Drop your file here or choose it"
@@ -5272,13 +5355,17 @@ msgstr "Déposez votre fichier ici ou choisissez-le"
 msgid "Drop your file here or click to choose it"
 msgstr "Déposez votre fichier ici ou cliquez pour le choisir"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:396
+msgid "Drop your image here"
+msgstr "Glissez votre image ici"
+
 #: src/components/routes/organizer/Publications/MediaUploader.tsx:143
 msgid "Drop your photos here or choose them"
 msgstr "Déposez vos photos ici ou choisissez-les"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:284
-msgid "Drop your poster: we read it and fill in everything for you."
-msgstr "Déposez votre affiche : on la lit et on remplit tout pour vous."
+#~ msgid "Drop your poster: we read it and fill in everything for you."
+#~ msgstr "Déposez votre affiche : on la lit et on remplit tout pour vous."
 
 #: src/components/common/QuestionsTable/index.tsx:72
 msgid "Drop-down list"
@@ -5364,13 +5451,25 @@ msgstr "ex. −10 % sur la commande"
 msgid "e.g. 180 (3 hours)"
 msgstr "ex. 180 (3 heures)"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:419
+#: src/components/routes/organizer/EventAssistant/index.tsx:503
+msgid "E.g. A night of shatta and afro with the best DJs of the island."
+msgstr "Ex. Une soirée shatta et afro avec les meilleurs DJ de l'île."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:598
+msgid "E.g. Innocent Event, Le 5/5 Mamoudzou"
+msgstr "Ex. Innocent Event, Le 5/5 Mamoudzou"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:489
 msgid "E.g. Le 5/5, Mamoudzou"
 msgstr "Ex. : Le 5/5, Mamoudzou"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:351
+#: src/components/routes/organizer/EventAssistant/index.tsx:420
 msgid "E.g. Open day at Mayotte la 1ère"
 msgstr "Ex. : Journée portes ouvertes de Mayotte la 1ère"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:545
+msgid "E.g. Presale"
+msgstr "Ex. Prévente"
 
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:177
 msgid "e.g. SUMMER5"
@@ -5426,6 +5525,8 @@ msgstr "Lève tôt"
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:358
 #: src/components/routes/event/GettingStarted/index.tsx:76
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:155
+#: src/components/routes/organizer/EventAssistant/index.tsx:621
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:57
 #: src/components/routes/organizer/QrCodes/QrLinkRow.tsx:78
 #: src/components/routes/organizer/QrCodes/QrLinkStatsDrawer.tsx:126
 #: src/components/routes/organizer/Settings/Sections/SmsReplyTemplates/index.tsx:84
@@ -5609,6 +5710,7 @@ msgstr "Listes d'Enregistrement Éligibles"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:44
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:59
 #: src/components/routes/organizer/Contacts/index.tsx:111
+#: src/components/routes/organizer/EventAssistant/index.tsx:601
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:78
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:68
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:68
@@ -5745,6 +5847,10 @@ msgstr "Vérification de l'e-mail requise"
 msgid "Email verified successfully!"
 msgstr "E-mail vérifié avec succès !"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:56
+msgid "Email:"
+msgstr "E-mail :"
+
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:167
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:254
 #: src/components/routes/organizer/Contacts/index.tsx:117
@@ -5855,7 +5961,7 @@ msgstr "Terminé"
 msgid "Ended on {0}"
 msgstr "Terminée le {0}"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:384
+#: src/components/routes/organizer/EventAssistant/index.tsx:455
 msgid "Ends"
 msgstr "Fin"
 
@@ -5881,13 +5987,21 @@ msgstr "Saisissez un mot-clé"
 msgid "Enter a phone number"
 msgstr "Saisissez un numéro de téléphone"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:166
+msgid "Enter a phone number we can reach you on."
+msgstr "Indiquez un numéro où vous joindre."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:156
+msgid "Enter a price, 0 if it's free."
+msgstr "Indiquez un prix, 0 si c'est gratuit."
+
 #: src/components/common/EmailTemplateEditor/EmailTemplatePreviewPane.tsx:58
 msgid "Enter a subject and body to see the preview"
 msgstr "Entrez un sujet et un corps pour voir l'aperçu"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:227
-msgid "Enter a ticket price, or choose \"Free\"."
-msgstr "Indiquez le prix du billet, ou choisissez « Gratuit »."
+#~ msgid "Enter a ticket price, or choose \"Free\"."
+#~ msgstr "Indiquez le prix du billet, ou choisissez « Gratuit »."
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:787
 msgid "Enter a valid e-mail or leave it empty."
@@ -5896,6 +6010,10 @@ msgstr "Saisissez un e-mail valide ou laissez le champ vide."
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:759
 #~ msgid "Enter a valid e-mail or phone number, or leave it empty."
 #~ msgstr "Saisissez un e-mail ou un numéro de téléphone valide, ou laissez vide."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:165
+msgid "Enter a valid email address."
+msgstr "Indiquez une adresse e-mail valide."
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:790
 msgid "Enter a valid phone number or leave it empty."
@@ -6034,8 +6152,8 @@ msgid "Entries will appear here when customers join the waitlist for sold out pr
 msgstr "Les inscriptions apparaîtront ici lorsque les clients rejoindront la liste d'attente pour les produits épuisés."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:424
-msgid "Entry"
-msgstr "Entrée"
+#~ msgid "Entry"
+#~ msgstr "Entrée"
 
 #: src/pages/digit/ScannerDevicePage.tsx:46
 msgid "Entry confirmed"
@@ -6241,7 +6359,6 @@ msgstr "Plateforme de gestion d'événements"
 msgid "Event management software"
 msgstr "Logiciel de gestion d'événements"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:345
 #: src/components/routes/welcome/index.tsx:356
 msgid "Event name"
 msgstr "Nom de l'événement"
@@ -6952,8 +7069,8 @@ msgid "Files are kept as they are, never recompressed. Instagram only accepts JP
 msgstr "Les fichiers sont gardés tels quels, jamais recompressés. Instagram n'accepte que les photos JPEG. Vidéos : verticales HD 1080x1920, H.264 et AAC."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:330
-msgid "Fill in the essentials. You can complete the rest later."
-msgstr "Remplissez l'essentiel. Le reste pourra être complété plus tard."
+#~ msgid "Fill in the essentials. You can complete the rest later."
+#~ msgstr "Remplissez l'essentiel. Le reste pourra être complété plus tard."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:567
 #: src/components/routes/product-widget/CollectInformation/index.tsx:587
@@ -7175,6 +7292,10 @@ msgstr "Pour qui ?"
 msgid "Forgot password?"
 msgstr "Mot de passe oublié?"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:79
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:441
 msgid "Form"
 msgstr "Formulaire"
@@ -7202,7 +7323,7 @@ msgstr "Format"
 #: src/components/organizerTemplates/Tour/index.tsx:230
 #: src/components/routes/kiosk/Orders/index.tsx:289
 #: src/components/routes/kiosk/Orders/index.tsx:330
-#: src/components/routes/organizer/EventAssistant/index.tsx:433
+#: src/components/routes/organizer/EventAssistant/draft.ts:231
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2105
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:69
 msgid "Free"
@@ -7216,6 +7337,11 @@ msgstr "Gratuite"
 #: src/components/modals/CreateAttendeeModal/index.tsx:151
 msgid "Free (no payment)"
 msgstr "Gratuit (sans paiement)"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:657
+#: src/components/routes/organizer/EventAssistant/publish.ts:102
+msgid "Free entry"
+msgstr "Entrée gratuite"
 
 #: src/components/routes/landing/index.tsx:160
 msgid "Free or paid tickets: your sales revenue is paid to you every Monday"
@@ -7272,7 +7398,7 @@ msgstr "à partir de"
 msgid "From {0}"
 msgstr "À partir du {0}"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:78
+#: src/components/routes/organizer/EventAssistant/draft.ts:226
 msgid "From {0} at {1} to {2} at {3}"
 msgstr "Du {0} à {1} au {2} à {3}"
 
@@ -7431,7 +7557,7 @@ msgstr "GitHub"
 msgid "Give them: {0}. The card starts again from zero."
 msgstr "À remettre : {0}. La carte repart de zéro."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:555
+#: src/components/routes/organizer/EventAssistant/index.tsx:514
 msgid "Go back to my text"
 msgstr "Revenir à mon texte"
 
@@ -7858,13 +7984,21 @@ msgstr "J'accepte de recevoir des SMS sur ma carte et les offres. Répondez STOP
 msgid "I agree to the <0>terms and conditions</0>"
 msgstr "J'accepte les <0>termes et conditions</0>"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:713
+msgid "I already have an account"
+msgstr "J'ai déjà un compte"
+
 #: src/components/modals/SendMessageModal/index.tsx:464
 msgid "I confirm this is a transactional message related to this event"
 msgstr "Je confirme qu'il s'agit d'un message transactionnel lié à cet événement"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:316
-msgid "I don't have a poster yet"
-msgstr "Je n'ai pas encore d'affiche"
+#~ msgid "I don't have a poster yet"
+#~ msgstr "Je n'ai pas encore d'affiche"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:344
+msgid "I have a poster"
+msgstr "J'ai un visuel"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2456
 msgid "I have an invitation code"
@@ -7885,6 +8019,10 @@ msgstr "Je vous préviens par SMS dès qu'une place se libère."
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2208
 #~ msgid "I would like to receive news and offers from the organizer"
 #~ msgstr "Je souhaite recevoir les actualités et offres de l'organisateur"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:357
+msgid "I'll fill it in myself"
+msgstr "Je remplis moi-même"
 
 #: src/components/common/LiveChatWindow/index.tsx:825
 msgid "I'm booking my place"
@@ -8029,7 +8167,7 @@ msgstr "Avis important"
 msgid "Important: Changing your email address will update the link to access this order. You will be redirected to the new order link after saving."
 msgstr "Important : La modification de votre adresse e-mail mettra à jour le lien d'accès à cette commande. Vous serez redirigé vers le nouveau lien de commande après l'enregistrement."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:563
+#: src/components/routes/organizer/EventAssistant/index.tsx:520
 msgid "Improve with AI"
 msgstr "Améliorer avec l'IA"
 
@@ -8407,8 +8545,8 @@ msgid "Irish VAT at 23% will be applied to platform fees (domestic supply)."
 msgstr "La TVA irlandaise à 23 % sera appliquée aux frais de plateforme (fourniture nationale)."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:325
-msgid "Is everything right?"
-msgstr "Tout est correct ?"
+#~ msgid "Is everything right?"
+#~ msgstr "Tout est correct ?"
 
 #: src/components/organizerTemplates/Poster/faq.ts:9
 msgid "Is payment secure?"
@@ -8419,8 +8557,8 @@ msgid "Is this account VAT registered in the EU?"
 msgstr "Ce compte est-il enregistré à la TVA dans l'UE ?"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:583
-msgid "It stays a draft until you publish it."
-msgstr "Il reste en brouillon tant que vous ne le publiez pas."
+#~ msgid "It stays a draft until you publish it."
+#~ msgstr "Il reste en brouillon tant que vous ne le publiez pas."
 
 #: src/components/routes/organizer/Publications/index.tsx:73
 msgid "It will be published as soon as your Facebook page is connected."
@@ -8438,9 +8576,13 @@ msgstr "Elle sera publiée le {0}."
 msgid "It will be published within a minute."
 msgstr "Elle sera publiée dans la minute."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:370
+msgid "It will be the cover of your event."
+msgstr "Il servira de couverture à votre événement."
+
 #: src/components/routes/organizer/EventAssistant/index.tsx:513
-msgid "It's right, continue"
-msgstr "C'est correct, continuer"
+#~ msgid "It's right, continue"
+#~ msgstr "C'est correct, continuer"
 
 #: src/utilites/localeNames.ts:18
 msgid "Italian"
@@ -8511,8 +8653,8 @@ msgid "JPG photo (PNG for Facebook only), up to 8 MB"
 msgstr "Photo JPG (PNG pour Facebook seulement), 8 Mo maximum"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:304
-msgid "JPG, PNG, WebP or HEIC, up to 8 MB"
-msgstr "JPG, PNG, WebP ou HEIC, jusqu'à 8 Mo"
+#~ msgid "JPG, PNG, WebP or HEIC, up to 8 MB"
+#~ msgstr "JPG, PNG, WebP ou HEIC, jusqu'à 8 Mo"
 
 #: src/components/routes/account/ManageAccount/sections/PaymentSettings/index.tsx:120
 msgid "Just click the button below to reconnect your Stripe account."
@@ -8791,8 +8933,8 @@ msgid "Leave blank to use the default word \"Invoice\""
 msgstr "Laisser vide pour utiliser le mot par défaut \"Facture\""
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:484
-msgid "Leave empty for no limit, put 0 if you don't sell that way."
-msgstr "Laissez vide pour ne pas limiter, mettez 0 si vous ne vendez pas de cette façon."
+#~ msgid "Leave empty for no limit, put 0 if you don't sell that way."
+#~ msgstr "Laissez vide pour ne pas limiter, mettez 0 si vous ne vendez pas de cette façon."
 
 #: src/components/routes/organizer/Loyalty/LoyaltyProgramForm.tsx:126
 msgid "Leave empty to let the iPhone decide"
@@ -9155,6 +9297,10 @@ msgstr "Major"
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:170
 msgid "Make billing address mandatory during checkout"
 msgstr "Rendre l'adresse de facturation obligatoire lors du paiement"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:500
+msgid "Make people want to come in a few lines. (Optional)"
+msgstr "Donnez envie en quelques lignes. (Optionnel)"
 
 #: src/components/forms/QuestionForm/index.tsx:226
 msgid "Make this question mandatory"
@@ -9680,6 +9826,10 @@ msgstr "Le nom doit comporter moins de 255 caractères"
 #: src/components/common/Editor/Controls/InsertLiquidVariableControl.tsx:69
 msgid "Name of the event"
 msgstr "Nom de l'événement"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:597
+msgid "Name of the organization"
+msgstr "Nom de l'organisation"
 
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:232
 msgid "Name of the reminder"
@@ -10208,6 +10358,10 @@ msgstr "Aucun événement populaire au cours des 14 derniers jours"
 msgid "No post yet."
 msgstr "Aucune publication pour l'instant."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:408
+msgid "No poster, I'll fill it in"
+msgstr "Pas de visuel, je remplis"
+
 #: src/components/routes/kiosk/Settings/index.tsx:87
 msgid "No printing"
 msgstr "Pas d'impression"
@@ -10501,6 +10655,12 @@ msgstr "Non publiée : la page apparaît dès qu'elle a du contenu et qu'elle es
 msgid "Not sent (phone offline)"
 msgstr "Non envoyé (téléphone hors ligne)"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:646
+#: src/components/routes/organizer/EventAssistant/index.tsx:648
+#: src/components/routes/organizer/EventAssistant/index.tsx:651
+msgid "Not set"
+msgstr "Non renseigné"
+
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:189
 msgid "not yet"
 msgstr "pas encore"
@@ -10741,6 +10901,10 @@ msgstr "Une réponse par participant"
 msgid "One answer per order"
 msgstr "Une réponse par commande"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:431
+msgid "One event will be created per date, each with its own venue."
+msgstr "Un événement sera créé par date, chacun avec son lieu."
+
 #: src/components/forms/ProductForm/index.tsx:503
 msgid "One per order: the quantity is the minimum per order (1 if empty), whatever the number of tickets."
 msgstr "Un par commande : la quantité est le minimum par commande (1 si vide), quel que soit le nombre de billets."
@@ -10838,8 +11002,8 @@ msgid "Online Event Details"
 msgstr "Détails de l'événement en ligne"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:470
-msgid "Online presales"
-msgstr "Nombre de préventes en ligne"
+#~ msgid "Online presales"
+#~ msgstr "Nombre de préventes en ligne"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:58
 msgid "Online sales"
@@ -11396,7 +11560,6 @@ msgid "Organization Name"
 msgstr "Nom de l'organisation"
 
 #: src/components/common/EventImmersiveFooter/index.tsx:30
-#: src/components/routes/organizer/EventAssistant/index.tsx:488
 msgid "Organized by"
 msgstr "Organisé par"
 
@@ -11409,6 +11572,8 @@ msgstr "Organisé par"
 #: src/components/routes/admin/Dashboard/index.tsx:306
 #: src/components/routes/admin/Dashboard/index.tsx:352
 #: src/components/routes/events/Dashboard/index.tsx:193
+#: src/components/routes/organizer/EventAssistant/index.tsx:664
+#: src/components/routes/organizer/EventAssistant/index.tsx:667
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:398
 msgid "Organizer"
 msgstr "Organisateur"
@@ -11626,8 +11791,8 @@ msgid "Paid"
 msgstr "Payée"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:433
-msgid "Paid"
-msgstr "Payant"
+#~ msgid "Paid"
+#~ msgstr "Payant"
 
 #: src/components/routes/admin/Attribution/index.tsx:51
 msgid "Paid Accounts"
@@ -11640,6 +11805,10 @@ msgstr "Événement payant : l'acheteur choisit ses billets et saisit ses coordo
 #: src/components/forms/ProductForm/index.tsx:167
 msgid "Paid Product"
 msgstr "Produit payant"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:687
+msgid "Paid tickets go on sale as soon as your Stripe account is connected."
+msgstr "Les billets payants seront en vente dès que votre compte Stripe sera connecté."
 
 #: src/components/layouts/AuthLayout/index.tsx:26
 msgid "Paid, free, tiered pricing, and donation-based tickets"
@@ -11734,9 +11903,14 @@ msgstr "Répercuter sur l'acheteur"
 #: src/components/routes/auth/Login/index.tsx:98
 #: src/components/routes/auth/Register/index.tsx:112
 #: src/components/routes/kiosk/Login/index.tsx:81
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:60
 #: src/components/routes/profile/ManageProfile/index.tsx:119
 msgid "Password"
 msgstr "Mot de passe"
+
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:60
+msgid "Password (account creation)"
+msgstr "Mot de passe (création de compte)"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:31
 msgid "Password must be a minimum  of 8 characters"
@@ -12049,6 +12223,7 @@ msgstr "Bracelets QR code personnalisés à vos couleurs et à votre logo"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:46
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:60
 #: src/components/routes/organizer/Contacts/index.tsx:112
+#: src/components/routes/organizer/EventAssistant/index.tsx:604
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:97
 #: src/components/routes/organizer/Sms/SubscriptionList.tsx:97
 #: src/components/routes/viewer/Event.tsx:92
@@ -12106,8 +12281,8 @@ msgid "Photos (2 to 10)"
 msgstr "Photos (2 à 10)"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:457
-msgid "Physical presales"
-msgstr "Nombre de préventes physiques"
+#~ msgid "Physical presales"
+#~ msgstr "Nombre de préventes physiques"
 
 #: src/components/routes/organizer/Publications/PostCard.tsx:43
 msgid "PICHA"
@@ -12131,8 +12306,8 @@ msgid "Place this in the <head> of your website."
 msgstr "Placez ceci dans le <head> de votre site web."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:230
-msgid "Plan at least one presale, online or physical."
-msgstr "Prévoyez au moins une prévente, en ligne ou physique."
+#~ msgid "Plan at least one presale, online or physical."
+#~ msgstr "Prévoyez au moins une prévente, en ligne ou physique."
 
 #: src/components/routes/organizer/Publications/feedView.ts:101
 msgid "Planned for {0}"
@@ -12375,6 +12550,10 @@ msgstr "Veuillez patienter pendant que nous préparons l'exportation de vos comm
 msgid "PNG or JPG, at least 100 x 40. Each logo is shown on a white tile."
 msgstr "PNG ou JPG, au moins 100 x 40. Chaque logo est posé sur une tuile blanche."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:397
+msgid "PNG, JPG, 8 MB max"
+msgstr "PNG, JPG, 8 Mo max"
+
 #: src/components/routes/organizer/QrCodes/posterLogos.tsx:42
 msgid "Podcast"
 msgstr "Podcast"
@@ -12490,8 +12669,8 @@ msgid "Present"
 msgstr "Présents"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:522
-msgid "Present your event"
-msgstr "Présentez votre événement"
+#~ msgid "Present your event"
+#~ msgstr "Présentez votre événement"
 
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:291
 msgid "Press"
@@ -12573,13 +12752,21 @@ msgstr "Publication précédente"
 msgid "Price"
 msgstr "Prix"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:548
+msgid "Price (€)"
+msgstr "Prix (€)"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:531
+msgid "Price and quantity"
+msgstr "Prix et quantité"
+
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:87
 msgid "Price display mode"
 msgstr "Mode d'affichage des prix"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:438
-msgid "Price in €"
-msgstr "Prix en €"
+#~ msgid "Price in €"
+#~ msgstr "Prix en €"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:144
 msgid "Price not set"
@@ -12874,6 +13061,14 @@ msgstr "Publications"
 msgid "Publish"
 msgstr "Publier"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:678
+msgid "Publish my event"
+msgstr "Publier mon événement"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:678
+msgid "Publish my events"
+msgstr "Publier mes événements"
+
 #: src/components/routes/organizer/Publications/PostFormModal.tsx:237
 msgid "Publish now"
 msgstr "Publier maintenant"
@@ -12886,6 +13081,10 @@ msgstr "Publier l'événement"
 #: src/components/common/OrganizerPageActions/index.tsx:65
 msgid "Publish the page"
 msgstr "Publier la page"
+
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:47
+msgid "Publish your event"
+msgstr "Publier votre événement"
 
 #: src/components/routes/organizer/Publications/labels.ts:17
 msgid "Published"
@@ -12927,6 +13126,10 @@ msgstr "Achat"
 #: src/components/routes/my-tickets/index.tsx:94
 msgid "Purchased"
 msgstr "Acheté"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:532
+msgid "Put 0 € for a free event."
+msgstr "Mettez 0 € pour un événement gratuit."
 
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:26
 msgid "QR code"
@@ -13001,6 +13204,7 @@ msgid "Qty"
 msgstr "Qté"
 
 #: src/components/forms/ProductForm/index.tsx:500
+#: src/components/routes/organizer/EventAssistant/index.tsx:552
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:2149
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:94
 msgid "Quantity"
@@ -13117,7 +13321,7 @@ msgstr "Lire l'étude de cas"
 msgid "Read-only access"
 msgstr "Accès en lecture seule"
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:293
+#: src/components/routes/organizer/EventAssistant/index.tsx:378
 msgid "Reading your poster…"
 msgstr "L'IA lit votre affiche…"
 
@@ -13195,6 +13399,7 @@ msgstr "Destinataires"
 msgid "Recipients are available after the message is sent"
 msgstr "Les destinataires sont disponibles après l'envoi du message"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:342
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:73
 msgid "Recommended"
 msgstr "Recommandé"
@@ -13597,7 +13802,7 @@ msgstr "Supprimer le jeton d'accès ? Les achats ne seront plus envoyés à Meta
 msgid "Remove the cover video? The cover image will be shown instead."
 msgstr "Supprimer la vidéo de couverture ? L'image de couverture sera affichée à la place."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:393
+#: src/components/routes/organizer/EventAssistant/index.tsx:459
 msgid "Remove the end time"
 msgstr "Retirer l'heure de fin"
 
@@ -13615,8 +13820,8 @@ msgid "Remove the PICHA SMS API key? You will no longer be able to send SMS from
 msgstr "Supprimer la clé API PICHA SMS ? Vous ne pourrez plus envoyer de SMS depuis PICHA."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:338
-msgid "Remove the poster"
-msgstr "Retirer l'affiche"
+#~ msgid "Remove the poster"
+#~ msgstr "Retirer l'affiche"
 
 #: src/components/common/OrganizerFontManager/index.tsx:118
 msgid "Remove the Regular file? Pages that use the organizer font will show the fallback font until a new Regular file is uploaded."
@@ -13626,6 +13831,10 @@ msgstr "Supprimer le fichier Regular ? Les pages qui utilisent la police de l'or
 msgid "Remove the token"
 msgstr "Supprimer le jeton"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:442
+msgid "Remove this date"
+msgstr "Retirer cette date"
+
 #: src/components/common/OrganizerFontManager/index.tsx:119
 msgid "Remove this font file?"
 msgstr "Supprimer ce fichier de police ?"
@@ -13633,6 +13842,10 @@ msgstr "Supprimer ce fichier de police ?"
 #: src/components/routes/organizer/Loyalty/LoyaltyProgramForm.tsx:114
 msgid "Remove this place"
 msgstr "Retirer ce lieu"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:556
+msgid "Remove this rate"
+msgstr "Retirer ce tarif"
 
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:509
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:556
@@ -15268,6 +15481,10 @@ msgstr "Affiché sous le titre du chat. Par exemple : un membre de l'association
 msgid "Shows common address fields, including country"
 msgstr "Affiche les champs d'adresse courants, y compris le pays"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:72
+msgid "Sign in and publish"
+msgstr "Me connecter et publier"
+
 #: src/components/routes/admin/Dashboard/index.tsx:402
 msgid "Signed Up"
 msgstr "Inscrit"
@@ -15483,8 +15700,12 @@ msgid "Something went wrong"
 msgstr "Une erreur s'est produite"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:272
-msgid "Something went wrong and your event wasn't created. Check the details and try again."
-msgstr "Un problème est survenu et votre événement n'a pas été créé. Vérifiez les informations et réessayez."
+#~ msgid "Something went wrong and your event wasn't created. Check the details and try again."
+#~ msgstr "Un problème est survenu et votre événement n'a pas été créé. Vérifiez les informations et réessayez."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:288
+msgid "Something went wrong and your event wasn't published. Try again in a moment."
+msgstr "Un souci est survenu et votre événement n'a pas été publié. Réessayez dans un instant."
 
 #: src/components/common/TaxAndFeeList/index.tsx:39
 msgid "Something went wrong while deleting the Tax or Fee"
@@ -15622,6 +15843,14 @@ msgstr "Date et heure de début"
 msgid "Start Date & Time"
 msgstr "Date et heure de début"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:439
+msgid "Start date and time"
+msgstr "Date et heure de début"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:432
+msgid "Start date and time."
+msgstr "Date et heure de début."
+
 #: src/components/routes/welcome/index.tsx:235
 msgid "Start date is required"
 msgstr "La date de début est obligatoire"
@@ -15629,6 +15858,10 @@ msgstr "La date de début est obligatoire"
 #: src/components/routes/event/EventPages/index.tsx:257
 msgid "Start from the suggested sections"
 msgstr "Partir des sections suggérées"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:720
+msgid "Start over"
+msgstr "Recommencer"
 
 #: src/components/common/Editor/Controls/InsertLiquidVariableControl.tsx:36
 #: src/components/common/Editor/Controls/InsertLiquidVariableControl.tsx:71
@@ -15640,16 +15873,16 @@ msgid "Start with the country code, e.g. +262 639…"
 msgstr "Commencez par l'indicatif, par ex. +262 639…"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:285
-msgid "Start with your poster, it will be the cover of your event."
-msgstr "Commencez par votre affiche, elle servira de couverture à votre événement."
+#~ msgid "Start with your poster, it will be the cover of your event."
+#~ msgstr "Commencez par votre affiche, elle servira de couverture à votre événement."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:72
 msgid "Starting now, no end date"
 msgstr "Dès maintenant, sans fin"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:373
-msgid "Starts"
-msgstr "Début"
+#~ msgid "Starts"
+#~ msgstr "Début"
 
 #: src/components/common/CheckoutQuestion/index.tsx:311
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:141
@@ -16234,9 +16467,17 @@ msgstr "Parlez-nous de votre organisation. Ces informations seront affichées su
 msgid "Tell us about your project: we will get back to you with a tailored proposal."
 msgstr "Parlez-nous de votre projet : nous revenons vers vous avec une proposition sur mesure."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:222
+#: src/components/routes/organizer/EventAssistant/index.tsx:164
+msgid "Tell us the name of your organization."
+msgstr "Indiquez le nom de votre organisation."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:148
 msgid "Tell us when it starts."
 msgstr "Indiquez-nous quand ça commence."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:163
+msgid "Tell us your name."
+msgstr "Indiquez votre nom."
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:190
 msgid "Template Active"
@@ -16335,13 +16576,21 @@ msgstr "Ce code promotionnel n'est pas valide"
 msgid "The \"Contact the organizer\" buttons of your event and organizer pages open a chat that answers visitors right away, with the same data and instructions as the SMS assistant. On by default."
 msgstr "Les boutons « Contacter l'organisateur » de vos pages d'événement et d'organisateur ouvrent un chat qui répond tout de suite aux visiteurs, avec les mêmes données et consignes que l'assistant SMS. Activé par défaut."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:215
+#: src/components/routes/organizer/EventAssistant/index.tsx:246
 msgid "The AI couldn't rewrite your text this time. Try again in a moment."
 msgstr "L'IA n'a pas pu réécrire votre texte cette fois-ci. Réessayez dans un instant."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:533
-msgid "The AI is looking up your event and writing the description…"
-msgstr "L'IA se renseigne sur votre événement et rédige la description…"
+#~ msgid "The AI is looking up your event and writing the description…"
+#~ msgstr "L'IA se renseigne sur votre événement et rédige la description…"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:369
+msgid "The AI reads the poster and fills in the form. You can check or change everything afterwards."
+msgstr "L'IA va lire l'affiche et pré-remplir le formulaire. Vous pourrez tout valider ou modifier ensuite."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:507
+msgid "The AI rewrites your text into a clear description that ranks well on Google."
+msgstr "L'IA réécrit votre texte en une description claire et bien placée sur Google."
 
 #: src/components/layouts/EventDedicatedPage/index.tsx:33
 msgid "The artists"
@@ -16431,7 +16680,7 @@ msgstr "L'adresse e-mail a été modifiée. Le participant recevra un nouveau bi
 msgid "The email confirmation link is invalid."
 msgstr "Le lien de confirmation est invalide."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:224
+#: src/components/routes/organizer/EventAssistant/index.tsx:150
 msgid "The end has to come after the start."
 msgstr "La fin doit venir après le début."
 
@@ -16557,6 +16806,10 @@ msgstr "Le nombre maximum de produits pour {0} est {1}"
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:86
 msgid "The message cannot be empty"
 msgstr "Le message ne peut pas être vide"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:418
+msgid "The name people will see on the ticketing page."
+msgstr "Le nom que verront les gens sur la billetterie."
 
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:114
 msgid "The note could not be saved. Please try again."
@@ -16940,6 +17193,10 @@ msgstr "Ce code sera utilisé pour suivre les ventes. Seuls les lettres, chiffre
 msgid "This color combination may be hard to read for some users"
 msgstr "Cette combinaison de couleurs peut être difficile à lire pour certains utilisateurs"
 
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:52
+msgid "This email already has a PICHA Ticket account. Enter your password to publish. Your draft is saved."
+msgstr "Cet e-mail a déjà un compte PICHA Ticket. Entrez votre mot de passe pour publier. Votre brouillon est sauvegardé."
+
 #: src/components/common/LiveChatWindow/index.tsx:518
 #: src/components/common/LiveChatWindow/LiveChatRefundCard.tsx:91
 msgid "This email does not look valid."
@@ -16970,7 +17227,7 @@ msgstr "Ce champ est obligatoire"
 msgid "This file is too large."
 msgstr "Ce fichier est trop lourd."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:197
+#: src/components/routes/organizer/EventAssistant/index.tsx:233
 msgid "This image is over 8 MB. Try a lighter one."
 msgstr "Cette image dépasse 8 Mo. Essayez-en une plus légère."
 
@@ -17005,6 +17262,10 @@ msgstr "Ceci est le nom de votre organisateur qui sera affiché à vos utilisate
 #: src/components/modals/CreateWebhookModal/index.tsx:64
 msgid "This is the only time the signing secret will be shown. Please copy it now and store it securely."
 msgstr "C'est la seule fois que le secret de signature sera affiché. Veuillez le copier maintenant et le stocker en lieu sûr."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:571
+msgid "This is the price of the ticket alone. PICHA fees are paid by the buyer, and the peace of mind option is added above 15 €."
+msgstr "C'est le prix du billet seul. Les frais PICHA sont payés par l'acheteur, et l'option sérénité s'ajoute au-dessus de 15 €."
 
 #: src/components/routes/my-tickets/index.tsx:162
 msgid "This link is invalid or has expired."
@@ -17081,6 +17342,10 @@ msgstr "Cet organisateur est introuvable. Choisissez votre organisateur dans le 
 #: src/components/common/StatusToggle/index.tsx:83
 msgid "This organizer profile is not published yet"
 msgstr "Ce profil d'organisateur n'est pas encore publié"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:285
+msgid "This password doesn't match this email."
+msgstr "Ce mot de passe ne correspond pas à cet e-mail."
 
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:62
 msgid "This personal link is not valid. Please use the link from your latest email."
@@ -17176,6 +17441,8 @@ msgstr "billet"
 #: src/components/modals/CreateAttendeeModal/index.tsx:132
 #: src/components/routes/event/AttendeesPage/AttendeeList.tsx:120
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:22
+#: src/components/routes/organizer/EventAssistant/index.tsx:657
+#: src/components/routes/organizer/EventAssistant/publish.ts:102
 msgid "Ticket"
 msgstr "Billet"
 
@@ -17262,8 +17529,12 @@ msgid "Ticket Price"
 msgstr "Prix du billet"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:437
-msgid "Ticket price (€)"
-msgstr "Prix du billet (€)"
+#~ msgid "Ticket price (€)"
+#~ msgstr "Prix du billet (€)"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:545
+msgid "Ticket rate"
+msgstr "Tarif"
 
 #: src/components/routes/organizer/Contacts/index.tsx:125
 msgid "Ticket received"
@@ -17310,6 +17581,7 @@ msgstr "Billets"
 #: src/components/routes/event/products.tsx:65
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:97
 #: src/components/routes/my-tickets/index.tsx:84
+#: src/components/routes/organizer/EventAssistant/index.tsx:652
 msgid "Tickets"
 msgstr "Billets"
 
@@ -17441,6 +17713,7 @@ msgstr "Astuce : touchez le lien court ci-dessus pour le copier, puis collez-le 
 
 #: src/components/routes/event/EventPages/index.tsx:265
 #: src/components/routes/event/HomepageDesigner/FooterSettingsPanel.tsx:133
+#: src/components/routes/organizer/EventAssistant/index.tsx:640
 msgid "Title"
 msgstr "Titre"
 
@@ -17738,8 +18011,8 @@ msgid "Type \"delete\" to confirm"
 msgstr "Tapez \"supprimer\" pour confirmer"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:357
-msgid "Type of event"
-msgstr "Type d'événement"
+#~ msgid "Type of event"
+#~ msgstr "Type d'événement"
 
 #: src/components/common/Editor/Controls/InsertLiquidVariableControl.tsx:59
 msgid "Type of ticket"
@@ -17975,6 +18248,10 @@ msgstr "Client inconnu"
 msgid "unknown error"
 msgstr "erreur inconnue"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:658
+msgid "unlimited"
+msgstr "illimité"
+
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:438
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:463
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:464
@@ -17988,8 +18265,7 @@ msgstr "erreur inconnue"
 #: src/components/routes/event/EventDashboard/index.tsx:205
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:78
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:84
-#: src/components/routes/organizer/EventAssistant/index.tsx:458
-#: src/components/routes/organizer/EventAssistant/index.tsx:471
+#: src/components/routes/organizer/EventAssistant/index.tsx:553
 msgid "Unlimited"
 msgstr "Illimité"
 
@@ -18123,8 +18399,20 @@ msgid "Upload your own typeface, one file per weight. Accepted formats: WOFF2, W
 msgstr "Déposez votre propre police, un fichier par graisse. Formats acceptés : WOFF2, WOFF, TTF, OTF, 2 Mo maximum par fichier. Le fichier Regular est obligatoire. Vérifiez que votre licence autorise l'usage sur un site web."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:301
-msgid "Upload your poster here"
-msgstr "Déposez votre affiche ici"
+#~ msgid "Upload your poster here"
+#~ msgstr "Déposez votre affiche ici"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:348
+msgid "Upload your poster, it will be the cover of your event."
+msgstr "Ajoutez votre affiche, elle servira de couverture à votre événement."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:347
+msgid "Upload your poster, the AI fills in everything. You check it step by step."
+msgstr "Ajoutez votre affiche, l'IA pré-remplit tout. Vous validez étape par étape."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:366
+msgid "Upload your poster."
+msgstr "Ajoutez votre visuel."
 
 #: src/components/common/ImageUploadDropzone/index.tsx:155
 msgid "Uploaded preview"
@@ -18235,6 +18523,10 @@ msgstr "Utilisé dans les e-mails et sur les zones blanches de vos pages, comme 
 #: src/components/routes/organizer/Settings/Sections/ImageAssetSettings/index.tsx:101
 msgid "Used on full screen videos, coloured footers and dark pages. A white or light logo works best."
 msgstr "Utilisé sur les vidéos plein écran, les pieds de page colorés et les pages sombres. Un logo blanc ou clair convient le mieux."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:592
+msgid "Used to create your account when you publish."
+msgstr "Sert à créer votre compte lors de la publication."
 
 #: src/components/common/PromoCodeTable/index.tsx:84
 msgid "Used up"
@@ -18409,12 +18701,17 @@ msgid "VAT validation service temporarily unavailable"
 msgstr "Service de validation TVA temporairement indisponible"
 
 #: src/components/organizerTemplates/Poster/pages/HomePage.tsx:237
+#: src/components/routes/organizer/EventAssistant/index.tsx:644
 msgid "Venue"
 msgstr "Lieu"
 
 #: src/components/routes/event/EventPages/index.tsx:70
 msgid "Venue and access"
 msgstr "Lieu et accès"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:483
+msgid "Venue and town. (Optional)"
+msgstr "Lieu et ville. (Optionnel)"
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:117
 msgid "Venue Name"
@@ -18682,8 +18979,12 @@ msgid "Watch the videos"
 msgstr "Regarder les clips"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:197
-msgid "We accept JPG, PNG, WebP and HEIC images."
-msgstr "Nous acceptons les images JPG, PNG, WebP et HEIC."
+#~ msgid "We accept JPG, PNG, WebP and HEIC images."
+#~ msgstr "Nous acceptons les images JPG, PNG, WebP et HEIC."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:233
+msgid "We accept PNG and JPG images."
+msgstr "Nous acceptons les images PNG et JPG."
 
 #: src/components/routes/loyalty/index.tsx:135
 msgid "We also sent it to you by email. You can save the image in your photos."
@@ -18741,7 +19042,7 @@ msgstr "Nous n'avons pas pu trouver cette commande. Elle a peut-être été supp
 msgid "We couldn't load the data. Please try again."
 msgstr "Nous n'avons pas pu charger les données. Veuillez réessayer."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:189
+#: src/components/routes/organizer/EventAssistant/index.tsx:225
 msgid "We couldn't read your poster. It's kept as your cover: just fill in the details."
 msgstr "Nous n'avons pas pu lire votre affiche. Elle est gardée en couverture : complétez simplement les informations."
 
@@ -18749,9 +19050,13 @@ msgstr "Nous n'avons pas pu lire votre affiche. Elle est gardée en couverture :
 msgid "We couldn't reorder the categories. Please try again."
 msgstr "Nous n'avons pas pu réorganiser les catégories. Veuillez réessayer."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:286
+msgid "We couldn't sign you in. Try again."
+msgstr "La connexion n'a pas marché. Réessayez."
+
 #: src/components/routes/organizer/EventAssistant/index.tsx:329
-msgid "We filled this in from your poster. Correct anything that's off, then confirm."
-msgstr "Nous avons tout rempli à partir de votre affiche. Corrigez ce qui ne va pas, puis confirmez."
+#~ msgid "We filled this in from your poster. Correct anything that's off, then confirm."
+#~ msgstr "Nous avons tout rempli à partir de votre affiche. Corrigez ce qui ne va pas, puis confirmez."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:484
 msgid "We hit a snag loading this page. Please try again."
@@ -18783,8 +19088,8 @@ msgid "We will reply within 1 business day at {0} to schedule your demo."
 msgstr "Nous vous répondons sous 1 jour ouvré à {0} pour planifier votre démo."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:525
-msgid "We wrote this text from your poster and what we found online. Adjust it as you like."
-msgstr "Nous avons rédigé ce texte à partir de votre affiche et de ce que nous avons trouvé en ligne. Ajustez-le comme vous le souhaitez."
+#~ msgid "We wrote this text from your poster and what we found online. Adjust it as you like."
+#~ msgstr "Nous avons rédigé ce texte à partir de votre affiche et de ce que nous avons trouvé en ligne. Ajustez-le comme vous le souhaitez."
 
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 msgid "We'll notify you by email and SMS if a spot becomes available for {productDisplayName}."
@@ -19010,6 +19315,10 @@ msgstr "Ce que vous devez faire :"
 msgid "What you sell, at what price and in what quantity."
 msgstr "Ce que vous vendez, à quel prix et en quelle quantité."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:417
+msgid "What's your event called?"
+msgstr "Comment s'appelle votre événement ?"
+
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:89
 msgid "WhatsApp"
 msgstr "WhatsApp"
@@ -19126,9 +19435,21 @@ msgstr "Lorsqu'elle est activée, les nouveaux événements afficheront une case
 msgid "When enabled, no application fees will be charged on Stripe Connect transactions. Use this for countries where application fees are not supported."
 msgstr "Lorsqu'activé, aucun frais d'application ne sera facturé sur les transactions Stripe Connect. Utilisez ceci pour les pays où les frais d'application ne sont pas pris en charge."
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:428
+msgid "When is your event?"
+msgstr "Quand a lieu votre événement ?"
+
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:141
 msgid "When offline payments are enabled, users will be able to complete their orders and receive their tickets. Their tickets will clearly indicate the order is not paid, and the check-in tool will notify the check-in staff if an order requires payment."
 msgstr "Lorsque les paiements hors ligne sont activés, les utilisateurs pourront finaliser leurs commandes et recevoir leurs billets. Leurs billets indiqueront clairement que la commande n'est pas payée, et l'outil d'enregistrement informera le personnel si une commande nécessite un paiement."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:683
+msgid "When you publish, a PICHA Ticket account is created with the email you gave."
+msgstr "En publiant, un compte PICHA Ticket est créé avec l'e-mail indiqué."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:482
+msgid "Where is it happening?"
+msgstr "Où se passe votre événement ?"
 
 #: src/components/forms/ProductForm/index.tsx:302
 msgid "Where is it sold?"
@@ -19157,8 +19478,8 @@ msgid "Where will this QR code be displayed?"
 msgstr "Où ce QR code sera-t-il affiché ?"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:413
-msgid "Where?"
-msgstr "Où ?"
+#~ msgid "Where?"
+#~ msgstr "Où ?"
 
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:660
 msgid "Which campaign does it belong to?"
@@ -19171,6 +19492,10 @@ msgstr "Quels billets doivent être associés à cette liste de pointage ?"
 #: src/components/routes/organizer/Settings/Sections/MetaConversionsApiSettings/index.tsx:155
 msgid "While it is set, events only appear in the Test events tab and are not used by your campaigns. Remove it once your tests are done."
 msgstr "Tant qu'il est renseigné, les événements n'apparaissent que dans l'onglet de test et ne servent pas à vos campagnes. Retirez-le une fois vos tests terminés."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:579
+msgid "Who are you?"
+msgstr "Qui êtes-vous ?"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:95
 msgid "Who can take over"
@@ -19355,6 +19680,10 @@ msgstr "vous"
 #: src/components/routes/organizer/Sms/ConversationList.tsx:111
 msgid "You"
 msgstr "Vous"
+
+#: src/components/routes/organizer/EventAssistant/PublishModal.tsx:47
+msgid "You already have an account"
+msgstr "Vous avez déjà un compte"
 
 #: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
 msgid "You already scanned this ticket"
@@ -19563,6 +19892,14 @@ msgstr "Vous êtes sur la liste d'attente !"
 msgid "You've been offered a spot!"
 msgstr "Une place vous a été proposée !"
 
+#: src/components/routes/organizer/EventAssistant/index.tsx:602
+msgid "you@example.com"
+msgstr "vous@exemple.com"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:273
+msgid "Your {created} events are created."
+msgstr "Vos {created} événements sont créés."
+
 #: src/components/modals/SendMessageModal/index.tsx:278
 msgid "Your account has messaging limits. To increase your limits, contact us at"
 msgstr "Votre compte a des limites de messagerie. Pour augmenter vos limites, contactez-nous à"
@@ -19646,16 +19983,28 @@ msgid "Your email request change to <0>{0}</0> is pending. Please check your ema
 msgstr "Votre demande de modification par e-mail en <0>{0}</0> est en attente. S'il vous plaît vérifier votre e-mail pour confirmer"
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:325
-msgid "Your event"
-msgstr "Votre événement"
+#~ msgid "Your event"
+#~ msgstr "Votre événement"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:682
+msgid "Your event goes online right away."
+msgstr "Votre événement sera en ligne tout de suite."
 
 #: src/components/routes/organizer/EventAssistant/index.tsx:268
-msgid "Your event is created, but we couldn't add the poster. You can add it from the event settings."
-msgstr "Votre événement est créé, mais nous n'avons pas pu ajouter l'affiche. Vous pouvez l'ajouter depuis les paramètres de l'événement."
+#~ msgid "Your event is created, but we couldn't add the poster. You can add it from the event settings."
+#~ msgstr "Votre événement est créé, mais nous n'avons pas pu ajouter l'affiche. Vous pouvez l'ajouter depuis les paramètres de l'événement."
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:273
+msgid "Your event is created."
+msgstr "Votre événement est créé."
 
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:48
 msgid "Your event is live!"
 msgstr "Votre événement est en ligne !"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:270
+msgid "Your event is online, but we couldn't add the poster. You can add it from the event settings."
+msgstr "Votre événement est en ligne, mais l'affiche n'a pas pu être ajoutée. Vous pouvez l'ajouter depuis les réglages de l'événement."
 
 #: src/components/routes/event/GettingStarted/index.tsx:147
 msgid "Your event is online!"
@@ -19669,7 +20018,7 @@ msgstr "Votre événement est en ligne. Vous pouvez continuer à l'améliorer à
 msgid "Your event is visible to the public and tickets are on sale."
 msgstr "Votre événement est visible du public et les billets sont en vente."
 
-#: src/components/routes/organizer/EventAssistant/index.tsx:221
+#: src/components/routes/organizer/EventAssistant/index.tsx:144
 msgid "Your event needs a name."
 msgstr "Votre événement a besoin d'un nom."
 
@@ -19721,6 +20070,10 @@ msgstr "Vos messages reçoivent une réponse de l'assistant automatique de l'org
 #: src/components/routes/event/messages.tsx:274
 msgid "Your messages will appear here"
 msgstr "Vos messages apparaîtront ici"
+
+#: src/components/routes/organizer/EventAssistant/index.tsx:594
+msgid "Your name"
+msgstr "Votre nom"
 
 #: src/components/common/ContactOrganizerModal/ContactOrganizerForm.tsx:64
 msgid "Your Name"

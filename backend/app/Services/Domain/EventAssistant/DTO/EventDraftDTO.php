@@ -22,5 +22,9 @@ class EventDraftDTO extends BaseDataObject
         public readonly ?int $quantity = null,
         /** Everything else written on the poster (artists, programme, organisers), used to research the description */
         public readonly ?string $facts = null,
+        /** @var array<int, array{start_date: string, end_date: ?string, venue: ?string, tickets: array<int, array{title: string, price: float}>}> One entry per date of a tour poster, each with its own prices */
+        public readonly array $occurrences = [],
+        /** @var array<int, array{title: string, price: float}> Every price written on the poster (presale, door, VIP) */
+        public readonly array $tickets = [],
     ) {}
 }

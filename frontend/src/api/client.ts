@@ -42,6 +42,7 @@ const ALLOWED_UNAUTHENTICATED_PATHS = [
     '/contact',
     '/evenements',
     '/fidelite',
+    '/creer-evenement',
     ...SOLUTION_SLUGS.map((slug) => `/${slug}`),
 ];
 

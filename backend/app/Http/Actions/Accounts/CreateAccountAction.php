@@ -26,11 +26,9 @@ class CreateAccountAction extends BaseAuthAction
 {
     public function __construct(
         private readonly CreateAccountHandler $createAccountHandler,
-        private readonly LoginHandler         $loginHandler,
-        private readonly LocaleService        $localeService,
-    )
-    {
-    }
+        private readonly LoginHandler $loginHandler,
+        private readonly LocaleService $localeService,
+    ) {}
 
     /**
      * @throws Throwable
@@ -65,6 +63,7 @@ class CreateAccountAction extends BaseAuthAction
         } catch (EmailAlreadyExists $e) {
             throw ValidationException::withMessages([
                 'email' => $e->getMessage(),
+                'email_already_registered' => $e->getMessage(),
             ]);
         } catch (DecryptException $e) {
             throw ValidationException::withMessages([

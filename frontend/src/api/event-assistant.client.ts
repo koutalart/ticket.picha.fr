@@ -11,6 +11,14 @@ export interface EventDraft {
     category: string | null;
     quantity: number | null;
     facts: string | null;
+    occurrences: { start_date: string, end_date: string | null, venue: string | null, tickets: { title: string, price: number }[] }[];
+    tickets: { title: string, price: number }[];
+}
+
+export interface AssistantTicket {
+    title: string;
+    price: number;
+    quantity?: number | null;
 }
 
 export interface ResearchDescriptionRequest {
@@ -29,14 +37,16 @@ export interface CreateEventFromAssistantRequest {
     end_date?: string | null;
     venue?: string | null;
     description?: string | null;
-    price: number;
+    price?: number;
     online_quantity?: number | null;
     box_office_quantity?: number | null;
+    tickets?: AssistantTicket[];
+    publish?: boolean;
 }
 
 export const eventAssistantClient = {
     status: async () => {
-        const response = await api.get<GenericDataResponse<{ ai_enabled: boolean }>>('events/assistant');
+        const response = await api.get<GenericDataResponse<{ ai_enabled: boolean }>>('public/event-assistant');
         return response.data;
     },
     readPoster: async (poster: File, timezone?: string) => {
@@ -46,13 +56,13 @@ export const eventAssistantClient = {
             formData.append('timezone', timezone);
         }
         // The api client defaults to JSON, which would turn the file into "{}": keep multipart here.
-        const response = await api.post<GenericDataResponse<EventDraft>>('events/assistant/poster', formData, {
+        const response = await api.post<GenericDataResponse<EventDraft>>('public/event-assistant/poster', formData, {
             headers: {'Content-Type': 'multipart/form-data'},
         });
         return response.data;
     },
     improveDescription: async (payload: { description: string, title?: string, venue?: string }) => {
-        const response = await api.post<GenericDataResponse<{ description: string }>>('events/assistant/description', payload);
+        const response = await api.post<GenericDataResponse<{ description: string }>>('public/event-assistant/description', payload);
         return response.data;
     },
     researchDescription: async (payload: ResearchDescriptionRequest) => {

@@ -20,7 +20,12 @@ class CreateEventFromAssistantRequest extends BaseRequest
             'end_date' => ['nullable', 'date', 'after:start_date'],
             'venue' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
-            'price' => ['required', 'numeric', 'min:0', 'max:100000'],
+            'price' => ['required_without:tickets', 'numeric', 'min:0', 'max:100000'],
+            'tickets' => ['nullable', 'array', 'min:1', 'max:10'],
+            'tickets.*.title' => ['required', 'string', 'max:100'],
+            'tickets.*.price' => ['required', 'numeric', 'min:0', 'max:100000'],
+            'tickets.*.quantity' => ['nullable', 'integer', 'min:1', 'max:1000000'],
+            'publish' => ['nullable', 'boolean'],
             'online_quantity' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'box_office_quantity' => ['nullable', 'integer', 'min:0', 'max:1000000'],
         ];

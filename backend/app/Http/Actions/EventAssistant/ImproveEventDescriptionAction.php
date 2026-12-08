@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace HiEvents\Http\Actions\EventAssistant;
 
-use HiEvents\DomainObjects\Enums\Role;
 use HiEvents\Exceptions\EventAssistantFailedException;
 use HiEvents\Exceptions\EventAssistantUnavailableException;
 use HiEvents\Http\Actions\BaseAction;
@@ -21,8 +20,6 @@ class ImproveEventDescriptionAction extends BaseAction
 
     public function __invoke(ImproveEventDescriptionRequest $request): JsonResponse
     {
-        $this->minimumAllowedRole(Role::ORGANIZER);
-
         try {
             $description = $this->eventAssistantService->improveDescription(
                 $request->validated('description'),

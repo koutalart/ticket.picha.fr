@@ -138,6 +138,14 @@ export const router: RouteObject[] = [
         ]
     },
     {
+        path: "/creer-evenement",
+        errorElement: <ErrorPage />,
+        async lazy() {
+            const EventAssistant = await import("./components/routes/organizer/EventAssistant");
+            return { Component: EventAssistant.default };
+        },
+    },
+    {
         path: "welcome",
         async lazy() {
             const WelcomeLayout = await import("./components/layouts/WelcomeLayout");
