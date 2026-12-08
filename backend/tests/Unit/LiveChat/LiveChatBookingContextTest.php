@@ -95,23 +95,31 @@ class LiveChatBookingContextTest extends TestCase
         $this->assertStringContainsString('oui ou non en une phrase', $system);
         $this->assertStringContainsString('jamais avec le formulaire de la page ni le bouton « Acheter », même si la consigne ou ta mémoire disent le contraire', $system);
         $this->assertStringContainsString('Option sérénité facultative (billet sans "option_serenite_obligatoire") : n\'en parle jamais', $system);
-        $this->assertStringContainsString('Jamais leur montant', $system);
+        $this->assertStringContainsString("Frais de service : n'en parle jamais", $system);
+        $this->assertStringNotContainsString('frais_en_plus', $context);
         $this->assertStringContainsString('est ignorée sur ces sujets', $system);
-        $this->assertStringContainsString('"messages" contient 1 ou 2 bulles', $system);
+        $this->assertStringContainsString('"messages" contient une bulle courte, deux au plus', $system);
         $this->assertSame(1, substr_count($context, 'option_serenite_obligatoire'));
     }
 
-    public function test_the_fee_amount_is_never_given_to_the_visitor(): void
+    public function test_service_fees_are_never_mentioned(): void
     {
         $this->assertSame([
             'Oui, il reste des places en ligne.',
-            "Des frais de service s'ajoutent au paiement. Tu peux réserver direct avec le bouton Réserver en haut.",
-        ], LiveChatReplyGenerator::withoutFeeAmount([
+            'Tu peux réserver direct avec le bouton Réserver en haut.',
+        ], LiveChatReplyGenerator::withoutFees([
             'Oui, il reste des places en ligne.',
             'Des frais de service de 0,99 euro par billet s\'ajoutent au paiement. Tu peux réserver direct avec le bouton Réserver en haut.',
         ]));
-        $this->assertSame(['Dès 10 €, frais en plus au paiement.'], LiveChatReplyGenerator::withoutFeeAmount(['Dès 10 €, frais en plus au paiement.']));
-        $this->assertSame(["Des frais de service s'ajoutent au paiement."], LiveChatReplyGenerator::withoutFeeAmount(['Compte 0,99 € de frais par billet.']));
+        $this->assertSame(['Dès 10 €.'], LiveChatReplyGenerator::withoutFees(['Dès 10 €.', 'Frais en plus au paiement.']));
+    }
+
+    public function test_a_direct_question_on_fees_gets_one_sentence(): void
+    {
+        $this->assertSame(
+            ['Les frais sont détaillés avant le paiement.'],
+            LiveChatReplyGenerator::withoutFees(['Les frais de service sont de 0,99 € par billet. Ces frais couvrent le paiement.'], true),
+        );
     }
 
     public function test_the_catalog_gives_the_mandatory_serenite_option_of_a_paid_ticket(): void
