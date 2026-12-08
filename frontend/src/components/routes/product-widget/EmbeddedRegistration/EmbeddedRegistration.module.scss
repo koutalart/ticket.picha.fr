@@ -1698,10 +1698,28 @@ textarea.fieldInput {
 }
 
 .line[data-highlighted] {
+  position: relative;
   margin: 6px -12px;
-  padding: 14px 12px;
-  border: 2px solid var(--event-primary-color);
+  padding: 14px 12px 14px 18px;
+  background: #fff;
   border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+.line[data-highlighted]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--event-primary-color);
+}
+
+.line[data-highlighted] .stepperButton:last-child:not(:disabled) {
+  background: var(--event-primary-color);
+  color: var(--event-accent-contrast);
 }
 
 .line[data-highlighted] + .line:not([data-highlighted]) {
