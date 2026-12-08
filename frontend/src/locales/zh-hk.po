@@ -102,6 +102,10 @@ msgstr "{0} | 活動與演出{where}，官方售票"
 msgid "{0} accept emails"
 msgstr "{0} 人接受電郵"
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:83
+msgid "{0} active subscriber(s)"
+msgstr "{0} 位活躍訂閱者"
+
 #: src/components/routes/event/Webhooks/index.tsx:24
 #: src/components/routes/organizer/Settings/Sections/WebhookSettings/index.tsx:24
 msgid "{0} Active Webhooks"
@@ -593,7 +597,7 @@ msgstr "取消通知已發送至"
 msgid "A computer on the venue network runs the PICHA print relay. It picks up the tickets printed from this station and sends them to the Zebra."
 msgstr "場地網絡中的一部電腦運行 PICHA 打印中繼。它會取得從本工作站打印的門票並發送到 Zebra 打印機。"
 
-#: src/components/routes/organizer/Sms/index.tsx:88
+#: src/components/routes/organizer/Sms/index.tsx:89
 msgid "A customer who replies STOP is automatically unsubscribed from your SMS."
 msgstr "回覆 STOP 的客戶將自動取消訂閱您的短訊。"
 
@@ -2747,7 +2751,7 @@ msgid "Campaign source (utm parameters), referring site and landing page, kept 9
 msgstr "推廣來源（utm 參數）、來源網站及登陸頁，在本網站保存 90 日，用於按渠道統計瀏覽及銷售。毋須同意，你可以提出反對。"
 
 #: src/components/routes/organizer/QrCodes/index.tsx:230
-#: src/components/routes/organizer/Sms/index.tsx:116
+#: src/components/routes/organizer/Sms/index.tsx:117
 msgid "Campaigns"
 msgstr "推廣活動"
 
@@ -3812,7 +3816,7 @@ msgstr "連接 Facebook 專頁"
 msgid "Connect Documentation"
 msgstr "連接文檔"
 
-#: src/components/routes/organizer/Sms/index.tsx:96
+#: src/components/routes/organizer/Sms/index.tsx:97
 msgid "Connect PICHA SMS in Settings"
 msgstr "在設定中連接 PICHA SMS"
 
@@ -3911,6 +3915,7 @@ msgid "Connection Details"
 msgstr "連接詳情"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:110
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:99
 msgid "Consent date"
 msgstr ""
 
@@ -4070,7 +4075,7 @@ msgstr "控制此活動的平台費用如何處理"
 msgid "Conversation"
 msgstr "對話"
 
-#: src/components/routes/organizer/Sms/index.tsx:114
+#: src/components/routes/organizer/Sms/index.tsx:115
 msgid "Conversations"
 msgstr "對話"
 
@@ -4597,7 +4602,7 @@ msgstr "自定義範本"
 msgid "Customer"
 msgstr "客户"
 
-#: src/components/routes/organizer/Sms/index.tsx:185
+#: src/components/routes/organizer/Sms/index.tsx:191
 msgid "Customer file"
 msgstr "客戶檔案"
 
@@ -6502,6 +6507,7 @@ msgid "Export"
 msgstr "出口"
 
 #: src/components/routes/organizer/Contacts/index.tsx:312
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:77
 msgid "Export (CSV)"
 msgstr "匯出 (CSV)"
 
@@ -7024,6 +7030,7 @@ msgstr "第一張發票號碼"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:41
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:56
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:174
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:96
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:207
 #: src/components/routes/product-widget/CollectInformation/index.tsx:534
 #: src/components/routes/product-widget/CollectInformation/index.tsx:756
@@ -8571,7 +8578,7 @@ msgstr "已啟用關鍵字"
 msgid "Keyword removed"
 msgstr "已移除關鍵字"
 
-#: src/components/routes/organizer/Sms/index.tsx:118
+#: src/components/routes/organizer/Sms/index.tsx:120
 msgid "Keywords"
 msgstr "關鍵字"
 
@@ -9798,7 +9805,7 @@ msgstr "已產生新的簽署金鑰"
 msgid "New Signups"
 msgstr "新註冊"
 
-#: src/components/routes/organizer/Sms/index.tsx:105
+#: src/components/routes/organizer/Sms/index.tsx:106
 msgid "New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "新短訊不會出現在這裡，您的回覆亦不會發出。請檢查手機是否開機、已連接互聯網，以及 PICHA SMS 應用程式正在運行。"
 
@@ -10337,10 +10344,12 @@ msgid "No SMS campaign yet. The statistics of your SMS campaigns (delivery, clic
 msgstr "暫無短訊活動。您的短訊活動統計（送達、點擊和門票銷售）將顯示在這裡。"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber matches your search."
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber yet."
 msgstr ""
 
@@ -11938,6 +11947,10 @@ msgstr "同意接收您的資訊的人，來自活動頁面的頁尾或在報名
 msgid "People who clicked"
 msgstr "點擊人數"
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:54
+msgid "People who signed up to your SMS list from your website. A person who replies STOP is unsubscribed automatically. The export only contains the active subscribers."
+msgstr "透過您的網站訂閱短訊列表的人。回覆 STOP 的人會自動取消訂閱。匯出只包含活躍訂閱者。"
+
 #: src/components/common/QuestionsTable/index.tsx:338
 msgid "Per Attendee"
 msgstr "每位參與者"
@@ -12036,6 +12049,7 @@ msgstr "印有您品牌色彩和標誌的個人化二維碼手帶"
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:60
 #: src/components/routes/organizer/Contacts/index.tsx:112
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:97
 #: src/components/routes/viewer/Event.tsx:92
 msgid "Phone"
 msgstr "電話"
@@ -13510,7 +13524,7 @@ msgstr "已提醒"
 msgid "Reminder updated"
 msgstr "提醒已更新"
 
-#: src/components/routes/organizer/Sms/index.tsx:115
+#: src/components/routes/organizer/Sms/index.tsx:116
 msgid "Reminders"
 msgstr "提醒"
 
@@ -13680,6 +13694,7 @@ msgid "Replaces ticket.picha.fr and the PICHA logo with the organizer custom dom
 msgstr "以主辦方的自訂網域及電郵標誌取代 ticket.picha.fr 及 PICHA 標誌。如主辦方沒有自訂網域則無效。"
 
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:111
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
 msgid "Replied STOP"
 msgstr "已回覆 STOP"
 
@@ -14353,6 +14368,11 @@ msgstr "按活動名稱搜索..."
 #: src/components/routes/admin/Events/index.tsx:80
 msgid "Search by event title or organizer..."
 msgstr "按活動標題或主辦方搜索..."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:65
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:66
+msgid "Search by first name, phone or source"
+msgstr "按名字、電話或來源搜尋"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:142
 msgid "Search by job name or exception..."
@@ -15320,7 +15340,7 @@ msgstr "短訊活動"
 msgid "SMS history"
 msgstr "短訊歷史記錄"
 
-#: src/components/routes/organizer/Sms/index.tsx:94
+#: src/components/routes/organizer/Sms/index.tsx:95
 msgid "SMS is not connected yet."
 msgstr "短訊尚未連接。"
 
@@ -15332,7 +15352,11 @@ msgstr "短訊關鍵字"
 msgid "SMS keywords"
 msgstr "短訊關鍵字"
 
-#: src/components/routes/organizer/Sms/index.tsx:86
+#: src/components/routes/organizer/Sms/index.tsx:118
+msgid "SMS list"
+msgstr "短訊列表"
+
+#: src/components/routes/organizer/Sms/index.tsx:87
 msgid "SMS messages"
 msgstr "短訊訊息"
 
@@ -15511,6 +15535,7 @@ msgstr "對不起，此優惠代碼不可用"
 #: src/components/routes/organizer/Contacts/index.tsx:120
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:109
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:98
 msgid "Source"
 msgstr "來源"
 
@@ -15669,6 +15694,7 @@ msgstr "統計數據基於帳戶創建日期"
 #: src/components/routes/event/OrdersPage/OrderList.tsx:156
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:62
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:100
 #: src/components/routes/refund-approval/index.tsx:94
 #: src/components/routes/viewer/Event.tsx:93
 msgid "Status"
@@ -15782,11 +15808,16 @@ msgstr "主題："
 msgid "Subscribe"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:22
+msgid "Subscribed"
+msgstr "已訂閱"
+
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:57
 msgid "Subscriber unsubscribed"
 msgstr "訂閱者已退訂"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:45
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:43
 msgid "Subscribers exported"
 msgstr ""
 
@@ -16156,7 +16187,7 @@ msgstr "稅項、費用、可見性、銷售期間、產品重點和訂單限制
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:288
 #: src/components/routes/organizer/Sms/ConversationList.tsx:121
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:140
-#: src/components/routes/organizer/Sms/index.tsx:119
+#: src/components/routes/organizer/Sms/index.tsx:121
 msgid "Team"
 msgstr ""
 
@@ -16599,7 +16630,7 @@ msgstr ""
 msgid "The personal link lets the attendee find their registration again. When there is none for an attendee, the link and its label are left out of the message."
 msgstr "個人連結讓參加者可以重新找到自己的報名。參加者沒有個人連結時，連結及其說明文字會從訊息中移除。"
 
-#: src/components/routes/organizer/Sms/index.tsx:104
+#: src/components/routes/organizer/Sms/index.tsx:105
 msgid "The phone went offline {0}. New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "手機已於{0}離線。新短訊不會出現在這裡，您的回覆亦不會發出。請檢查手機是否開機、已連接互聯網，以及 PICHA SMS 應用程式正在運行。"
 
@@ -17782,6 +17813,7 @@ msgid "Unable to duplicate product. Please check the your details"
 msgstr "無法複製產品。請檢查您的詳細信息"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:47
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:45
 msgid "Unable to export the subscribers"
 msgstr ""
 
@@ -17989,6 +18021,10 @@ msgstr ""
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:55
 msgid "Unsubscribe {0}? Do this when the person asks to unsubscribe or to have their data erased. The address leaves the list and the export, and a past registration will never add it back: only a new consent will."
 msgstr "退訂 {0}？當此人要求退訂或刪除其資料時執行此操作。該地址將從列表及匯出中移除，過去的報名永遠不會再次加入它：只有新的同意才可以。"
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
+msgid "Unsubscribed"
+msgstr "已取消訂閱"
 
 #: src/components/routes/organizer/Sms/CustomerCard.tsx:46
 #: src/components/routes/organizer/Sms/customerSummary.ts:35
@@ -18780,7 +18816,7 @@ msgstr "我哋已經將5位數驗證碼發送到："
 msgid "Web chat"
 msgstr "網頁聊天"
 
-#: src/components/routes/organizer/Sms/index.tsx:117
+#: src/components/routes/organizer/Sms/index.tsx:119
 msgid "Web chats"
 msgstr "網頁聊天"
 
@@ -19770,7 +19806,7 @@ msgstr "您的付款未成功，請重試。"
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "您的付款未成功。請重試。"
 
-#: src/components/routes/organizer/Sms/index.tsx:102
+#: src/components/routes/organizer/Sms/index.tsx:103
 msgid "Your PICHA SMS phone is offline"
 msgstr "您的 PICHA SMS 手機已離線"
 

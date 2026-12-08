@@ -42,6 +42,7 @@ class SmsInboundService
         private readonly SmsConversationService $conversationService,
         private readonly DatabaseManager $databaseManager,
         private readonly SmsInternalStaffGuard $staffGuard,
+        private readonly SmsSubscriptionService $subscriptionService,
     ) {}
 
     /**
@@ -236,8 +237,13 @@ class SmsInboundService
             ]);
         }
 
+        if ($keyword === SmsKeywordDetector::STOP) {
+            $this->subscriptionService->unsubscribe($organizerId, $phone);
+        }
+
         if ($keyword === SmsKeywordDetector::START) {
             $this->optOutRepository->deleteWhere($where);
+            $this->subscriptionService->resume($organizerId, $phone);
         }
     }
 

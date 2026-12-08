@@ -20,14 +20,15 @@ import {ReminderList} from "./ReminderList.tsx";
 import {LiveChatList} from "./LiveChatList.tsx";
 import {TeamView} from "./TeamView.tsx";
 import {KeywordsView} from "./KeywordsView.tsx";
+import {SubscriptionList} from "./SubscriptionList.tsx";
 import classes from "./Sms.module.scss";
 
 const CONVERSATION_PARAM = 'conversation';
 const VIEW_PARAM = 'view';
 
-type SmsView = 'conversations' | 'campaigns' | 'reminders' | 'chats' | 'keywords' | 'team';
+type SmsView = 'conversations' | 'campaigns' | 'subscriptions' | 'reminders' | 'chats' | 'keywords' | 'team';
 
-const VIEWS: SmsView[] = ['conversations', 'reminders', 'campaigns', 'chats', 'keywords', 'team'];
+const VIEWS: SmsView[] = ['conversations', 'reminders', 'campaigns', 'subscriptions', 'chats', 'keywords', 'team'];
 
 const Sms = () => {
     const {organizerId} = useParams();
@@ -114,6 +115,7 @@ const Sms = () => {
                     {value: 'conversations', label: t`Conversations`},
                     {value: 'reminders', label: t`Reminders`},
                     {value: 'campaigns', label: t`Campaigns`},
+                    {value: 'subscriptions', label: t`SMS list`},
                     ...(settings?.live_chat_enabled || view === 'chats' ? [{value: 'chats', label: t`Web chats`}] : []),
                     {value: 'keywords', label: t`Keywords`},
                     {value: 'team', label: t`Team`},
@@ -138,6 +140,10 @@ const Sms = () => {
 
             {view === 'campaigns' && (
                 <CampaignList organizerId={organizerId} defaultCurrency={organizer?.currency || 'EUR'}/>
+            )}
+
+            {view === 'subscriptions' && (
+                <SubscriptionList organizerId={organizerId!} timezone={organizer?.timezone || 'Indian/Mayotte'}/>
             )}
 
             {view === 'reminders' && (

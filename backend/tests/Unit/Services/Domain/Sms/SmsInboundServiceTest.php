@@ -15,6 +15,7 @@ use HiEvents\Services\Domain\Sms\DTO\OutboundSmsEventDTO;
 use HiEvents\Services\Domain\Sms\SmsConversationService;
 use HiEvents\Services\Domain\Sms\SmsInboundService;
 use HiEvents\Services\Domain\Sms\SmsInternalStaffGuard;
+use HiEvents\Services\Domain\Sms\SmsSubscriptionService;
 use Illuminate\Database\DatabaseManager;
 use Mockery;
 use Mockery\MockInterface;
@@ -29,6 +30,8 @@ class SmsInboundServiceTest extends TestCase
     private SmsConversationService|MockInterface $conversationService;
 
     private SmsInternalStaffGuard|MockInterface $staffGuard;
+
+    private SmsSubscriptionService|MockInterface $subscriptionService;
 
     private SmsInboundService $service;
 
@@ -48,12 +51,17 @@ class SmsInboundServiceTest extends TestCase
         $databaseManager = Mockery::mock(DatabaseManager::class);
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn ($callback) => $callback());
 
+        $this->subscriptionService = Mockery::mock(SmsSubscriptionService::class);
+        $this->subscriptionService->shouldReceive('unsubscribe')->andReturn(0)->byDefault();
+        $this->subscriptionService->shouldReceive('resume')->andReturn(0)->byDefault();
+
         $this->service = new SmsInboundService(
             $this->messageRepository,
             $this->optOutRepository,
             $this->conversationService,
             $databaseManager,
             $this->staffGuard,
+            $this->subscriptionService,
         );
 
         $this->settings = (new OrganizerSmsSettingDomainObject)
@@ -191,6 +199,37 @@ class SmsInboundServiceTest extends TestCase
             ->with(['organizer_id' => 4, 'phone' => '+262639123456']);
 
         $this->service->recordInbound($this->settings, $this->inbound('START'));
+    }
+
+    public function test_stop_keyword_unsubscribes_the_number_from_the_sms_list(): void
+    {
+        $this->expectStoredInbound();
+        $this->conversationService->shouldReceive('isOptedOut')->with(4, '+262639123456')->andReturnTrue();
+        $this->optOutRepository->shouldNotReceive('create');
+
+        $this->subscriptionService->shouldReceive('unsubscribe')->once()->with(4, '+262639123456')->andReturn(1);
+
+        $this->service->recordInbound($this->settings, $this->inbound('STOP'));
+    }
+
+    public function test_start_keyword_resumes_the_sms_list_subscription(): void
+    {
+        $this->expectStoredInbound();
+        $this->optOutRepository->shouldReceive('deleteWhere')->once();
+
+        $this->subscriptionService->shouldReceive('resume')->once()->with(4, '+262639123456')->andReturn(1);
+        $this->subscriptionService->shouldNotReceive('unsubscribe');
+
+        $this->service->recordInbound($this->settings, $this->inbound('START'));
+    }
+
+    public function test_ordinary_message_does_not_touch_the_sms_list(): void
+    {
+        $this->expectStoredInbound();
+        $this->subscriptionService->shouldNotReceive('unsubscribe');
+        $this->subscriptionService->shouldNotReceive('resume');
+
+        $this->service->recordInbound($this->settings, $this->inbound('Merci !'));
     }
 
     public function test_outbound_event_updates_message_found_by_request_id(): void

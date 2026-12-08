@@ -14,6 +14,7 @@ import {
     SmsConversationStatus,
     SmsMessage,
     SmsOptOut,
+    SmsSubscription,
     SmsReminderPreview,
     SmsReplyTemplate,
     SmsLineKeyword,
@@ -87,6 +88,15 @@ export interface SmsOptOutsParams {
     query?: string;
     page?: number;
 }
+
+export interface SmsSubscriptionsParams {
+    query?: string;
+    page?: number;
+}
+
+export type SmsSubscriptionsResponse = GenericPaginatedResponse<SmsSubscription> & {
+    meta: GenericPaginatedResponse<SmsSubscription>['meta'] & {active_count: number};
+};
 
 export const smsClient = {
     campaigns: async (organizerId: IdParam) => {
@@ -221,6 +231,14 @@ export const smsClient = {
     },
     removeOptOut: async (organizerId: IdParam, optOutId: IdParam) => {
         await api.delete(`organizers/${organizerId}/sms/opt-outs/${optOutId}`);
+    },
+    subscriptions: async (organizerId: IdParam, params: SmsSubscriptionsParams) => {
+        const response = await api.get<SmsSubscriptionsResponse>(`organizers/${organizerId}/sms/subscriptions`, {params});
+        return response.data;
+    },
+    exportSubscriptions: async (organizerId: IdParam): Promise<Blob> => {
+        const response = await api.get(`organizers/${organizerId}/sms/subscriptions/export`, {responseType: 'blob'});
+        return response.data;
     },
     teamContacts: async (organizerId: IdParam) => {
         const response = await api.get<GenericDataResponse<OrganizerTeamContact[]>>(`organizers/${organizerId}/sms/team-contacts`);

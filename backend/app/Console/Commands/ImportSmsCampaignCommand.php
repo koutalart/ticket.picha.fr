@@ -3,10 +3,12 @@
 namespace HiEvents\Console\Commands;
 
 use HiEvents\Exceptions\ResourceNotFoundException;
+use HiEvents\Helper\SmsPhoneNormalizer;
 use HiEvents\Services\Domain\Sms\DTO\SmsCampaignImportDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsCampaignImportRecipientDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsCampaignRecipientMessageDTO;
 use HiEvents\Services\Domain\Sms\SmsCampaignImportService;
+use HiEvents\Services\Domain\Sms\SmsSubscriptionService;
 use Illuminate\Console\Command;
 
 class ImportSmsCampaignCommand extends Command
@@ -16,22 +18,25 @@ class ImportSmsCampaignCommand extends Command
         {file : JSON file with name, event_id, message and recipients}
         {--retire-qr-campaign= : QR campaign to remove from the QR codes tab once its links are moved}
         {--link-base= : Site address used for {lien_personnel} (default: organizer custom domain, then event page)}
-        {--messages= : JSON file to write with the message of each recipient, {lien_personnel} replaced by their ?c= link}';
+        {--messages= : JSON file to write with the message of each recipient, {lien_personnel} replaced by their ?c= link}
+        {--inscriptions : Add the active subscribers of the organizer SMS list (not unsubscribed, not on the STOP list)}';
 
     protected $description = 'Create or refresh an SMS campaign and attach its tracked links (re-runnable to refresh delivery statuses)';
 
-    public function handle(SmsCampaignImportService $importService): int
+    public function handle(SmsCampaignImportService $importService, SmsSubscriptionService $subscriptionService): int
     {
         $payload = json_decode((string) @file_get_contents((string) $this->argument('file')), true);
+        $withSubscribers = (bool) $this->option('inscriptions');
 
-        if (! is_array($payload) || ! is_string($payload['name'] ?? null) || ! is_array($payload['recipients'] ?? null)) {
+        if (! is_array($payload) || ! is_string($payload['name'] ?? null)
+            || (! is_array($payload['recipients'] ?? null) && ! $withSubscribers)) {
             $this->error('Invalid file: expected {"name": "...", "recipients": [...]}');
 
             return self::FAILURE;
         }
 
         $recipients = [];
-        foreach ($payload['recipients'] as $row) {
+        foreach ($payload['recipients'] ?? [] as $row) {
             if (! is_array($row) || ! isset($row['phone'])) {
                 continue;
             }
@@ -45,6 +50,19 @@ class ImportSmsCampaignCommand extends Command
                 failureReason: $this->stringOrNull($row['failure_reason'] ?? null),
                 scheduledAt: $this->stringOrNull($row['scheduled_at'] ?? null),
             );
+        }
+
+        if ($withSubscribers) {
+            $listed = array_flip(array_filter(array_map(
+                fn (SmsCampaignImportRecipientDTO $recipient) => SmsPhoneNormalizer::normalize($recipient->phone),
+                $recipients,
+            )));
+            $subscribers = array_values(array_filter(
+                $subscriptionService->campaignRecipients((int) $this->argument('organizer_id')),
+                fn (SmsCampaignImportRecipientDTO $subscriber) => ! isset($listed[$subscriber->phone]),
+            ));
+            $recipients = [...$recipients, ...$subscribers];
+            $this->info(sprintf('%d active subscribers of the SMS list added.', count($subscribers)));
         }
 
         $retire = $this->option('retire-qr-campaign');

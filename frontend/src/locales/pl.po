@@ -102,6 +102,10 @@ msgstr "{0} | Wydarzenia i koncerty{where}, oficjalna sprzedaż biletów"
 msgid "{0} accept emails"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:83
+msgid "{0} active subscriber(s)"
+msgstr "Aktywni subskrybenci: {0}"
+
 #: src/components/routes/event/Webhooks/index.tsx:24
 #: src/components/routes/organizer/Settings/Sections/WebhookSettings/index.tsx:24
 msgid "{0} Active Webhooks"
@@ -593,7 +597,7 @@ msgstr "Wiadomość o anulowaniu została wysłana do"
 msgid "A computer on the venue network runs the PICHA print relay. It picks up the tickets printed from this station and sends them to the Zebra."
 msgstr "Komputer w sieci miejsca wydarzenia uruchamia przekaźnik drukowania PICHA. Pobiera bilety drukowane z tego stanowiska i wysyła je do drukarki Zebra."
 
-#: src/components/routes/organizer/Sms/index.tsx:88
+#: src/components/routes/organizer/Sms/index.tsx:89
 msgid "A customer who replies STOP is automatically unsubscribed from your SMS."
 msgstr "Klient, który odpowie STOP, zostaje automatycznie wypisany z Twoich SMS-ów."
 
@@ -2747,7 +2751,7 @@ msgid "Campaign source (utm parameters), referring site and landing page, kept 9
 msgstr ""
 
 #: src/components/routes/organizer/QrCodes/index.tsx:230
-#: src/components/routes/organizer/Sms/index.tsx:116
+#: src/components/routes/organizer/Sms/index.tsx:117
 msgid "Campaigns"
 msgstr "Kampanie"
 
@@ -3812,7 +3816,7 @@ msgstr ""
 msgid "Connect Documentation"
 msgstr "Dokumentacja połączenia"
 
-#: src/components/routes/organizer/Sms/index.tsx:96
+#: src/components/routes/organizer/Sms/index.tsx:97
 msgid "Connect PICHA SMS in Settings"
 msgstr "Połącz PICHA SMS w Ustawieniach"
 
@@ -3911,6 +3915,7 @@ msgid "Connection Details"
 msgstr "Szczegóły połączenia"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:110
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:99
 msgid "Consent date"
 msgstr ""
 
@@ -4070,7 +4075,7 @@ msgstr "Kontroluj, jak opłaty platformy są obsługiwane dla tego wydarzenia"
 msgid "Conversation"
 msgstr "Rozmowa"
 
-#: src/components/routes/organizer/Sms/index.tsx:114
+#: src/components/routes/organizer/Sms/index.tsx:115
 msgid "Conversations"
 msgstr "Rozmowy"
 
@@ -4597,7 +4602,7 @@ msgstr "Niestandardowy szablon"
 msgid "Customer"
 msgstr "Klient"
 
-#: src/components/routes/organizer/Sms/index.tsx:185
+#: src/components/routes/organizer/Sms/index.tsx:191
 msgid "Customer file"
 msgstr "Karta klienta"
 
@@ -6502,6 +6507,7 @@ msgid "Export"
 msgstr "Eksportuj"
 
 #: src/components/routes/organizer/Contacts/index.tsx:312
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:77
 msgid "Export (CSV)"
 msgstr ""
 
@@ -7024,6 +7030,7 @@ msgstr "Pierwszy numer faktury"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:41
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:56
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:174
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:96
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:207
 #: src/components/routes/product-widget/CollectInformation/index.tsx:534
 #: src/components/routes/product-widget/CollectInformation/index.tsx:756
@@ -8571,7 +8578,7 @@ msgstr "Włączono słowo kluczowe"
 msgid "Keyword removed"
 msgstr "Usunięto słowo kluczowe"
 
-#: src/components/routes/organizer/Sms/index.tsx:118
+#: src/components/routes/organizer/Sms/index.tsx:120
 msgid "Keywords"
 msgstr "Słowa kluczowe"
 
@@ -9798,7 +9805,7 @@ msgstr "Wygenerowano nowy klucz podpisu"
 msgid "New Signups"
 msgstr "Nowe rejestracje"
 
-#: src/components/routes/organizer/Sms/index.tsx:105
+#: src/components/routes/organizer/Sms/index.tsx:106
 msgid "New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "Nowe SMS-y nie będą tu docierać, a Twoje odpowiedzi nie zostaną wysłane. Sprawdź, czy telefon jest włączony, połączony z internetem i czy aplikacja PICHA SMS działa."
 
@@ -10337,10 +10344,12 @@ msgid "No SMS campaign yet. The statistics of your SMS campaigns (delivery, clic
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber matches your search."
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber yet."
 msgstr ""
 
@@ -11938,6 +11947,10 @@ msgstr "Osoby, które zgodziły się otrzymywać Twoje aktualności, ze stopki s
 msgid "People who clicked"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:54
+msgid "People who signed up to your SMS list from your website. A person who replies STOP is unsubscribed automatically. The export only contains the active subscribers."
+msgstr "Osoby, które zapisały się na Twoją listę SMS przez Twoją stronę. Kto odpowie STOP, zostaje automatycznie wypisany. Eksport zawiera tylko aktywnych subskrybentów."
+
 #: src/components/common/QuestionsTable/index.tsx:338
 msgid "Per Attendee"
 msgstr "Na uczestnika"
@@ -12036,6 +12049,7 @@ msgstr "Spersonalizowane opaski z kodem QR w Waszych kolorach i z Waszym logo"
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:60
 #: src/components/routes/organizer/Contacts/index.tsx:112
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:97
 #: src/components/routes/viewer/Event.tsx:92
 msgid "Phone"
 msgstr "Telefon"
@@ -13510,7 +13524,7 @@ msgstr "Wysłano przypomnienie"
 msgid "Reminder updated"
 msgstr ""
 
-#: src/components/routes/organizer/Sms/index.tsx:115
+#: src/components/routes/organizer/Sms/index.tsx:116
 msgid "Reminders"
 msgstr "Przypomnienia"
 
@@ -13680,6 +13694,7 @@ msgid "Replaces ticket.picha.fr and the PICHA logo with the organizer custom dom
 msgstr "Zastępuje ticket.picha.fr i logo PICHA własną domeną i logo e-mail organizatora. Bez efektu, jeśli organizator nie ma własnej domeny."
 
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:111
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
 msgid "Replied STOP"
 msgstr "Odpowiedział STOP"
 
@@ -14353,6 +14368,11 @@ msgstr "Szukaj po nazwie wydarzenia..."
 #: src/components/routes/admin/Events/index.tsx:80
 msgid "Search by event title or organizer..."
 msgstr "Szukaj po tytule wydarzenia lub organizatorze..."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:65
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:66
+msgid "Search by first name, phone or source"
+msgstr "Szukaj po imieniu, telefonie lub źródle"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:142
 msgid "Search by job name or exception..."
@@ -15320,7 +15340,7 @@ msgstr "Kampania SMS"
 msgid "SMS history"
 msgstr "Historia SMS"
 
-#: src/components/routes/organizer/Sms/index.tsx:94
+#: src/components/routes/organizer/Sms/index.tsx:95
 msgid "SMS is not connected yet."
 msgstr "SMS nie jest jeszcze połączony."
 
@@ -15332,7 +15352,11 @@ msgstr "Słowo kluczowe SMS"
 msgid "SMS keywords"
 msgstr "Słowa kluczowe SMS"
 
-#: src/components/routes/organizer/Sms/index.tsx:86
+#: src/components/routes/organizer/Sms/index.tsx:118
+msgid "SMS list"
+msgstr "Lista SMS"
+
+#: src/components/routes/organizer/Sms/index.tsx:87
 msgid "SMS messages"
 msgstr "Wiadomości SMS"
 
@@ -15511,6 +15535,7 @@ msgstr "Przepraszamy, ten kod promocyjny nie jest rozpoznany"
 #: src/components/routes/organizer/Contacts/index.tsx:120
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:109
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:98
 msgid "Source"
 msgstr "Źródło"
 
@@ -15669,6 +15694,7 @@ msgstr "Statystyki są oparte na dacie utworzenia konta"
 #: src/components/routes/event/OrdersPage/OrderList.tsx:156
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:62
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:100
 #: src/components/routes/refund-approval/index.tsx:94
 #: src/components/routes/viewer/Event.tsx:93
 msgid "Status"
@@ -15782,11 +15808,16 @@ msgstr "Temat:"
 msgid "Subscribe"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:22
+msgid "Subscribed"
+msgstr "Zapisany"
+
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:57
 msgid "Subscriber unsubscribed"
 msgstr "Subskrybent wypisany"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:45
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:43
 msgid "Subscribers exported"
 msgstr ""
 
@@ -16156,7 +16187,7 @@ msgstr "Podatki, opłaty, widoczność, okres sprzedaży, wyłączenie produktu 
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:288
 #: src/components/routes/organizer/Sms/ConversationList.tsx:121
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:140
-#: src/components/routes/organizer/Sms/index.tsx:119
+#: src/components/routes/organizer/Sms/index.tsx:121
 msgid "Team"
 msgstr ""
 
@@ -16599,7 +16630,7 @@ msgstr ""
 msgid "The personal link lets the attendee find their registration again. When there is none for an attendee, the link and its label are left out of the message."
 msgstr "Link osobisty pozwala uczestnikowi ponownie znaleźć swoją rejestrację. Gdy uczestnik go nie ma, link i jego opis są usuwane z wiadomości."
 
-#: src/components/routes/organizer/Sms/index.tsx:104
+#: src/components/routes/organizer/Sms/index.tsx:105
 msgid "The phone went offline {0}. New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "Telefon przeszedł w tryb offline {0}. Nowe SMS-y nie będą tu docierać, a Twoje odpowiedzi nie zostaną wysłane. Sprawdź, czy telefon jest włączony, połączony z internetem i czy aplikacja PICHA SMS działa."
 
@@ -17782,6 +17813,7 @@ msgid "Unable to duplicate product. Please check the your details"
 msgstr "Nie można zduplikować produktu. Proszę sprawdzić swoje dane"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:47
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:45
 msgid "Unable to export the subscribers"
 msgstr ""
 
@@ -17989,6 +18021,10 @@ msgstr ""
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:55
 msgid "Unsubscribe {0}? Do this when the person asks to unsubscribe or to have their data erased. The address leaves the list and the export, and a past registration will never add it back: only a new consent will."
 msgstr "Wypisać {0}? Zrób to, gdy osoba poprosi o wypisanie lub usunięcie swoich danych. Adres znika z listy i eksportu, a wcześniejsza rejestracja nigdy go ponownie nie doda: tylko nowa zgoda."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
+msgid "Unsubscribed"
+msgstr "Wypisany"
 
 #: src/components/routes/organizer/Sms/CustomerCard.tsx:46
 #: src/components/routes/organizer/Sms/customerSummary.ts:35
@@ -18780,7 +18816,7 @@ msgstr "Wysłaliśmy 5-cyfrowy kod weryfikacyjny na:"
 msgid "Web chat"
 msgstr "Czat internetowy"
 
-#: src/components/routes/organizer/Sms/index.tsx:117
+#: src/components/routes/organizer/Sms/index.tsx:119
 msgid "Web chats"
 msgstr "Czaty internetowe"
 
@@ -19770,7 +19806,7 @@ msgstr "Twoja płatność nie powiodła się, proszę spróbować ponownie."
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "Twoja płatność nie powiodła się. Proszę spróbować ponownie."
 
-#: src/components/routes/organizer/Sms/index.tsx:102
+#: src/components/routes/organizer/Sms/index.tsx:103
 msgid "Your PICHA SMS phone is offline"
 msgstr "Twój telefon PICHA SMS jest offline"
 

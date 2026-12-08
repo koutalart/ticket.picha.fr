@@ -54,6 +54,9 @@ use HiEvents\Http\Actions\Sms\CreateSmsLineKeywordAction;
 use HiEvents\Http\Actions\Sms\UpdateSmsLineKeywordAction;
 use HiEvents\Http\Actions\Sms\DeleteSmsLineKeywordAction;
 use HiEvents\Http\Actions\Sms\GetSmsOptOutsAction;
+use HiEvents\Http\Actions\Sms\ExportSmsSubscriptionsAction;
+use HiEvents\Http\Actions\Sms\GetSmsSubscriptionsAction;
+use HiEvents\Http\Actions\Sms\SubscribeToSmsListPublicAction;
 use HiEvents\Http\Actions\Sms\Team\DeleteOrganizerTeamContactAction;
 use HiEvents\Http\Actions\Sms\Team\GetOrganizerTeamContactsAction;
 use HiEvents\Http\Actions\Sms\Team\SaveOrganizerTeamContactAction;
@@ -531,7 +534,10 @@ $router->middleware(['auth:api'])->group(
         $router->post('/organizers/{organizer_id}/sms/opt-outs', AddSmsOptOutAction::class);
         $router->delete('/organizers/{organizer_id}/sms/opt-outs/{opt_out_id}', RemoveSmsOptOutAction::class)
             ->where('opt_out_id', '[0-9]+');
-        $router->get('/organizers/{organizer_id}/sms/team-contacts', GetOrganizerTeamContactsAction::class);
+        $router->get('/organizers/{organizer_id}/sms/subscriptions', GetSmsSubscriptionsAction::class);
+        $router->get('/organizers/{organizer_id}/sms/subscriptions/export', ExportSmsSubscriptionsAction::class)
+            ->middleware('throttle:10,1');
+        $router->get('/organizers/{organizer_id}/sms/team-contacts',GetOrganizerTeamContactsAction::class);
         $router->post('/organizers/{organizer_id}/sms/team-contacts', SaveOrganizerTeamContactAction::class)
             ->middleware('throttle:30,1');
         $router->delete('/organizers/{organizer_id}/sms/team-contacts/{contact_id}', DeleteOrganizerTeamContactAction::class)
@@ -925,6 +931,11 @@ $router->prefix('/public')->group(
         $router->get('/organizers/{organizer_id}/events', GetOrganizerEventsPublicAction::class);
         $router->post('/organizers/{organizer_id}/contact', SendOrganizerContactMessagePublicAction::class)
             ->middleware('throttle:5,1');
+
+        // SMS mailing list (form of a client site, e.g. wawasalegy.com)
+        $router->post('/organizers/{organizer_id}/inscriptions', SubscribeToSmsListPublicAction::class)
+            ->where('organizer_id', '[0-9]+')
+            ->middleware('throttle:10,1,sms-inscriptions');
 
         // Live chat (« Assistance en direct »): the session id travels in the X-Chat-Session header, never in the URL
         $router->get('/organizers/{organizer_id}/live-chat', GetLiveChatConfigPublicAction::class)

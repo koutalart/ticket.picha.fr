@@ -102,6 +102,10 @@ msgstr "{0} | Sự kiện và hòa nhạc{where}, bán vé chính thức"
 msgid "{0} accept emails"
 msgstr "{0} chấp nhận email"
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:83
+msgid "{0} active subscriber(s)"
+msgstr "{0} người đăng ký đang hoạt động"
+
 #: src/components/routes/event/Webhooks/index.tsx:24
 #: src/components/routes/organizer/Settings/Sections/WebhookSettings/index.tsx:24
 msgid "{0} Active Webhooks"
@@ -593,7 +597,7 @@ msgstr "Thông báo hủy đã được gửi đến"
 msgid "A computer on the venue network runs the PICHA print relay. It picks up the tickets printed from this station and sends them to the Zebra."
 msgstr "Một máy tính trong mạng của địa điểm chạy bộ chuyển tiếp in PICHA. Nó nhận các vé được in từ quầy này và gửi đến máy Zebra."
 
-#: src/components/routes/organizer/Sms/index.tsx:88
+#: src/components/routes/organizer/Sms/index.tsx:89
 msgid "A customer who replies STOP is automatically unsubscribed from your SMS."
 msgstr "Khách hàng trả lời STOP sẽ tự động hủy nhận SMS của bạn."
 
@@ -2747,7 +2751,7 @@ msgid "Campaign source (utm parameters), referring site and landing page, kept 9
 msgstr "Nguồn chiến dịch (tham số utm), trang giới thiệu và trang đích, được lưu 90 ngày trên trang này để đếm lượt truy cập và doanh số theo kênh. Không cần đồng ý, bạn có thể phản đối."
 
 #: src/components/routes/organizer/QrCodes/index.tsx:230
-#: src/components/routes/organizer/Sms/index.tsx:116
+#: src/components/routes/organizer/Sms/index.tsx:117
 msgid "Campaigns"
 msgstr "Chiến dịch"
 
@@ -3812,7 +3816,7 @@ msgstr "Kết nối trang Facebook"
 msgid "Connect Documentation"
 msgstr "Tài liệu kết nối"
 
-#: src/components/routes/organizer/Sms/index.tsx:96
+#: src/components/routes/organizer/Sms/index.tsx:97
 msgid "Connect PICHA SMS in Settings"
 msgstr "Kết nối PICHA SMS trong Cài đặt"
 
@@ -3911,6 +3915,7 @@ msgid "Connection Details"
 msgstr "Chi tiết kết nối"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:110
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:99
 msgid "Consent date"
 msgstr ""
 
@@ -4070,7 +4075,7 @@ msgstr "Kiểm soát cách xử lý phí nền tảng cho sự kiện này"
 msgid "Conversation"
 msgstr "Cuộc trò chuyện"
 
-#: src/components/routes/organizer/Sms/index.tsx:114
+#: src/components/routes/organizer/Sms/index.tsx:115
 msgid "Conversations"
 msgstr "Cuộc trò chuyện"
 
@@ -4597,7 +4602,7 @@ msgstr "Mẫu tùy chỉnh"
 msgid "Customer"
 msgstr "Khách hàng"
 
-#: src/components/routes/organizer/Sms/index.tsx:185
+#: src/components/routes/organizer/Sms/index.tsx:191
 msgid "Customer file"
 msgstr "Hồ sơ khách hàng"
 
@@ -6502,6 +6507,7 @@ msgid "Export"
 msgstr "Xuất"
 
 #: src/components/routes/organizer/Contacts/index.tsx:312
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:77
 msgid "Export (CSV)"
 msgstr "Xuất (CSV)"
 
@@ -7024,6 +7030,7 @@ msgstr "Số hóa đơn đầu tiên"
 #: src/components/routes/organizer/Contacts/CreateContactModal.tsx:41
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:56
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:174
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:96
 #: src/components/routes/product-widget/AttendeeAttendance/index.tsx:207
 #: src/components/routes/product-widget/CollectInformation/index.tsx:534
 #: src/components/routes/product-widget/CollectInformation/index.tsx:756
@@ -8571,7 +8578,7 @@ msgstr "Đã bật từ khóa"
 msgid "Keyword removed"
 msgstr "Đã xóa từ khóa"
 
-#: src/components/routes/organizer/Sms/index.tsx:118
+#: src/components/routes/organizer/Sms/index.tsx:120
 msgid "Keywords"
 msgstr "Từ khóa"
 
@@ -9798,7 +9805,7 @@ msgstr "Đã tạo khóa ký mới"
 msgid "New Signups"
 msgstr "Đăng ký mới"
 
-#: src/components/routes/organizer/Sms/index.tsx:105
+#: src/components/routes/organizer/Sms/index.tsx:106
 msgid "New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "SMS mới sẽ không đến đây và câu trả lời của bạn sẽ không được gửi. Hãy kiểm tra điện thoại đã bật, có kết nối internet và ứng dụng PICHA SMS đang chạy."
 
@@ -10337,10 +10344,12 @@ msgid "No SMS campaign yet. The statistics of your SMS campaigns (delivery, clic
 msgstr "Chưa có chiến dịch SMS. Thống kê chiến dịch SMS của bạn (gửi, nhấp và bán vé) sẽ hiển thị tại đây."
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber matches your search."
 msgstr ""
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:101
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:89
 msgid "No subscriber yet."
 msgstr ""
 
@@ -11938,6 +11947,10 @@ msgstr "Những người đã đồng ý nhận tin tức của bạn, từ châ
 msgid "People who clicked"
 msgstr "Người đã nhấp"
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:54
+msgid "People who signed up to your SMS list from your website. A person who replies STOP is unsubscribed automatically. The export only contains the active subscribers."
+msgstr "Những người đã đăng ký danh sách SMS của bạn từ trang web. Ai trả lời STOP sẽ tự động bị hủy đăng ký. Tệp xuất chỉ chứa người đăng ký đang hoạt động."
+
 #: src/components/common/QuestionsTable/index.tsx:338
 msgid "Per Attendee"
 msgstr "Theo người tham dự"
@@ -12036,6 +12049,7 @@ msgstr "Vòng tay mã QR cá nhân hóa theo màu sắc và logo của bạn"
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:60
 #: src/components/routes/organizer/Contacts/index.tsx:112
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:97
 #: src/components/routes/viewer/Event.tsx:92
 msgid "Phone"
 msgstr "Điện thoại"
@@ -13510,7 +13524,7 @@ msgstr "Đã nhắc lại"
 msgid "Reminder updated"
 msgstr "Đã cập nhật nhắc nhở"
 
-#: src/components/routes/organizer/Sms/index.tsx:115
+#: src/components/routes/organizer/Sms/index.tsx:116
 msgid "Reminders"
 msgstr "Lời nhắc"
 
@@ -13680,6 +13694,7 @@ msgid "Replaces ticket.picha.fr and the PICHA logo with the organizer custom dom
 msgstr "Thay ticket.picha.fr và logo PICHA bằng tên miền riêng và logo email của nhà tổ chức. Không có tác dụng nếu nhà tổ chức không có tên miền riêng."
 
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:111
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
 msgid "Replied STOP"
 msgstr "Đã trả lời STOP"
 
@@ -14353,6 +14368,11 @@ msgstr "Tìm kiếm theo tên sự kiện"
 #: src/components/routes/admin/Events/index.tsx:80
 msgid "Search by event title or organizer..."
 msgstr "Tìm kiếm theo tiêu đề sự kiện hoặc người tổ chức..."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:65
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:66
+msgid "Search by first name, phone or source"
+msgstr "Tìm theo tên, số điện thoại hoặc nguồn"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:142
 msgid "Search by job name or exception..."
@@ -15320,7 +15340,7 @@ msgstr "Chiến dịch SMS"
 msgid "SMS history"
 msgstr "Lịch sử SMS"
 
-#: src/components/routes/organizer/Sms/index.tsx:94
+#: src/components/routes/organizer/Sms/index.tsx:95
 msgid "SMS is not connected yet."
 msgstr "SMS chưa được kết nối."
 
@@ -15332,7 +15352,11 @@ msgstr "Từ khóa SMS"
 msgid "SMS keywords"
 msgstr "Từ khóa SMS"
 
-#: src/components/routes/organizer/Sms/index.tsx:86
+#: src/components/routes/organizer/Sms/index.tsx:118
+msgid "SMS list"
+msgstr "Danh sách SMS"
+
+#: src/components/routes/organizer/Sms/index.tsx:87
 msgid "SMS messages"
 msgstr "Tin nhắn SMS"
 
@@ -15511,6 +15535,7 @@ msgstr "Xin lỗi, mã khuyến mãi này không được công nhận"
 #: src/components/routes/organizer/Contacts/index.tsx:120
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:109
 #: src/components/routes/organizer/Settings/Sections/SmsOptOuts/index.tsx:97
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:98
 msgid "Source"
 msgstr "Nguồn"
 
@@ -15669,6 +15694,7 @@ msgstr "Thống kê dựa trên ngày tạo tài khoản"
 #: src/components/routes/event/OrdersPage/OrderList.tsx:156
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:88
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:62
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:100
 #: src/components/routes/refund-approval/index.tsx:94
 #: src/components/routes/viewer/Event.tsx:93
 msgid "Status"
@@ -15782,11 +15808,16 @@ msgstr "Tiêu đề:"
 msgid "Subscribe"
 msgstr ""
 
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:22
+msgid "Subscribed"
+msgstr "Đã đăng ký"
+
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:57
 msgid "Subscriber unsubscribed"
 msgstr "Đã hủy đăng ký người theo dõi"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:45
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:43
 msgid "Subscribers exported"
 msgstr ""
 
@@ -16156,7 +16187,7 @@ msgstr "Thuế, phí, hiển thị, thời gian bán, nổi bật sản phẩm &
 #: src/components/modals/EditOrganizerSiteContentModal/index.tsx:288
 #: src/components/routes/organizer/Sms/ConversationList.tsx:121
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:140
-#: src/components/routes/organizer/Sms/index.tsx:119
+#: src/components/routes/organizer/Sms/index.tsx:121
 msgid "Team"
 msgstr ""
 
@@ -16599,7 +16630,7 @@ msgstr ""
 msgid "The personal link lets the attendee find their registration again. When there is none for an attendee, the link and its label are left out of the message."
 msgstr "Liên kết cá nhân giúp người tham dự tìm lại đăng ký của mình. Khi người tham dự không có liên kết, liên kết và nhãn của nó sẽ bị bỏ khỏi tin nhắn."
 
-#: src/components/routes/organizer/Sms/index.tsx:104
+#: src/components/routes/organizer/Sms/index.tsx:105
 msgid "The phone went offline {0}. New SMS will not arrive here and your replies will not be sent. Check that the phone is switched on, connected to the internet and that the PICHA SMS app is running."
 msgstr "Điện thoại đã ngoại tuyến {0}. SMS mới sẽ không đến đây và câu trả lời của bạn sẽ không được gửi. Hãy kiểm tra điện thoại đã bật, có kết nối internet và ứng dụng PICHA SMS đang chạy."
 
@@ -17782,6 +17813,7 @@ msgid "Unable to duplicate product. Please check the your details"
 msgstr "Không thể nhân bản sản phẩm. Vui lòng kiểm tra thông tin của bạn"
 
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:47
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:45
 msgid "Unable to export the subscribers"
 msgstr ""
 
@@ -17989,6 +18021,10 @@ msgstr ""
 #: src/components/routes/organizer/Contacts/NewsletterSubscribersTab.tsx:55
 msgid "Unsubscribe {0}? Do this when the person asks to unsubscribe or to have their data erased. The address leaves the list and the export, and a past registration will never add it back: only a new consent will."
 msgstr "Hủy đăng ký {0}? Thực hiện khi người đó yêu cầu hủy đăng ký hoặc xóa dữ liệu. Địa chỉ sẽ rời khỏi danh sách và tệp xuất, và một lần đăng ký trước đây sẽ không bao giờ thêm lại: chỉ một sự đồng ý mới mới có thể."
+
+#: src/components/routes/organizer/Sms/SubscriptionList.tsx:25
+msgid "Unsubscribed"
+msgstr "Đã hủy đăng ký"
 
 #: src/components/routes/organizer/Sms/CustomerCard.tsx:46
 #: src/components/routes/organizer/Sms/customerSummary.ts:35
@@ -18780,7 +18816,7 @@ msgstr "Chúng tôi đã gửi mã xác thực 5 chữ số đến:"
 msgid "Web chat"
 msgstr "Trò chuyện web"
 
-#: src/components/routes/organizer/Sms/index.tsx:117
+#: src/components/routes/organizer/Sms/index.tsx:119
 msgid "Web chats"
 msgstr "Trò chuyện web"
 
@@ -19770,7 +19806,7 @@ msgstr "Thanh toán của bạn không thành công, vui lòng thử lại."
 msgid "Your payment was unsuccessful. Please try again."
 msgstr "Thanh toán của bạn không thành công. Vui lòng thử lại."
 
-#: src/components/routes/organizer/Sms/index.tsx:102
+#: src/components/routes/organizer/Sms/index.tsx:103
 msgid "Your PICHA SMS phone is offline"
 msgstr "Điện thoại PICHA SMS của bạn đang ngoại tuyến"
 

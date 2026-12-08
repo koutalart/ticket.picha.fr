@@ -76,6 +76,7 @@ use HiEvents\Repository\Eloquent\SmsMessageRepository;
 use HiEvents\Repository\Eloquent\SmsCampaignRecipientRepository;
 use HiEvents\Repository\Eloquent\SmsCampaignRepository;
 use HiEvents\Repository\Eloquent\SmsOptOutRepository;
+use HiEvents\Repository\Eloquent\SmsSubscriptionRepository;
 use HiEvents\Repository\Eloquent\OrganizerTeamContactRepository;
 use HiEvents\Repository\Eloquent\OrganizerTeamNudgeRepository;
 use HiEvents\Repository\Eloquent\EventDailyReportRepository;
@@ -189,6 +190,7 @@ use HiEvents\Repository\Interfaces\SmsMessageRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsCampaignRecipientRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsCampaignRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsOptOutRepositoryInterface;
+use HiEvents\Repository\Interfaces\SmsSubscriptionRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerTeamContactRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerTeamNudgeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventDailyReportRepositoryInterface;
@@ -259,6 +261,7 @@ class RepositoryServiceProvider extends ServiceProvider
         SmsCustomerDirectoryRepositoryInterface::class => SmsCustomerDirectoryRepository::class,
         SmsMessageRepositoryInterface::class => SmsMessageRepository::class,
         SmsOptOutRepositoryInterface::class => SmsOptOutRepository::class,
+        SmsSubscriptionRepositoryInterface::class => SmsSubscriptionRepository::class,
         OrganizerTeamContactRepositoryInterface::class => OrganizerTeamContactRepository::class,
         OrganizerTeamNudgeRepositoryInterface::class => OrganizerTeamNudgeRepository::class,
         EventDailyReportRepositoryInterface::class => EventDailyReportRepository::class,

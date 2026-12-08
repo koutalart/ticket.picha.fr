@@ -14,6 +14,7 @@ use HiEvents\Services\Domain\Sms\DTO\InboundSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsConversationService;
 use HiEvents\Services\Domain\Sms\SmsInboundService;
 use HiEvents\Services\Domain\Sms\SmsLineService;
+use HiEvents\Services\Domain\Sms\SmsSubscriptionService;
 use HiEvents\Services\Domain\Sms\SmsUnattributedSmsService;
 use Illuminate\Database\DatabaseManager;
 use Mockery;
@@ -36,6 +37,8 @@ class SmsUnattributedSmsServiceTest extends TestCase
 
     private SmsLineService|MockInterface $lineService;
 
+    private SmsSubscriptionService|MockInterface $subscriptionService;
+
     private SmsUnattributedSmsService $service;
 
     private OrganizerSmsSettingDomainObject $line;
@@ -54,6 +57,8 @@ class SmsUnattributedSmsServiceTest extends TestCase
         $this->inboundService = Mockery::mock(SmsInboundService::class);
         $this->lineService = Mockery::mock(SmsLineService::class);
         $databaseManager = Mockery::mock(DatabaseManager::class);
+        $this->subscriptionService = Mockery::mock(SmsSubscriptionService::class);
+        $this->subscriptionService->shouldReceive('unsubscribe')->andReturn(0)->byDefault();
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn ($callback) => $callback());
 
         $this->service = new SmsUnattributedSmsService(
@@ -65,6 +70,7 @@ class SmsUnattributedSmsServiceTest extends TestCase
             $this->inboundService,
             $this->lineService,
             $databaseManager,
+            $this->subscriptionService,
         );
 
         $this->line = (new OrganizerSmsSettingDomainObject)->setId(1)->setOrganizerId(4);
@@ -104,6 +110,18 @@ class SmsUnattributedSmsServiceTest extends TestCase
         $this->optOutRepository->shouldReceive('create')
             ->once()
             ->with(['organizer_id' => 4, 'phone' => '+262639123456', 'source' => 'KEYWORD']);
+
+        $this->service->record($this->line, collect([$this->line, $this->member]), $this->sms('STOP'), '+262639123456');
+    }
+
+    public function test_unattributed_stop_unsubscribes_the_number_from_the_sms_list_of_every_organizer_of_the_line(): void
+    {
+        $this->expectNotKnown();
+        $this->unattributedRepository->shouldReceive('create')->andReturn((new SmsUnattributedMessageDomainObject)->setId(7));
+        $this->conversationService->shouldReceive('isOptedOut')->andReturnTrue();
+
+        $this->subscriptionService->shouldReceive('unsubscribe')->once()->with(4, '+262639123456')->andReturn(1);
+        $this->subscriptionService->shouldReceive('unsubscribe')->once()->with(8, '+262639123456')->andReturn(0);
 
         $this->service->record($this->line, collect([$this->line, $this->member]), $this->sms('STOP'), '+262639123456');
     }
