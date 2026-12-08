@@ -170,7 +170,7 @@ class LiveChatService
             organizerName: $organizer->getName(),
             relayLine: self::relayLine($settings->getLiveChatRelayLabel()),
             maxMessageLength: self::MAX_MESSAGE_LENGTH,
-            style: LiveChatStyle::tryFrom((string) $settings->getLiveChatStyle()) ?? LiveChatStyle::CLASSIC,
+            style: LiveChatStyle::tryFrom((string) $settings->getLiveChatStyle()) ?? LiveChatStyle::MESSAGING,
             avatarUrl: $this->avatarUrl($organizerId),
             greeting: $this->greetingFor($organizerId, $this->eventOfOrganizer($organizerId, $eventId)),
         );
@@ -1133,7 +1133,7 @@ class LiveChatService
             ->setOrganizerId($organizerId)
             ->setAccountId($organizer->getAccountId())
             ->setLiveChatEnabled(true)
-            ->setLiveChatStyle(LiveChatStyle::CLASSIC->value)
+            ->setLiveChatStyle(LiveChatStyle::MESSAGING->value)
             ->setNotifyOnInboundSms(true);
     }
 
