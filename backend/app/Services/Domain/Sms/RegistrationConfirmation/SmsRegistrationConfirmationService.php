@@ -140,8 +140,13 @@ class SmsRegistrationConfirmationService
         $alreadySent = 0;
         $alreadyConfirmedForPhone = 0;
 
-        foreach ($this->directoryRepository->findActiveAttendeesWithPhone($event->getId(), $order->getId()) as $attendee) {
-            $phone = $attendee->phone !== null ? SmsPhoneNormalizer::normalize($attendee->phone) : null;
+        $attendees = $this->directoryRepository->findActiveAttendeesWithPhone($event->getId(), $order->getId());
+        $phones = $attendees->map(fn (SmsReminderAttendeeDTO $attendee) => $attendee->phone !== null ? SmsPhoneNormalizer::normalize($attendee->phone) : null);
+        $buyerPhone = ($order->getPhone() !== null ? SmsPhoneNormalizer::normalize($order->getPhone()) : null) ?? $phones->filter()->first();
+        $withoutPhone = $phones->filter(fn (?string $phone) => $phone === null)->count();
+
+        foreach ($attendees as $index => $attendee) {
+            $phone = $phones[$index];
             if ($phone === null) {
                 $withoutValidPhone++;
 
@@ -168,7 +173,8 @@ class SmsRegistrationConfirmationService
             }
 
             try {
-                $link = $this->link($template, $event, $attendee->attendeeId);
+                $ticketsForPhone = $phones->filter(fn (?string $other) => $other === $phone)->count() + ($phone === $buyerPhone ? $withoutPhone : 0);
+                $link = $this->link($template, $event, $order, $attendee->attendeeId, $ticketsForPhone);
                 $message = $this->sender->send(new SendSmsDTO(
                     organizerId: $event->getOrganizerId(),
                     phone: $phone,
@@ -202,13 +208,18 @@ class SmsRegistrationConfirmationService
         );
     }
 
-    private function link(string $template, EventDomainObject $event, int $attendeeId): ?string
+    /**
+     * Several tickets of the order reaching this phone (same number, or the buyer's number for tickets without one): the link opens the whole order with every QR code.
+     */
+    private function link(string $template, EventDomainObject $event, OrderDomainObject $order, int $attendeeId, int $ticketsForPhone): ?string
     {
         if (! $this->renderer->usesPersonalLink($template)) {
             return null;
         }
 
-        $link = $this->linkProvider->findForAttendee($attendeeId) ?? $this->ticketLink($event, $attendeeId);
+        $link = $ticketsForPhone > 1
+            ? sprintf(Url::getPublicFrontEndUrlFromConfig(Url::ORDER_SUMMARY, $event), $event->getId(), $order->getShortId())
+            : ($this->linkProvider->findForAttendee($attendeeId) ?? $this->ticketLink($event, $attendeeId));
 
         return $link !== null ? $this->shortLinkService->shorten($event, $link) : null;
     }
