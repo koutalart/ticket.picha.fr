@@ -2097,7 +2097,7 @@ export const EmbeddedRegistration = ({
                                     const unitPrice = unitPriceWithFees(line.price);
                                     const formattedUnitPrice = formatAmount(unitPrice);
                                     return (
-                                        <li key={line.key} className={classes.line} data-highlighted={highlighted || undefined}>
+                                        <li key={line.key} className={classes.line} data-highlighted={highlighted || undefined} data-selected={quantity > 0 || undefined}>
                                             <div className={classes.lineInfo}>
                                                 {highlighted && highlightMessage && (
                                                     <span className={classes.highlightBadge}>{highlightMessage}</span>

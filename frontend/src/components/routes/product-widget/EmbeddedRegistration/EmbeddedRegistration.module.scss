@@ -1698,14 +1698,28 @@ textarea.fieldInput {
 }
 
 .line[data-highlighted] {
-  margin: 6px -12px;
-  padding: 14px 12px;
-  border: 2px solid var(--event-primary-color);
-  border-radius: 14px;
+  margin: 0 -10px;
+  padding: 15px 9px;
+  border: 1px solid color-mix(in srgb, var(--event-primary-color) 28%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--event-primary-color) 8%, transparent);
 }
 
-.line[data-highlighted] + .line:not([data-highlighted]) {
-  border-top: 0;
+.line[data-highlighted] + .line {
+  border-top-color: transparent;
+}
+
+.line[data-selected] .stepperButton:last-child:not(:disabled) {
+  background: var(--event-primary-color);
+  color: var(--event-accent-contrast);
+}
+
+.stepperValue {
+  font-weight: 500;
+}
+
+.line[data-selected] .stepperValue {
+  font-weight: 800;
 }
 
 .highlightBadge {
