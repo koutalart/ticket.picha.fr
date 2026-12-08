@@ -1,7 +1,7 @@
 import {t} from "@lingui/macro";
 import {Event, ProductPrice} from "../types.ts";
 import {getClientLocale} from "../locales.ts";
-import {getFeesIncludedPrice, isCheckoutRefundProtection} from "./refundProtection.ts";
+import {getIncludedRefundProtection, isCheckoutRefundProtection} from "./refundProtection.ts";
 import {getEventProducts} from "./embeddedRegistration.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -10,12 +10,14 @@ const COUNTDOWN_MAX_DAYS = 7;
 const EVENING_HOUR = 17;
 
 /**
- * Amount shown to the buyer for one unit, like ProductPriceDisplay: mandatory fees and included protection always,
- * taxes only in INCLUSIVE mode.
+ * Amount shown to the buyer for one unit, like ProductPriceDisplay (included protection, taxes and fees only in INCLUSIVE mode).
  */
 export const getDisplayUnitPrice = (price: ProductPrice, priceDisplayMode?: string): number => {
-    const taxes = priceDisplayMode === 'INCLUSIVE' ? (Number(price.tax_total) || 0) : 0;
-    return getFeesIncludedPrice(Number(price.price) + taxes, price);
+    let amount = Number(price.price) + getIncludedRefundProtection(price);
+    if (priceDisplayMode === 'INCLUSIVE') {
+        amount += (Number(price.tax_total) || 0) + (Number(price.fee_total) || 0);
+    }
+    return Math.round(amount * 100) / 100;
 };
 
 export const formatCompactCurrency = (amount: number, currency = 'EUR'): string => {

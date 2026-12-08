@@ -1,6 +1,5 @@
 import {t} from "@lingui/macro";
-import {Event, Product, ProductPrice} from "../../../types.ts";
-import {getFeesIncludedPrice} from "../../../utilites/refundProtection.ts";
+import {Event, Product} from "../../../types.ts";
 import {formatCurrency} from "../../../utilites/currency.ts";
 import {getProductsFromEvent} from "../../../utilites/helpers.ts";
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
@@ -31,7 +30,7 @@ export const getTicketTiers = (event: Event): TicketTier[] => {
             .map((price, index) => ({
                 id: `${product.id}-${'id' in price && price.id ? price.id : index}`,
                 name: 'label' in price && price.label ? `${product.title} - ${price.label}` : product.title,
-                price: 'fee_total' in price ? getFeesIncludedPrice(Number(price.price) || 0, price as ProductPrice) : price.price || 0,
+                price: price.price || 0,
                 currency: event.currency || 'EUR',
                 soldOut: Boolean(product.is_sold_out || ('is_sold_out' in price && price.is_sold_out)),
                 notYetOnSale: Boolean(product.is_before_sale_start_date),
