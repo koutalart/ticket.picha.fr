@@ -27,6 +27,49 @@ const SCAN_DOWNSCALED_SIZE = 600;
 
 type Feedback = 'success' | 'failure' | 'checkingIn' | null;
 
+const CAMERA_STORAGE_KEY = 'scannerCameraId';
+
+const isAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
+
+/**
+ * Android phones expose several back cameras and « environment » often opens the ultra-wide one, which cannot focus
+ * on a ticket held close: nothing scans. The main camera is the back camera with a torch, usually « camera2 0 ».
+ */
+const pickAndroidMainCamera = async (): Promise<string | undefined> => {
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter((device) => device.kind === 'videoinput');
+    const backCameras = devices
+        .filter((device) => !/front|user|avant/i.test(device.label))
+        .map((device) => ({device, index: Number(/camera2? (\d+)/i.exec(device.label)?.[1] ?? 99)}))
+        .sort((a, b) => a.index - b.index)
+        .map(({device}) => device);
+
+    if (backCameras.length <= 1) {
+        return backCameras[0]?.deviceId || undefined;
+    }
+
+    const stored = localStorage.getItem(CAMERA_STORAGE_KEY);
+    if (stored && backCameras.some((device) => device.deviceId === stored)) {
+        return stored;
+    }
+
+    for (const device of backCameras) {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({video: {deviceId: {exact: device.deviceId}}});
+            const [track] = stream.getVideoTracks();
+            const capabilities = (track?.getCapabilities?.() || {}) as MediaTrackCapabilities & { torch?: boolean };
+            stream.getTracks().forEach((t) => t.stop());
+            if (capabilities.torch) {
+                localStorage.setItem(CAMERA_STORAGE_KEY, device.deviceId);
+                return device.deviceId;
+            }
+        } catch {
+            // This camera cannot be opened, try the next one.
+        }
+    }
+
+    return backCameras[0].deviceId || undefined;
+};
+
 export const QRScannerComponent = (props: QRScannerComponentProps) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const qrScannerRef = useRef<QrScanner | null>(null);
@@ -163,12 +206,14 @@ export const QRScannerComponent = (props: QRScannerComponentProps) => {
             const probe = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}});
             probe.getTracks().forEach((track) => track.stop());
 
+            const androidCamera = isAndroid() ? await pickAndroidMainCamera().catch(() => undefined) : undefined;
+
             if (videoRef.current) {
                 qrScannerRef.current = new QrScanner(videoRef.current, (result) => {
                     handleDecodedRef.current(result.data);
                 }, {
                     maxScansPerSecond: MAX_SCANS_PER_SECOND,
-                    preferredCamera: 'environment',
+                    preferredCamera: androidCamera || 'environment',
                     returnDetailedScanResult: true,
                     calculateScanRegion: (video) => {
                         const size = Math.round(Math.min(video.videoWidth, video.videoHeight) * SCAN_REGION_RATIO);
@@ -254,6 +299,7 @@ export const QRScannerComponent = (props: QRScannerComponentProps) => {
     const handleCameraSelection = (camera: QrScanner.Camera) => {
         return qrScannerRef.current?.setCamera(camera.id)
             .then(() => {
+                localStorage.setItem(CAMERA_STORAGE_KEY, camera.id);
                 enableContinuousFocus();
                 return updateFlashAvailability().catch(console.error);
             });
