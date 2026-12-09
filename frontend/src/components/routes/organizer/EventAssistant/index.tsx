@@ -19,7 +19,6 @@ import {
 import {useGetMe} from "../../../../queries/useGetMe.ts";
 import {useGetEventAssistantStatus} from "../../../../queries/useGetEventAssistantStatus.ts";
 import {useReadEventPoster} from "../../../../mutations/useReadEventPoster.ts";
-import {useImproveEventDescription} from "../../../../mutations/useImproveEventDescription.ts";
 import {organizerClient} from "../../../../api/organizer.client.ts";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {getClientLocale, SupportedLocales} from "../../../../locales.ts";
@@ -65,7 +64,6 @@ const EventAssistant = () => {
     });
     const statusQuery = useGetEventAssistantStatus();
     const readPoster = useReadEventPoster();
-    const improveDescription = useImproveEventDescription();
 
     const organizers = organizersQuery.data?.data ?? [];
     const aiEnabled = statusQuery.data?.ai_enabled === true;
@@ -77,7 +75,6 @@ const EventAssistant = () => {
     const [poster, setPoster] = useState<string | null>(null);
     const [returnToSummary, setReturnToSummary] = useState(false);
     const [errors, setErrors] = useState<FieldErrors>({});
-    const [previousDescription, setPreviousDescription] = useState<string | null>(null);
     const [organizerId, setOrganizerId] = useState<string | null>(searchParams.get('organizer'));
     const [publishOpen, setPublishOpen] = useState(false);
     const [authMode, setAuthMode] = useState<AuthMode>('register');
@@ -231,20 +228,6 @@ const EventAssistant = () => {
     const rejectPoster = (rejections: FileRejection[]) => {
         const tooBig = rejections.some((rejection) => rejection.errors.some((item) => item.code === 'file-too-large'));
         setErrors({poster: tooBig ? t`This image is over 8 MB. Try a lighter one.` : t`We accept PNG and JPG images.`});
-    };
-
-    const handleImprove = () => {
-        improveDescription.mutate({
-            description: draft.description,
-            title: draft.title || undefined,
-            venue: [...new Set(draft.occurrences.map((item) => item.venue.trim()).filter(Boolean))].join(', ') || undefined,
-        }, {
-            onSuccess: ({data}) => {
-                setPreviousDescription(draft.description);
-                update({description: data.description});
-            },
-            onError: () => showError(t`The AI couldn't rewrite your text this time. Try again in a moment.`),
-        });
     };
 
     const coverFile = () => posterFile.current ?? (poster ? dataUrlToFile(poster) : null);
@@ -481,26 +464,6 @@ const EventAssistant = () => {
                       value={draft.description} maxLength={5000} aria-label={t`Description`}
                       placeholder={t`E.g. A night of shatta and afro with the best DJs of the island.`}
                       onChange={(event) => update({description: event.currentTarget.value})}/>
-            {aiEnabled && (
-                <div className={classes.aiRow}>
-                    <span/>
-                    <div className={classes.aiActions}>
-                        {previousDescription !== null && (
-                            <button type="button" className={classes.smallLink} onClick={() => {
-                                update({description: previousDescription});
-                                setPreviousDescription(null);
-                            }}>
-                                <Trans>Go back to my text</Trans>
-                            </button>
-                        )}
-                        <Button type="button" radius="md" size="xs" className={classes.aiButton}
-                                leftSection={<IconSparkles size={14}/>} loading={improveDescription.isPending}
-                                disabled={draft.description.trim().length < 10} onClick={handleImprove}>
-                            <Trans>Improve with AI</Trans>
-                        </Button>
-                    </div>
-                </div>
-            )}
             {footer()}
         </>
     );

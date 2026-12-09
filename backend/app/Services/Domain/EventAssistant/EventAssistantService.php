@@ -27,6 +27,8 @@ class EventAssistantService
 
     private const NO_DATES_IN_TEXT = 'Never write a date, a day of the week, an hour or a price in the description: they are shown elsewhere on the page and a wrong one would mislead buyers.';
 
+    private const CALL_TO_ACTION = 'The text must sell tickets: open with what makes this event unmissable, make the reader picture themselves there, and always end with a short, direct call to book on this page, such as "Prenez vos places dès maintenant" or "Réservez vite la vôtre". For a free event, invite them to book their free place. Never invent a sold out risk, a limited stock or a deadline that the details do not give.';
+
     private const HUMAN_TONE = 'Write like a person from Mayotte would, warm and simple. Never use dashes (no "-", "–" or "—" as punctuation), bullet points, the "·" sign, emojis or markdown.';
 
     private const MAX_OCCURRENCES = 10;
@@ -76,7 +78,7 @@ class EventAssistantService
                 'capacity is the number of places only when the poster states it, otherwise null.',
                 'category is the type of event that fits best, among the allowed values.',
                 'facts: every other useful detail written on the poster (artists, DJs, programme, organisers, partners), in a few words, or null.',
-                'description: two or three short sentences in French presenting the event, based only on the poster. '.self::NO_DATES_IN_TEXT.' '.self::HUMAN_TONE,
+                'description: two or three short sentences in French presenting the event, based only on the poster. '.self::NO_DATES_IN_TEXT.' '.self::CALL_TO_ACTION.' '.self::HUMAN_TONE,
             ]),
             content: [
                 [
@@ -237,6 +239,7 @@ class EventAssistantService
                 'Write in French, addressing the reader with "vous", in two or three short paragraphs separated by a blank line, plain text without markdown or links.',
                 'Make people want to come, stay factual, invent nothing. If the search finds nothing useful, write from the details you were given.',
                 self::NO_DATES_IN_TEXT,
+                self::CALL_TO_ACTION,
                 self::HUMAN_TONE,
             ]),
             content: [[
@@ -279,6 +282,7 @@ class EventAssistantService
                 'Make it clear, warm and good for search engines (name the event and the place naturally), but keep every fact from the original and invent nothing.',
                 'When several venues are given, the event happens on several dates and the same text is shown for each of them: present the tour as a whole and never single out one venue as "here".',
                 self::NO_DATES_IN_TEXT,
+                self::CALL_TO_ACTION,
                 self::HUMAN_TONE,
             ]),
             content: [[
