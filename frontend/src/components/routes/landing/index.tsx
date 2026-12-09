@@ -510,7 +510,7 @@ const Landing = () => {
                         </div>
                         <p className={classes.registerNote}>
                             {t`Prefer to get started on your own?`}{" "}
-                            <Link to="/auth/register">{t`Create an account`}</Link>
+                            <Link to="/creer-evenement">{t`Create an account`}</Link>
                         </p>
                     </div>
                 </section>
