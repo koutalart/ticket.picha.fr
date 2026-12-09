@@ -9,7 +9,7 @@ import {AxiosError} from "axios";
 import classes from "./CheckIn.module.scss";
 import {ActionIcon, Modal} from "@mantine/core";
 import {SearchBar} from "../../common/SearchBar";
-import {IconInfoCircle, IconQrcode, IconVolume, IconVolumeOff} from "@tabler/icons-react";
+import {IconInfoCircle, IconQrcode, IconScan, IconVolume, IconVolumeOff} from "@tabler/icons-react";
 import {QRScannerComponent, QrScanOutcome} from "../../common/AttendeeCheckInTable/QrScanner.tsx";
 import {useGetCheckInListAttendees} from "../../../queries/useGetCheckInListAttendeesPublic.ts";
 import {useCreateCheckInPublic} from "../../../mutations/useCreateCheckInPublic.ts";
@@ -472,9 +472,13 @@ const CheckIn = () => {
                             placeholder={t`Search by name, order #, attendee # or email...`}
                         />
                         <Button variant={'light'} size={'md'} className={classes.scanButton}
-                                onClick={() => setScannerSelectionOpen(true)} leftSection={<IconQrcode/>}>
+                                onClick={() => setQrScannerOpen(true)} leftSection={<IconQrcode/>}>
                             {t`Scan`}
                         </Button>
+                        <ActionIcon aria-label={t`USB/HID Scanner`} variant={'light'} size={'xl'} visibleFrom={'sm'}
+                                    onClick={() => setScannerSelectionOpen(true)}>
+                            <IconScan size={24}/>
+                        </ActionIcon>
                         <ActionIcon 
                             aria-label={isSoundOn ? t`Turn sound off` : t`Turn sound on`} 
                             variant={'light'} 
@@ -485,7 +489,7 @@ const CheckIn = () => {
                         </ActionIcon>
                         <ActionIcon aria-label={t`Scan`} variant={'light'} size={'xl'}
                                     className={classes.scanIcon}
-                                    onClick={() => setScannerSelectionOpen(true)}>
+                                    onClick={() => setQrScannerOpen(true)}>
                             <IconQrcode size={32}/>
                         </ActionIcon>
                     </div>
