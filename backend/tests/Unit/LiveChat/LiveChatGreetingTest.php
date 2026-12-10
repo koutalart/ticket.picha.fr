@@ -104,4 +104,16 @@ class LiveChatGreetingTest extends TestCase
 
         $this->assertNull(LiveChatService::venueName((new EventDomainObject)->setEventSettings($settings)));
     }
+
+    public function test_the_venue_is_not_repeated_when_the_title_already_names_it(): void
+    {
+        $this->assertSame(
+            'Bonjour ! Une question sur Wawa, 72 H à Mayotte ? Je te réponds tout de suite.',
+            LiveChatService::greeting(true, 'Wawa, 72 H à Mayotte : 5/5', '5/5'),
+        );
+        $this->assertSame(
+            'Bonjour ! Une question sur Soirée 5/5 Live ? Je te réponds tout de suite.',
+            LiveChatService::greeting(true, 'Soirée 5/5 Live', '5/5'),
+        );
+    }
 }
