@@ -14,6 +14,7 @@ use HiEvents\Models\Event;
 use HiEvents\Repository\Interfaces\OrganizerSmsSettingRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Sms\DTO\UpdateOrganizerSmsSettingsDTO;
 use HiEvents\Services\Application\Handlers\Sms\UpdateOrganizerSmsSettingsHandler;
+use HiEvents\Services\Domain\LiveChat\LiveChatService;
 use HiEvents\Services\Domain\Sms\SmsAssistantService;
 use HiEvents\Services\Domain\Sms\SmsSettingsService;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
@@ -52,13 +53,13 @@ class LiveChatStyleTest extends TestCase
         $this->app->instance(ClaudeStructuredOutputClient::class, $claude);
     }
 
-    public function test_config_is_messaging_without_avatar_by_default(): void
+    public function test_config_is_messaging_with_anicka_avatar_by_default(): void
     {
         $this->getJson("/public/organizers/{$this->organizerId}/live-chat")
             ->assertOk()
             ->assertJsonPath('data.enabled', true)
             ->assertJsonPath('data.style', 'MESSAGING')
-            ->assertJsonPath('data.avatar_url', null);
+            ->assertJsonPath('data.avatar_url', fn ($url) => str_ends_with((string) $url, LiveChatService::DEFAULT_AVATAR_PATH));
     }
 
     public function test_new_settings_rows_default_to_the_messaging_style(): void
@@ -102,7 +103,7 @@ class LiveChatStyleTest extends TestCase
         ]);
 
         $this->getJson("/public/organizers/{$this->organizerId}/live-chat")
-            ->assertJsonPath('data.avatar_url', null);
+            ->assertJsonPath('data.avatar_url', fn ($url) => str_ends_with((string) $url, LiveChatService::DEFAULT_AVATAR_PATH));
     }
 
     public function test_handler_saves_the_chosen_style(): void

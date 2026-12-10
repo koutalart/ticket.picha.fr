@@ -21,6 +21,7 @@ use HiEvents\Services\Domain\Sms\DTO\SmsCustomerOrderDTO;
 use HiEvents\Services\Domain\Sms\SmsAssistantReplyGenerator;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
 use HiEvents\Services\Infrastructure\AI\DTO\ClaudeStructuredAnswerDTO;
+use HiEvents\Services\Infrastructure\AnickaMemory\AnickaMemoryReader;
 use Illuminate\Config\Repository;
 use Mockery;
 use Mockery\MockInterface;
@@ -183,6 +184,7 @@ class SmsAssistantReplyGeneratorTest extends TestCase
             $this->callRepository,
             new Repository(['services' => ['anthropic' => ['sms_assistant_daily_limit' => $dailyLimit]]]),
             new NullLogger,
+            new AnickaMemoryReader(new Repository([]), new NullLogger),
         );
     }
 
