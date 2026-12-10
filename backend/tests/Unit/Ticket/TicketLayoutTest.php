@@ -44,7 +44,7 @@ class TicketLayoutTest extends TestCase
         $layout = $this->builder()->build($this->ticket());
 
         $zpl = (new ZplTicketRenderer)->render($layout);
-        self::assertStringContainsString('^FO366,268^BQN,2,9^FDQA,A-SFMVW8P^FS', $zpl);
+        self::assertStringContainsString('^FO400,268^BQN,2,9^FDQA,A-SFMVW8P^FS', $zpl);
 
         $png = (new PngTicketRenderer)->render($layout);
         $image = new Imagick;
@@ -117,7 +117,7 @@ class TicketLayoutTest extends TestCase
         ));
 
         self::assertCount(1, $name);
-        self::assertSame(132, $name[0]->y);
+        self::assertSame(124, $name[0]->y);
     }
 
     public function test_no_sponsor_block_without_logo_or_name(): void

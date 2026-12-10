@@ -22,7 +22,15 @@ class TicketLayoutBuilder
 
     private const FOOTER_Y = 540;
 
-    private const QR_X = 366;
+    private const QR_X = 400;
+
+    private const QR_SIZE = 189;
+
+    private const HEADER_LEFT = 30;
+
+    private const HEADER_HALF = 279;
+
+    private const HEADER_RIGHT = 330;
 
     private const QR_Y = 268;
 
@@ -62,33 +70,33 @@ class TicketLayoutBuilder
      */
     private function header(TicketDataDTO $ticket): array
     {
-        $sponsor = $this->convertImage($ticket->sponsorLogo, 157, 67);
+        $sponsor = $this->convertImage($ticket->sponsorLogo, 200, 67);
         $sponsorName = $this->field($ticket->sponsorName, 40);
 
         if ($sponsor === null && $sponsorName === '') {
-            $logo = $this->convertImage($ticket->organizerLogo, 220, 100);
+            $logo = $this->convertImage($ticket->organizerLogo, 400, 110);
             if ($logo !== null) {
-                return [new TicketGraphicElement(intdiv(self::SIZE - $logo->width, 2), 30 + intdiv(100 - $logo->height, 2), $logo)];
+                return [new TicketGraphicElement(intdiv(self::SIZE - $logo->width, 2), 26 + intdiv(110 - $logo->height, 2), $logo)];
             }
 
             return [new TicketTextElement(37, 52, 40, 34, $this->field($ticket->sellerName, 40), 565, 'C', 2)];
         }
 
         $elements = [];
-        $logo = $this->convertImage($ticket->organizerLogo, 112, 94);
+        $logo = $this->convertImage($ticket->organizerLogo, 250, 100);
         $elements[] = $logo !== null
-            ? new TicketGraphicElement(146 + intdiv(112 - $logo->width, 2), 34 + intdiv(94 - $logo->height, 2), $logo)
-            : new TicketTextElement(100, 62, 30, 26, $this->field($ticket->sellerName, 30), 204, 'C', 2);
+            ? new TicketGraphicElement(self::HEADER_LEFT + intdiv(self::HEADER_HALF - $logo->width, 2), 34 + intdiv(100 - $logo->height, 2), $logo)
+            : new TicketTextElement(self::HEADER_LEFT, 62, 30, 26, $this->field($ticket->sellerName, 30), self::HEADER_HALF, 'C', 2);
 
-        $elements[] = new TicketBoxElement(318, 63, 3, 62, 3);
-        $elements[] = new TicketTextElement(400, 44, 15, 13, $this->field(__('Sponsor'), 16), 122, 'R');
+        $elements[] = new TicketBoxElement(318, 46, 3, 84, 3);
+        $elements[] = new TicketTextElement(self::HEADER_RIGHT, 30, 15, 13, $this->field(__('Sponsor'), 16), self::HEADER_HALF, 'C');
         if ($sponsor !== null) {
-            $elements[] = new TicketGraphicElement(366 + intdiv(157 - $sponsor->width, 2), 62, $sponsor);
+            $elements[] = new TicketGraphicElement(self::HEADER_RIGHT + intdiv(self::HEADER_HALF - $sponsor->width, 2), 52 + intdiv(67 - $sponsor->height, 2), $sponsor);
             if ($sponsorName !== '') {
-                $elements[] = new TicketTextElement(346, 132, 15, 13, $this->field($sponsorName, 26), 197, 'C');
+                $elements[] = new TicketTextElement(self::HEADER_RIGHT, 124, 15, 13, $this->field($sponsorName, 26), self::HEADER_HALF, 'C');
             }
         } else {
-            $elements[] = new TicketTextElement(346, mb_strlen($sponsorName) > 14 ? 68 : 80, 26, 22, $this->field($sponsorName, 28), 197, 'C', 2);
+            $elements[] = new TicketTextElement(self::HEADER_RIGHT, mb_strlen($sponsorName) > 14 ? 68 : 80, 26, 22, $this->field($sponsorName, 28), self::HEADER_HALF, 'C', 2);
         }
 
         return $elements;
@@ -109,11 +117,11 @@ class TicketLayoutBuilder
         };
 
         return [
-            new TicketTextElement(37, 150, 15, 15, $this->spaced(mb_strtoupper(__('Event')))),
+            new TicketTextElement(37, 150, 15, 15, $this->spaced(mb_strtoupper(__('Event'))), 565, 'C'),
             $length <= 38
-                ? new TicketTextElement(37, $y, $height, $width, $title)
-                : new TicketTextElement(37, $y, $height, $width, $title, 565, 'L', 2),
-            new TicketBoxElement(37, 236, 100, 6, 3, 1),
+                ? new TicketTextElement(37, $y, $height, $width, $title, 565, 'C')
+                : new TicketTextElement(37, $y, $height, $width, $title, 565, 'C', 2),
+            new TicketBoxElement(intdiv(self::SIZE - 100, 2), 236, 100, 6, 3, 1),
         ];
     }
 
@@ -162,25 +170,25 @@ class TicketLayoutBuilder
 
         $seller = $ticket->showSeller ? $this->field($ticket->sellerName, 30) : '';
         if ($seller !== '') {
-            $elements[] = new TicketTextElement(324, 254, 17, 15, $this->field(__('Seller: :name', ['name' => $seller]), 40), 272, 'C');
+            $elements[] = new TicketTextElement(self::QR_X + intdiv(self::QR_SIZE, 2) - 136, 254, 17, 15, $this->field(__('Seller: :name', ['name' => $seller]), 40), 272, 'C');
         }
 
         if ($ticket->status !== TicketDataDTO::STATUS_VALID) {
             $label = $ticket->status === TicketDataDTO::STATUS_CANCELLED
                 ? __('Cancelled')
                 : __('Awaiting payment');
-            $elements[] = new TicketBoxElement(self::QR_X, self::QR_Y + 10, 189, 189, 4);
-            $elements[] = new TicketTextElement(self::QR_X, self::QR_Y + 82, 30, 25, $this->field(mb_strtoupper($label), 40), 189, 'C', 2);
+            $elements[] = new TicketBoxElement(self::QR_X, self::QR_Y + 10, self::QR_SIZE, self::QR_SIZE, 4);
+            $elements[] = new TicketTextElement(self::QR_X, self::QR_Y + 82, 30, 25, $this->field(mb_strtoupper($label), 40), self::QR_SIZE, 'C', 2);
 
             return $elements;
         }
 
         $elements[] = new TicketQrElement(self::QR_X, self::QR_Y, self::QR_MAGNIFICATION, $publicId);
-        $elements[] = new TicketTextElement(344, 484, 24, 22, $this->spaced($this->shortCode($publicId)), 232, 'C');
+        $elements[] = new TicketTextElement(self::QR_X + intdiv(self::QR_SIZE, 2) - 116, 484, 24, 22, $this->spaced($this->shortCode($publicId)), 232, 'C');
 
         $name = $this->field($ticket->attendeeName, 28);
         if ($name !== '') {
-            $elements[] = new TicketTextElement(344, 512, 17, 15, $name, 232, 'C');
+            $elements[] = new TicketTextElement(self::QR_X + intdiv(self::QR_SIZE, 2) - 116, 512, 17, 15, $name, 232, 'C');
         }
 
         return $elements;
