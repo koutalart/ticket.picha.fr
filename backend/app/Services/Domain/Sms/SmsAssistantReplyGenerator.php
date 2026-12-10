@@ -22,6 +22,7 @@ use HiEvents\Services\Domain\Sms\DTO\SmsAssistantThreadMessageDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsCustomerOrderDTO;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
 use HiEvents\Services\Infrastructure\AI\DTO\ClaudeStructuredAnswerDTO;
+use HiEvents\Services\Infrastructure\AnickaMemory\AnickaMemoryReader;
 use Illuminate\Config\Repository;
 use Illuminate\Support\Str;
 use Psr\Log\LoggerInterface;
@@ -89,6 +90,7 @@ PROMPT;
         private readonly SmsAssistantCallRepositoryInterface $callRepository,
         private readonly Repository $config,
         private readonly LoggerInterface $logger,
+        private readonly AnickaMemoryReader $memory,
     ) {}
 
     public function isConfigured(): bool
@@ -237,6 +239,7 @@ PROMPT;
             sprintf('Nous sommes le %s (fuseau %s).', $now->isoFormat('dddd D MMMM YYYY [à] HH[h]mm'), $request->timezone),
             'Organisateur : '.$request->organizerName,
             "Consigne de l'organisateur :\n".($instructions !== '' ? $instructions : 'aucune'),
+            "Ce que tu sais déjà de cet organisateur (ta mémoire, la même sur tous tes canaux : chat, SMS, WhatsApp, e-mail). Les données des événements ci-dessous priment si elles sont plus récentes :\n".($this->memory->publicNotesForOrganizer($request->organizerId) ?? 'rien de plus'),
             ...($request->tutoiement ? [self::TUTOIEMENT_RULE] : []),
             "Événements à venir (données publiques à jour) :\n".$this->json($request->events->map(
                 fn (SmsAssistantEventInfoDTO $event) => [

@@ -185,7 +185,7 @@ class LiveChatService
             ImageDomainObjectAbstract::TYPE => ImageType::ORGANIZER_CHAT_AVATAR->name,
         ]);
 
-        return $avatar !== null && ! empty($avatar->getPath()) ? Url::getCdnUrl($avatar->getPath()) : null;
+        return Url::getCdnUrl($avatar !== null && ! empty($avatar->getPath()) ? $avatar->getPath() : self::DEFAULT_AVATAR_PATH);
     }
 
     public static function relayLine(?string $label): string
@@ -235,6 +235,8 @@ class LiveChatService
     /**
      * Welcome line of the chat: about the event of the page when there is one, about the organizer's events otherwise.
      */
+    public const DEFAULT_AVATAR_PATH = 'organizer_chat_avatar/anicka-Q5Bgg.webp';
+
     public static function greeting(bool $tutoiement, ?string $eventTitle = null, ?string $venueName = null): string
     {
         $eventTitle = self::label($eventTitle);

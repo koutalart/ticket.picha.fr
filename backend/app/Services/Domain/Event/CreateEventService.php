@@ -212,6 +212,7 @@ class CreateEventService
             'continue_button_text' => __('Continue'),
             'support_email' => $organizer->getEmail(),
             'embedded_registration_enabled' => true,
+            'sms_registration_confirmation_enabled' => true,
 
             'payment_providers' => [PaymentProviders::STRIPE->value],
             'offline_payment_instructions' => null,
