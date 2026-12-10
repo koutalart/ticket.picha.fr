@@ -246,6 +246,10 @@ class LiveChatService
 
         $locale = $tutoiement ? CustomerLocale::FRENCH_TUTOIEMENT : 'fr';
         $venueName = self::shortVenueName($venueName);
+        if ($venueName !== '' && mb_stripos($eventTitle, $venueName) !== false) {
+            $eventTitle = trim((string) preg_replace('/\s*[:|@-]\s*'.preg_quote($venueName, '/').'\s*$/iu', '', $eventTitle)) ?: $eventTitle;
+            $venueName = '';
+        }
         if ($venueName !== '' && str_starts_with($locale, 'fr')) {
             $venueName = self::frenchPlace($venueName);
         }
