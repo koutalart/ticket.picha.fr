@@ -39,10 +39,16 @@ class CreateEventFromAssistantAction extends BaseAction
                 end_date: $request->validated('end_date'),
                 venue: $request->validated('venue'),
                 description: $request->validated('description'),
-                price: (float) $request->validated('price'),
+                price: (float) ($request->validated('price') ?? 0),
                 online_quantity: $request->validated('online_quantity') !== null ? (int) $request->validated('online_quantity') : null,
                 box_office_quantity: $request->validated('box_office_quantity') !== null ? (int) $request->validated('box_office_quantity') : null,
                 category: $request->validated('category'),
+                tickets: array_map(static fn (array $ticket) => [
+                    'title' => trim((string) $ticket['title']),
+                    'price' => (float) $ticket['price'],
+                    'quantity' => isset($ticket['quantity']) ? (int) $ticket['quantity'] : null,
+                ], $request->validated('tickets') ?? []),
+                publish: (bool) $request->validated('publish'),
             ));
         } catch (OrganizerNotFoundException $exception) {
             throw ValidationException::withMessages(['organizer_id' => $exception->getMessage()]);

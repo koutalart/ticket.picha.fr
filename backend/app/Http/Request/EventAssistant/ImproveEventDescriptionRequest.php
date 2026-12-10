@@ -13,7 +13,7 @@ class ImproveEventDescriptionRequest extends BaseRequest
         return [
             'description' => ['required', 'string', 'min:10', 'max:5000'],
             'title' => ['nullable', 'string', 'max:150'],
-            'venue' => ['nullable', 'string', 'max:255'],
+            'venue' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

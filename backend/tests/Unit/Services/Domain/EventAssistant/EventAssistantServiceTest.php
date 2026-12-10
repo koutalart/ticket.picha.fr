@@ -120,4 +120,64 @@ class EventAssistantServiceTest extends TestCase
         self::assertStringContainsString('DJ Kaz, live band', $sent['content'][0]['text']);
         self::assertStringContainsString('Never write a date', $sent['system']);
     }
+
+    public function test_tour_poster_gives_one_occurrence_per_date_and_every_price(): void
+    {
+        $draft = $this->service([
+            'title' => 'Happy Birthday Wawa',
+            'start_date' => '2026-12-11T20:00',
+            'end_date' => null,
+            'venue' => '5/5, Mamoudzou, Ocean Bambo, Bandrélé',
+            'description' => 'Wawa fête son anniversaire — trois soirs, trois villes.',
+            'price' => null,
+            'capacity' => null,
+            'category' => 'CONCERT',
+            'facts' => 'Wawa, Terrell, Harena',
+            'occurrences' => [
+                ['start_date' => '2026-12-13T20:00', 'end_date' => null, 'venue' => 'La Marine, Acoua', 'tickets' => [['title' => 'Prévente', 'price' => 20], ['title' => 'Sur place', 'price' => 25]]],
+                ['start_date' => '2026-12-11T20:00', 'end_date' => '2026-12-11T19:00', 'venue' => '5/5, Mamoudzou', 'tickets' => [['title' => 'Prévente', 'price' => 25], ['title' => 'Sur place', 'price' => 30]]],
+                ['start_date' => '2026-12-12T20:00', 'end_date' => null, 'venue' => 'Ocean Bambo, Bandrélé', 'tickets' => [['title' => 'Prévente', 'price' => 25], ['title' => 'Sur place', 'price' => 30], ['title' => 'VIP', 'price' => 300]]],
+                ['start_date' => 'samedi', 'end_date' => null, 'venue' => 'Nulle part', 'tickets' => []],
+            ],
+            'tickets' => [
+                ['title' => 'Prévente', 'price' => 25],
+                ['title' => 'Sur place', 'price' => 30],
+                ['title' => 'VIP', 'price' => -1],
+            ],
+        ], $sent)->readPoster($this->poster(800, 600), 'Indian/Mayotte');
+
+        self::assertSame(['2026-12-11T20:00', '2026-12-12T20:00', '2026-12-13T20:00'], array_column($draft->occurrences, 'start_date'));
+        self::assertSame(['5/5, Mamoudzou', 'Ocean Bambo, Bandrélé', 'La Marine, Acoua'], array_column($draft->occurrences, 'venue'));
+        self::assertNull($draft->occurrences[0]['end_date'], 'an end before the start is dropped');
+        self::assertSame('5/5, Mamoudzou', $draft->venue, 'venues are never merged');
+        self::assertSame('2026-12-11T20:00', $draft->start_date);
+        self::assertSame([['title' => 'Prévente', 'price' => 25.0], ['title' => 'Sur place', 'price' => 30.0]], $draft->tickets);
+        self::assertSame(25.0, $draft->price);
+        self::assertSame(['Prévente', 'Sur place', 'VIP'], array_column($draft->occurrences[1]['tickets'], 'title'));
+        self::assertSame([20.0, 25.0], array_column($draft->occurrences[2]['tickets'], 'price'));
+        self::assertSame('Wawa fête son anniversaire, trois soirs, trois villes.', $draft->description);
+        self::assertStringContainsString('Never use dashes', $sent['system']);
+        self::assertContains('occurrences', $sent['schema']['required']);
+    }
+
+    public function test_a_single_price_becomes_a_ticket(): void
+    {
+        $draft = $this->service([
+            'title' => 'Soirée', 'start_date' => '2026-12-20T21:00', 'end_date' => null, 'venue' => null,
+            'description' => null, 'price' => 0, 'capacity' => null, 'category' => null, 'facts' => null,
+            'occurrences' => [], 'tickets' => [],
+        ])->readPoster($this->poster(800, 600), 'Indian/Mayotte');
+
+        self::assertSame([['title' => 'Entrée gratuite', 'price' => 0.0]], $draft->tickets);
+        self::assertSame([], $draft->occurrences);
+    }
+
+    public function test_improved_description_loses_its_dashes(): void
+    {
+        $text = $this->service(['description' => "- Une soirée au 5/5 – avec DJ Kaz · à Mamoudzou.\n— Venez nombreux."], $sent)
+            ->improveDescription('Une soirée au 5/5 avec des DJ.', 'Triangle', null);
+
+        self::assertSame("Une soirée au 5/5, avec DJ Kaz, à Mamoudzou.\nVenez nombreux.", $text);
+        self::assertStringContainsString('Never use dashes', $sent['system']);
+    }
 }

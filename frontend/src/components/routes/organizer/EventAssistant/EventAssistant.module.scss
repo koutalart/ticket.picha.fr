@@ -1,9 +1,9 @@
-$cream: #f8f7f4;
-$ink: #0b0b12;
-$muted: #6b6b73;
-$line: #e4e2dd;
-$violet: #6d28d9;
-$serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+$cream: #f7f6fa;
+$ink: #14121c;
+$muted: #6b6878;
+$line: #e6e3ee;
+$violet: #40296c;
+$serif: 'Outfit', sans-serif;
 
 .page {
   min-height: 100vh;
@@ -15,6 +15,10 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
 .header {
   padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 
   @media (max-width: 600px) {
     padding: 16px;
@@ -34,7 +38,12 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
 .content {
   width: 100%;
-  max-width: 920px;
+  max-width: 640px;
+}
+
+.contentWide {
+  width: 100%;
+  max-width: 680px;
 }
 
 .contentNarrow {
@@ -50,10 +59,10 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 .title {
   font-family: $serif;
   font-weight: 700;
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
+  font-size: clamp(28px, 4.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
 }
 
 .subtitle {
@@ -68,8 +77,8 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 .dropzone {
   width: 100%;
   background: #fff;
-  border: 2px dashed #cfcbc3;
-  border-radius: 32px;
+  border: 2px dashed #d6d1e2;
+  border-radius: 16px;
   padding: 56px 24px;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
@@ -77,7 +86,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   &:hover,
   &[data-accept] {
     border-color: $ink;
-    background: #fdfcfa;
+    background: #faf9fc;
   }
 
   &[data-reject] {
@@ -93,7 +102,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .dropzoneIcon {
-  color: $violet;
+  color: $muted;
 }
 
 .dropzoneTitle {
@@ -108,9 +117,12 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .fakeButton {
-  background: $ink;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: $violet;
   color: #fff;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 12px 28px;
   font-weight: 600;
   font-size: 16px;
@@ -118,14 +130,15 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .noPosterLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 24px;
   background: none;
   border: 0;
   padding: 6px;
   color: $muted;
   font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 
   &:hover {
@@ -164,7 +177,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   gap: 32px;
   background: #fff;
   border: 1.5px solid $line;
-  border-radius: 28px;
+  border-radius: 16px;
   padding: 32px;
 
   @media (max-width: 760px) {
@@ -299,7 +312,7 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .segmented {
-  background: #f1efeb;
+  background: #efedf4;
   height: 48px;
   padding: 4px;
 }
@@ -333,6 +346,9 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .smallLink {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -393,13 +409,13 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .primaryButton {
-  background: $ink;
+  background: $violet;
   height: 56px;
   padding: 0 28px;
   font-size: 17px;
 
   &:hover {
-    background: #26262f;
+    background: #34215a;
   }
 }
 
@@ -425,7 +441,357 @@ $serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 .fieldHint {
-  margin: -12px 0 0;
+  margin: 12px 0 0;
   color: $muted;
   font-size: 13px;
+}
+
+// Step by step flow
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.saved {
+  color: $muted;
+  font-size: 13px;
+}
+
+.progress {
+  height: 3px;
+  background: $line;
+  margin: 0 32px;
+  border-radius: 3px;
+  overflow: hidden;
+
+  @media (max-width: 600px) {
+    margin: 0 16px;
+  }
+}
+
+.progressBar {
+  height: 100%;
+  background: $violet;
+  transition: width 250ms ease;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 0;
+  & > svg {
+    color: $violet;
+  }
+  padding: 24px;
+  background: #fff;
+  border: 1.5px solid $line;
+  border-radius: 16px;
+  text-align: left;
+  color: $ink;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+
+  &:hover {
+    border-color: $violet;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    min-height: 0;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ece7f6;
+  color: $violet;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: auto;
+}
+
+.choiceTitle {
+  font-family: $serif;
+  font-weight: 700;
+  font-size: 21px;
+}
+
+.choiceText {
+  color: $muted;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.occurrence {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  > * {
+    width: 100%;
+  }
+
+  > button {
+    width: auto;
+  }
+}
+
+.occurrenceRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  > button {
+    margin-top: 16px;
+  }
+}
+
+.grow {
+  flex: 1;
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1.5px dashed $line;
+  border-radius: 10px;
+  background: none;
+  color: $muted;
+  font-size: 15px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $ink;
+    color: $ink;
+  }
+}
+
+.ticketRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+
+  &:has(.ticketName) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+
+    > button {
+      margin-top: 12px;
+    }
+
+    &.withLabels > button {
+      margin-top: 36px;
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+      .ticketName {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+.ticketName {
+  min-width: 0;
+}
+
+.aiRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.aiHint {
+  color: $muted;
+  font-size: 13px;
+}
+
+.aiActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aiButton {
+  background: $violet;
+  color: #fff;
+
+  &:hover {
+    background: #34215a;
+  }
+}
+
+.summaryPoster {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1.5px solid $line;
+  margin-bottom: 16px;
+}
+
+.summary {
+  background: #fff;
+  border: 1.5px solid $line;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+}
+
+.summaryContent {
+  min-width: 0;
+}
+
+.summaryLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+  margin-bottom: 4px;
+}
+
+.summaryValue {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: $muted;
+}
+
+.preLine {
+  white-space: pre-line;
+}
+
+.publishButton {
+  background: $violet;
+  height: 56px;
+  font-size: 17px;
+  margin-top: 20px;
+
+  &:hover {
+    background: #34215a;
+  }
+}
+
+.publishHint {
+  text-align: center;
+  color: $muted;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.modal {
+  background: $cream;
+}
+
+.modalHeader {
+  background: $cream;
+  align-items: flex-start;
+}
+
+.modalTitle {
+  color: $ink;
+  font-family: $serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.modalText {
+  color: $muted;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.modalEmail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #efedf4;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: $ink;
+  overflow-wrap: anywhere;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.groupTitle {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 8px 0 -4px;
+}
+
+.summaryGroup + .summaryGroup {
+  margin-top: 8px;
+}
+
+.hourHint {
+  margin: 0;
+  color: #b35c00;
+  font-size: 13px;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  margin-right: auto;
 }

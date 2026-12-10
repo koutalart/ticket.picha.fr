@@ -21,5 +21,9 @@ class CreateEventFromAssistantDTO extends BaseDataObject
         public readonly ?int $online_quantity,
         public readonly ?int $box_office_quantity,
         public readonly ?string $category = null,
+        /** @var array<int, array{title: string, price: float, quantity: ?int}> Several prices (presale, door, VIP), each its own ticket */
+        public readonly array $tickets = [],
+        /** Put the event on sale right away instead of keeping it as a draft */
+        public readonly bool $publish = false,
     ) {}
 }

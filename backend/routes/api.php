@@ -916,6 +916,11 @@ $router->prefix('/internal/booth')->middleware('throttle:600,1')->group(
  */
 $router->prefix('/public')->group(
     function (Router $router): void {
+        // Event creation assistant, before the account exists
+        $router->get('/event-assistant', GetEventAssistantStatusAction::class);
+        $router->post('/event-assistant/poster', ReadEventPosterAction::class)->middleware('throttle:10,60');
+        $router->post('/event-assistant/description', ImproveEventDescriptionAction::class)->middleware('throttle:20,60');
+
         // Events
         $router->get('/events/{event_id}', GetEventPublicAction::class);
         $router->get('/events/{event_id}/pages', GetEventPagesPublicAction::class);

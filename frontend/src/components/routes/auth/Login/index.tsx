@@ -81,7 +81,7 @@ const Login = () => {
                 <p>
                     <Trans>
                         Don't have an account?{' '}
-                        <NavLink to={`/auth/register${location.search}`}>
+                        <NavLink to={location.search ? `/auth/register${location.search}` : "/creer-evenement"}>
                             Sign up
                         </NavLink>
                     </Trans>
