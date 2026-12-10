@@ -1,10 +1,16 @@
 import {useEffect, useState} from "react";
 
 const SLOW_CONNECTIONS = ['slow-2g', '2g'];
+const IDLE_TIMEOUT_MS = 3000;
+const PURCHASE_FALLBACK_MS = 6000;
+const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+
+const isPurchasePath = () => /[?&]acheter=/.test(window.location.search);
 
 /**
- * The cover video only starts once the page has finished loading, so the poster and the
- * text show first. It is never loaded when the visitor saves data or is on a slow network.
+ * The cover video only starts once the page has loaded and the browser is idle, so the purchase form and the
+ * payment button are usable first. On a direct purchase link (?acheter=) it waits for the first interaction, or
+ * a few seconds. It is never loaded when the visitor saves data or is on a slow network. The file is untouched.
  */
 export const useDeferredCoverVideo = (videoUrl?: string | null): boolean => {
     const [allowed, setAllowed] = useState(false);
@@ -21,14 +27,42 @@ export const useDeferredCoverVideo = (videoUrl?: string | null): boolean => {
             return;
         }
 
-        const start = () => setAllowed(true);
+        const cleanups: Array<() => void> = [];
+        let done = false;
+        const start = () => {
+            if (!done) {
+                done = true;
+                setAllowed(true);
+            }
+        };
+
+        const whenIdle = () => {
+            if (isPurchasePath()) {
+                INTERACTION_EVENTS.forEach((name) => window.addEventListener(name, start, {once: true, passive: true}));
+                const timer = window.setTimeout(start, PURCHASE_FALLBACK_MS);
+                cleanups.push(() => {
+                    INTERACTION_EVENTS.forEach((name) => window.removeEventListener(name, start));
+                    window.clearTimeout(timer);
+                });
+                return;
+            }
+            if (typeof window.requestIdleCallback === 'function') {
+                const id = window.requestIdleCallback(start, {timeout: IDLE_TIMEOUT_MS});
+                cleanups.push(() => window.cancelIdleCallback(id));
+                return;
+            }
+            const timer = window.setTimeout(start, 1500);
+            cleanups.push(() => window.clearTimeout(timer));
+        };
+
         if (document.readyState === 'complete') {
-            const timer = window.setTimeout(start, 0);
-            return () => window.clearTimeout(timer);
+            whenIdle();
+        } else {
+            window.addEventListener('load', whenIdle, {once: true});
+            cleanups.push(() => window.removeEventListener('load', whenIdle));
         }
 
-        window.addEventListener('load', start, {once: true});
-        return () => window.removeEventListener('load', start);
+        return () => cleanups.forEach((cleanup) => cleanup());
     }, [videoUrl]);
 
     return allowed;
