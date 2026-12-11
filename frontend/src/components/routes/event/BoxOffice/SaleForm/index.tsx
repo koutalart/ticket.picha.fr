@@ -18,7 +18,6 @@ import {
 } from "@tabler/icons-react";
 import {TableSkeleton} from "../../../../common/TableSkeleton";
 import {useCreateBoxOfficeSale} from "../../../../../mutations/useCreateBoxOfficeSale.ts";
-import {useCheckInBoxOfficeAttendee} from "../../../../../mutations/useCheckInBoxOfficeAttendee.ts";
 import {useKioskTicketPrinter} from "../../../../../hooks/useKioskTicketPrinter.tsx";
 import {BoxOfficePaymentMethod, BoxOfficeSale} from "../../../../../api/box-office.client.ts";
 import {IdParam} from "../../../../../types.ts";
@@ -138,7 +137,6 @@ export const SaleForm = ({
     const errorHandler = useFormErrorResponseHandler();
     const isAdmin = useIsCurrentUserAdmin();
     const createSale = useCreateBoxOfficeSale();
-    const checkIn = useCheckInBoxOfficeAttendee();
     const callingCodeDigits = phoneCallingCode.replace(/\D/g, '') || '262';
     const {printTickets, printerPromptModal, isReprinting} = useKioskTicketPrinter({
         eventId,
@@ -341,10 +339,6 @@ export const SaleForm = ({
                 ? t`Ticket created — ${sale.attendee.public_id}`
                 : t`${soldAttendees.length} tickets created`);
             resetForNextSale();
-
-            if (variant === 'kiosk' && !isFreeCart) {
-                await Promise.allSettled(soldAttendeeIds.map((attendeePublicId) => checkIn.mutateAsync({eventId, attendeePublicId})));
-            }
 
             await printTickets(soldAttendeeIds);
         } catch (error: any) {
