@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services\Domain\Sms;
 
-use HiEvents\DomainObjects\Enums\CustomerAddressForm;
 use HiEvents\DomainObjects\Enums\SmsAssistantOutcome;
 use HiEvents\DomainObjects\Enums\SmsAutoReplySkipReason;
 use HiEvents\DomainObjects\Enums\SmsAutoReplyType;
@@ -30,12 +29,9 @@ use Illuminate\Support\Facades\Bus;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
-use Tests\Unit\Support\StaticCustomerLocaleResolver;
 
 class SmsAutoReplyServiceTest extends TestCase
 {
-    private StaticCustomerLocaleResolver $customerLocaleResolver;
-
     private const REPLY = 'Ça commence à 20h, ouverture des portes à 19h.';
 
     private const QUESTION = 'Bonsoir, ça commence à quelle heure ?';
@@ -107,19 +103,6 @@ class SmsAutoReplyServiceTest extends TestCase
         Bus::assertNotDispatched(SendSmsAutoReplyJob::class);
     }
 
-    public function test_router_holds_the_holding_reply_when_someone_else_is_talking_to_the_person(): void
-    {
-        $router = Mockery::mock(UneAnickaClient::class);
-        $router->shouldReceive('decide')
-            ->withArgs(fn (string $system, string $contact, string $channel) => $system === 'billetterie-attente' && $contact === '+262639000001' && $channel === 'sms')
-            ->andReturn(new UneAnickaDecisionDTO(false, 'R3', 'session-claude a écrit à 08:09'));
-
-        $check = $this->service($router)->check(3, 9, null, self::HOLDING);
-
-        self::assertFalse($check->isAllowed());
-        self::assertSame(SmsAutoReplySkipReason::ROUTER_HELD, $check->skipReason);
-    }
-
     public function test_router_lets_the_answer_leave_when_nobody_else_is_talking_to_the_person(): void
     {
         $router = Mockery::mock(UneAnickaClient::class);
@@ -154,8 +137,8 @@ class SmsAutoReplyServiceTest extends TestCase
     {
         $this->teamContactService->shouldReceive('findForPhone')->andReturn(collect(), collect([(new OrganizerTeamContactDomainObject)->setId(1)->setOrganizerId(8)]));
 
-        self::assertTrue($this->service()->check(3, 9, null, self::HOLDING)->isAllowed());
-        $this->assertSkipped(SmsAutoReplySkipReason::TEAM_CONTACT, null, self::HOLDING);
+        self::assertTrue($this->service()->check(3, 9, self::REPLY, null)->isAllowed());
+        $this->assertSkipped(SmsAutoReplySkipReason::TEAM_CONTACT, self::REPLY, null);
     }
 
     public function test_holding_reply_turned_off_sends_no_holding_reply_but_the_simple_answer_still_leaves(): void
@@ -171,17 +154,6 @@ class SmsAutoReplyServiceTest extends TestCase
         $this->conversationRepository->shouldReceive('findFirstWhere')->with(['id' => 3])
             ->andReturn($this->conversation()->setStatus('NEEDS_HUMAN'));
         $this->assertSkipped(SmsAutoReplySkipReason::HOLDING_DISABLED, self::REPLY, self::HOLDING);
-    }
-
-    public function test_default_holding_reply_never_mentions_a_team(): void
-    {
-        $this->settings->setAssistantHoldingReply(null);
-        $service = $this->service();
-
-        self::assertSame('Bonne question, je vérifie et je reviens vers vous très vite.', $service->holdingReplyFor($this->settings, null));
-
-        $this->customerLocaleResolver->addressForm = CustomerAddressForm::TU;
-        self::assertSame('Bonne question, je vérifie et je reviens vers toi très vite.', $service->holdingReplyFor($this->settings, null));
     }
 
     public function test_simple_answer_within_the_instructions_can_leave_on_its_own(): void
@@ -220,22 +192,22 @@ class SmsAutoReplyServiceTest extends TestCase
         $this->assertSkipped(SmsAutoReplySkipReason::EMPTY_REPLY, null, null);
     }
 
-    public function test_conversation_waiting_for_the_team_gets_only_the_holding_reply(): void
+    public function test_conversation_waiting_for_the_team_gets_no_automatic_reply(): void
     {
         $this->conversationRepository->shouldReceive('findFirstWhere')->with(['id' => 3])
             ->andReturn($this->conversation()->setStatus('NEEDS_HUMAN'));
 
-        $this->assertHolding();
+        $this->assertNoHoldingReply();
         $this->assertSkipped(SmsAutoReplySkipReason::EMPTY_REPLY, self::REPLY, null);
     }
 
-    public function test_assistant_needing_a_human_still_answers_with_the_holding_reply(): void
+    public function test_assistant_needing_a_human_sends_no_holding_reply(): void
     {
         $this->mockThread('Oui');
         $this->conversationRepository->shouldReceive('findFirstWhere')->with(['id' => 3])
             ->andReturn($this->conversation()->setStatus('NEEDS_HUMAN')->setDraftReply(null)->setDraftSource(null));
 
-        $this->assertHolding(null);
+        $this->assertNoHoldingReply(null);
     }
 
     public function test_draft_replaced_since_is_not_sent_at_all(): void
@@ -275,7 +247,7 @@ class SmsAutoReplyServiceTest extends TestCase
         }
     }
 
-    public function test_sensitive_cases_keep_the_answer_as_a_draft_and_send_only_the_holding_reply(): void
+    public function test_sensitive_cases_keep_the_answer_as_a_draft_and_send_nothing(): void
     {
         foreach ([
             'Je veux faire une réclamation',
@@ -292,7 +264,7 @@ class SmsAutoReplyServiceTest extends TestCase
             $this->messageRepository = Mockery::mock(SmsMessageRepositoryInterface::class);
             $this->mockThread($content);
 
-            $this->assertHolding(self::REPLY, $content);
+            $this->assertNoHoldingReply(self::REPLY, $content);
             $this->assertSkipped(SmsAutoReplySkipReason::EMPTY_REPLY, self::REPLY, null, $content);
         }
     }
@@ -301,12 +273,12 @@ class SmsAutoReplyServiceTest extends TestCase
     {
         $this->conversationRepository->shouldReceive('findFirstWhere')->with(['id' => 3])
             ->andReturn($this->conversation()->setDraftReply('Pour le remboursement, écrivez-nous.'));
-        $this->assertHolding('Pour le remboursement, écrivez-nous.');
+        $this->assertNoHoldingReply('Pour le remboursement, écrivez-nous.');
 
         $this->setUp();
         $this->messageRepository->shouldReceive('findLatestInbound')
             ->andReturn(collect([$this->inbound(7, 'Je suis en fauteuil roulant'), $this->inbound(9, self::QUESTION)]));
-        $this->assertHolding();
+        $this->assertNoHoldingReply();
     }
 
     public function test_opted_out_number_gets_nothing(): void
@@ -332,14 +304,14 @@ class SmsAutoReplyServiceTest extends TestCase
         $this->assertSkipped(SmsAutoReplySkipReason::OUTBOUND_AFTER_MESSAGE, null, self::HOLDING);
     }
 
-    public function test_no_second_holding_reply_in_a_row(): void
+    public function test_holding_reply_never_leaves_even_after_an_old_one(): void
     {
         $holding = (new SmsMessageDomainObject)->setId(8)->setDirection('OUTBOUND')->setAutoReplyType('HOLDING')
             ->setCreatedAt(now('UTC')->subMinutes(10)->toDateTimeString());
         $this->messageRepository->shouldReceive('findLatestForConversation')->with(3, 20)
             ->andReturn(collect([$holding, $this->inbound(9, self::QUESTION)]));
 
-        $this->assertSkipped(SmsAutoReplySkipReason::HOLDING_ALREADY_SENT, null, self::HOLDING);
+        $this->assertSkipped(SmsAutoReplySkipReason::HOLDING_DISABLED, null, self::HOLDING);
     }
 
     public function test_shared_line_checks_the_sms_of_every_organizer_of_the_line(): void
@@ -371,38 +343,7 @@ class SmsAutoReplyServiceTest extends TestCase
         $this->service()->keepWaitingForTeam($this->conversation()->setStatus('NEEDS_HUMAN'));
     }
 
-    public function test_default_holding_reply_says_tu_when_the_organizer_chose_it(): void
-    {
-        $service = $this->service();
-        $this->customerLocaleResolver->addressForm = CustomerAddressForm::TU;
-        $this->settings->setAssistantHoldingReply(null);
-
-        self::assertSame(
-            'Bonne question, je vérifie et je reviens vers toi très vite.',
-            $service->holdingReplyFor($this->settings, null),
-        );
-    }
-
-    public function test_holding_reply_comes_from_the_assistant_then_the_organizer_then_a_default(): void
-    {
-        $service = $this->service();
-        $fromAssistant = new SmsAssistantResultDTO(SmsAssistantOutcome::NEEDS_HUMAN, null, 'Invitation', holdingReply: self::HOLDING);
-
-        self::assertSame(self::HOLDING, $service->holdingReplyFor($this->settings, $fromAssistant));
-
-        $this->settings->setAssistantHoldingReply("Je regarde ça et je reviens vers vous.\n\nKultur'm");
-        self::assertSame("Je regarde ça et je reviens vers vous.\n\nKultur'm", $service->holdingReplyFor($this->settings, null));
-
-        $this->settings->setAssistantHoldingReply(null);
-        $default = $service->holdingReplyFor($this->settings, null);
-        self::assertNotSame('', $default);
-        self::assertStringNotContainsString("Kultur'm", $default);
-        foreach (['•', '·', '—', '–'] as $character) {
-            self::assertStringNotContainsString($character, $default);
-        }
-    }
-
-    public function test_safe_draft_is_queued_a_few_seconds_later_with_its_holding_reply(): void
+    public function test_safe_draft_is_queued_a_few_seconds_later_without_any_holding_reply(): void
     {
         Bus::fake();
 
@@ -412,20 +353,19 @@ class SmsAutoReplyServiceTest extends TestCase
         Bus::assertDispatched(SendSmsAutoReplyJob::class, fn (SendSmsAutoReplyJob $job) => $job->conversationId === 3
             && $job->messageId === 9
             && $job->answer === self::REPLY
-            && $job->holdingReply === self::HOLDING
+            && $job->holdingReply === null
             && $job->delay !== null);
     }
 
-    public function test_doubt_or_needs_human_queues_only_the_holding_reply(): void
+    public function test_doubt_or_needs_human_queues_nothing(): void
     {
         Bus::fake();
         $service = $this->service();
 
-        self::assertTrue($service->queueIfEligible(3, 9, new SmsAssistantResultDTO(SmsAssistantOutcome::DRAFT, self::REPLY, null, holdingReply: self::HOLDING)));
-        self::assertTrue($service->queueIfEligible(3, 9, new SmsAssistantResultDTO(SmsAssistantOutcome::NEEDS_HUMAN, null, 'Invitation', autoSendSafe: true, holdingReply: self::HOLDING)));
+        self::assertFalse($service->queueIfEligible(3, 9, new SmsAssistantResultDTO(SmsAssistantOutcome::DRAFT, self::REPLY, null, holdingReply: self::HOLDING)));
+        self::assertFalse($service->queueIfEligible(3, 9, new SmsAssistantResultDTO(SmsAssistantOutcome::NEEDS_HUMAN, null, 'Invitation', autoSendSafe: true, holdingReply: self::HOLDING)));
 
-        Bus::assertDispatchedTimes(SendSmsAutoReplyJob::class, 2);
-        Bus::assertNotDispatched(SendSmsAutoReplyJob::class, fn (SendSmsAutoReplyJob $job) => $job->answer !== null);
+        Bus::assertNotDispatched(SendSmsAutoReplyJob::class);
     }
 
     public function test_nothing_is_queued_when_the_setting_is_off_or_the_assistant_failed(): void
@@ -441,13 +381,9 @@ class SmsAutoReplyServiceTest extends TestCase
         Bus::assertNotDispatched(SendSmsAutoReplyJob::class);
     }
 
-    private function assertHolding(?string $answer = self::REPLY, string $message = ''): void
+    private function assertNoHoldingReply(?string $answer = self::REPLY, string $message = ''): void
     {
-        $check = $this->service()->check(3, 9, $answer, self::HOLDING);
-
-        self::assertTrue($check->isAllowed(), $message.' '.$check->skipReason?->name);
-        self::assertSame(SmsAutoReplyType::HOLDING, $check->type, $message);
-        self::assertSame(self::HOLDING, $check->content, $message);
+        $this->assertSkipped(SmsAutoReplySkipReason::HOLDING_DISABLED, $answer, self::HOLDING, $message);
     }
 
     private function assertSkipped(SmsAutoReplySkipReason $reason, ?string $answer = self::REPLY, ?string $holding = null, string $message = ''): void
@@ -476,7 +412,6 @@ class SmsAutoReplyServiceTest extends TestCase
             $this->messageRepository,
             $this->conversationService,
             $this->lineService,
-            $this->customerLocaleResolver = new StaticCustomerLocaleResolver,
             $this->teamContactService,
             $this->supervisorService,
             $router,

@@ -2026,7 +2026,7 @@ msgstr "Trợ lý"
 msgid "Assistant photo"
 msgstr "Ảnh trợ lý"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "Đã lưu cài đặt trợ lý"
 
@@ -7106,7 +7106,7 @@ msgstr "Phí cố định phải bằng 0 hoặc lớn hơn"
 msgid "Fixed Fee:"
 msgstr "Phí cố định:"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "đèn Flash không khả dụng trên thiết bị này"
 
@@ -7562,8 +7562,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "Chào {SMS_FIRST_NAME_VARIABLE}, cửa mở lúc 19 giờ."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Xin chào, vé vào cửa bao nhiêu và bữa tiệc ở đâu?"
 
@@ -7710,8 +7710,8 @@ msgid "Highlighted promo code"
 msgstr "Mã khuyến mãi nổi bật"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8223,7 +8223,7 @@ msgstr "Cơ quan và chính quyền địa phương"
 msgid "Instructions for Anicka"
 msgstr "Hướng dẫn cho Anicka"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "Hướng dẫn cho trợ lý"
 
@@ -10580,7 +10580,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "Mặc định tắt."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12524,8 +12524,8 @@ msgstr "Ngăn bán quá số lượng bằng cách chia sẻ tồn kho giữa nh
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "Xem trước"
 
@@ -13325,7 +13325,7 @@ msgstr "Hoàn tiền"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "Có thể hoàn tiền cho đến khi sự kiện bắt đầu, hoặc đến thời hạn đặt trong cài đặt sự kiện (Khác)."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "Hoàn tiền, khiếu nại, yêu cầu bất thường và câu hỏi không thể trả lời từ dữ liệu của bạn được đánh dấu \"Cần xử lý\" kèm lý do, không có gợi ý."
 
@@ -14005,9 +14005,13 @@ msgstr "Ảnh tròn hiển thị trên nút trò chuyện và trong cuộc trò 
 msgid "Runs the event"
 msgstr "Điều hành sự kiện"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "Biện pháp bảo vệ: tối đa một trả lời tự động cho mỗi SMS của khách, không gửi gì nếu bạn hoặc đội của bạn đã nhắn cho liên hệ sau đó, không trả lời một câu \"ok\" hay \"cảm ơn\" đơn giản và không bao giờ sau STOP. Khiếu nại, yêu cầu chỗ hoặc lời mời, báo chí, trẻ vị thành niên, khả năng tiếp cận, hoàn tiền và mọi nghi ngờ vẫn là gợi ý cần duyệt: không gửi gì, không có trả lời chờ, và cuộc trò chuyện vẫn ở trạng thái \"Cần xử lý\" cho đến khi có người thật sự trả lời."
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14147,7 +14151,7 @@ msgstr "San Francisco"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14222,7 +14226,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "Cho biết cần thay đổi gì (nội dung, hình ảnh, giờ). Bạn sẽ nhận được phiên bản mới."
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "Quét"
 
@@ -14740,8 +14744,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "Gửi phản hồi chờ khi trợ lý không thể trả lời"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "Gửi phản hồi chờ khi trợ lý không thể trả lời"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14826,7 +14830,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "Gửi Test"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15326,7 +15330,7 @@ msgstr "Smith"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "Trợ lý SMS"
 
@@ -15988,11 +15992,11 @@ msgstr "Cập nhật Webhook thành công"
 msgid "Suggest a reply"
 msgstr "Gợi ý câu trả lời"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "Gợi ý trả lời SMS của khách hàng"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "Câu trả lời gợi ý"
 
@@ -16347,7 +16351,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Trợ lý hiện không thể trả lời. Hãy để lại tin nhắn, ban tổ chức sẽ trả lời qua email."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "Trợ lý không thể gợi ý câu trả lời. Vui lòng thử lại."
@@ -16711,7 +16715,7 @@ msgstr "đường dây dùng chung"
 msgid "The show"
 msgstr "Chương trình"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "Trợ lý SMS chưa khả dụng trên nền tảng này."
@@ -17478,7 +17482,7 @@ msgstr "Cần theo dõi"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "Để có những lượt quét đầu tiên, hãy tải mã QR (menu ⋮, rồi PNG hoặc hình ảnh) và đặt lên áp phích, hoặc sao chép liên kết ngắn vào bio, story hay tin nhắn WhatsApp."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17537,7 +17541,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "Giọng điệu, điều nên nói hoặc không bao giờ nói, thông tin hữu ích. Ví dụ: xưng hô thân mật, ngắn gọn và thân thiện, mở cửa lúc 22 giờ."
 
@@ -17691,11 +17695,11 @@ msgstr "Thử email khác"
 msgid "Turkish"
 msgstr "Tiếng Thổ Nhĩ Kỳ"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "Tắt âm thanh"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "Bật âm thanh"
 
@@ -17708,7 +17712,7 @@ msgstr "Tắt âm thanh"
 msgid "Turn the sound on"
 msgstr "Bật âm thanh"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "Bật theo mặc định. Bạn có thể tắt bất cứ lúc nào."
 
@@ -17905,8 +17909,8 @@ msgid "Unattributed Accounts"
 msgstr "Tài khoản chưa phân bổ"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "Nếu bỏ chọn, sẽ không gửi gì trong trường hợp đó và cuộc trò chuyện vẫn ở trạng thái \"Cần xử lý\". Các liên hệ trong nhóm của bạn và bộ phận giám sát nền tảng không bao giờ nhận được phản hồi tự động."
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "Nếu bỏ chọn, sẽ không gửi gì trong trường hợp đó và cuộc trò chuyện vẫn ở trạng thái \"Cần xử lý\". Các liên hệ trong nhóm của bạn và bộ phận giám sát nền tảng không bao giờ nhận được phản hồi tự động."
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18165,6 +18169,7 @@ msgid "USB Scanner mode deactivated"
 msgstr "Chế độ máy quét USB đã tắt"
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr "Máy quét USB/HID"
 
@@ -18237,8 +18242,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "Dùng khi trợ lý không thể viết theo giọng của bạn. Thêm chữ ký nếu bạn muốn. Để trống để dùng: \"Câu hỏi hay, tôi sẽ kiểm tra và phản hồi bạn rất sớm.\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "Dùng khi trợ lý không thể viết theo giọng của bạn. Thêm chữ ký nếu bạn muốn. Để trống để dùng: \"Câu hỏi hay, tôi sẽ kiểm tra và phản hồi bạn rất sớm.\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19018,7 +19023,7 @@ msgstr "Khi một lượt check-in bị xóa"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19267,7 +19272,7 @@ msgstr "Làm việc ..."
 msgid "Workshop"
 msgstr "Hội thảo"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "Viết một tin nhắn như thể bạn là khách hàng để xem trợ lý sẽ gợi ý gì với hướng dẫn ở trên."
 
@@ -19352,7 +19357,7 @@ msgstr ""
 msgid "You"
 msgstr "Bạn"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "Bạn đã quét vé này rồi"
 

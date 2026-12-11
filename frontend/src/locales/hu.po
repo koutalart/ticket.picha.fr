@@ -2026,7 +2026,7 @@ msgstr "Asszisztens"
 msgid "Assistant photo"
 msgstr "Az asszisztens fotója"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "Az asszisztens beállításai mentve"
 
@@ -7106,7 +7106,7 @@ msgstr "A fix díjnak 0 vagy nagyobbnak kell lennie"
 msgid "Fixed Fee:"
 msgstr "Fix díj:"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "Vaku nem elérhető ezen az eszközön"
 
@@ -7562,8 +7562,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "Szia {SMS_FIRST_NAME_VARIABLE}, a kapunyitás 19 órakor van."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Szia, mennyibe kerül a belépő és hol lesz a buli?"
 
@@ -7710,8 +7710,8 @@ msgid "Highlighted promo code"
 msgstr "Kiemelt promóciós kód"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8223,7 +8223,7 @@ msgstr "Intézmények és önkormányzatok"
 msgid "Instructions for Anicka"
 msgstr "Utasítások Anickának"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "Utasítások az asszisztensnek"
 
@@ -10580,7 +10580,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "Alapértelmezetten kikapcsolva."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12524,8 +12524,8 @@ msgstr "Megelőzheti a túlértékesítést azáltal, hogy megosztja a készlete
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "Előnézet"
 
@@ -13325,7 +13325,7 @@ msgstr "Visszatérítések"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "A visszatérítés az esemény kezdetéig lehetséges, vagy az esemény beállításaiban (Egyéb) megadott határidőig."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "A visszatérítések, panaszok, szokatlan kérések és az adataiból meg nem válaszolható kérdések \"Kezelendő\" jelölést kapnak indoklással, javaslat nélkül."
 
@@ -14005,9 +14005,13 @@ msgstr "Kerek fotó a csevegés gombján és a beszélgetésben, Üzenetküldő 
 msgid "Runs the event"
 msgstr "Vezeti az eseményt"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "Biztosítékok: ügyfél-SMS-enként legfeljebb egy automatikus válasz, semmi, ha te vagy a csapatod már írt a kapcsolatnak utána, nincs válasz egy egyszerű „ok” vagy „köszi” üzenetre, és soha STOP után. Panaszok, hely- vagy meghívókérések, sajtó, kiskorúak, akadálymentesség, visszatérítések és minden kétség jóváhagyandó javaslat marad: semmi sem megy ki, nincs várakoztató válasz, és a beszélgetés „Kezelendő” marad, amíg valaki valóban nem válaszol."
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14147,7 +14151,7 @@ msgstr "San Francisco"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14222,7 +14226,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "Írja le, mi változzon (szöveg, kép, időpont). Új verziót javasolunk Önnek."
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "Beolvasás"
 
@@ -14740,8 +14744,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "Várakoztató válasz küldése, ha az asszisztens nem tud válaszolni"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "Várakoztató válasz küldése, ha az asszisztens nem tud válaszolni"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14826,7 +14830,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "Teszt küldése"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15326,7 +15330,7 @@ msgstr "Smith"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "SMS-asszisztens"
 
@@ -15988,11 +15992,11 @@ msgstr "Webhook sikeresen frissítve"
 msgid "Suggest a reply"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "Válaszjavaslatok az ügyfeleim SMS-eire"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "Javasolt válasz"
 
@@ -16347,7 +16351,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Az asszisztens most nem tud válaszolni. Hagyd itt az üzeneted, és a szervező e-mailben válaszol."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "Az asszisztens nem tudott választ javasolni. Kérjük, próbálja újra."
@@ -16711,7 +16715,7 @@ msgstr "a közös vonal"
 msgid "The show"
 msgstr "A show"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "Az SMS-asszisztens ezen a platformon még nem érhető el."
@@ -17478,7 +17482,7 @@ msgstr "Követendő"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "Az első beolvasásokhoz tölts le egy QR-kódot (⋮ menü, majd PNG vagy kép), és tedd ki a plakátodra, vagy másold a rövid linkjét a bióba, egy storyba vagy egy WhatsApp-üzenetbe."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17537,7 +17541,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "Hangnem, mit mondjon vagy soha ne mondjon, hasznos információk. Például: tegeződés, rövid és barátságos stílus, kapunyitás 22 órakor."
 
@@ -17691,11 +17695,11 @@ msgstr "Próbáljon másik e-mailt"
 msgid "Turkish"
 msgstr "Török"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "Hang kikapcsolása"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "Hang bekapcsolása"
 
@@ -17708,7 +17712,7 @@ msgstr ""
 msgid "Turn the sound on"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "Alapértelmezés szerint bekapcsolva. Bármikor kikapcsolhatja."
 
@@ -17905,8 +17909,8 @@ msgid "Unattributed Accounts"
 msgstr "Nem hozzárendelt fiókok"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "Ha nincs bejelölve, ilyenkor semmi sem megy ki, és a beszélgetés \"Kezelendő\" marad. A csapat kapcsolattartói és a platform felügyelete soha nem kap automatikus választ."
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "Ha nincs bejelölve, ilyenkor semmi sem megy ki, és a beszélgetés \"Kezelendő\" marad. A csapat kapcsolattartói és a platform felügyelete soha nem kap automatikus választ."
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18165,6 +18169,7 @@ msgid "USB Scanner mode deactivated"
 msgstr "USB szkenner mód deaktiválva"
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr "USB/HID szkenner"
 
@@ -18237,8 +18242,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "Akkor használjuk, ha az asszisztens nem tud ilyet írni az Ön hangnemében. Adja hozzá az aláírását, ha szeretné. Hagyja üresen ehhez: \"Jó kérdés, utánanézek, és hamarosan jelentkezem.\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "Akkor használjuk, ha az asszisztens nem tud ilyet írni az Ön hangnemében. Adja hozzá az aláírását, ha szeretné. Hagyja üresen ehhez: \"Jó kérdés, utánanézek, és hamarosan jelentkezem.\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19018,7 +19023,7 @@ msgstr "Amikor egy bejelentkezés törölve lett"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19267,7 +19272,7 @@ msgstr "Dolgozik..."
 msgid "Workshop"
 msgstr "Műhely"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "Írjon egy üzenetet ügyfélként, hogy lássa, mit javasolna az asszisztens a fenti utasításokkal."
 
@@ -19352,7 +19357,7 @@ msgstr ""
 msgid "You"
 msgstr "Ön"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "Ezt a jegyet már beolvasta."
 

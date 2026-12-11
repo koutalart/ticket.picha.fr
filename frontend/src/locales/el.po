@@ -2026,7 +2026,7 @@ msgstr "Βοηθός"
 msgid "Assistant photo"
 msgstr "Φωτογραφία της βοηθού"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "Οι ρυθμίσεις του βοηθού αποθηκεύτηκαν"
 
@@ -7108,7 +7108,7 @@ msgstr "Το σταθερό τέλος πρέπει να είναι 0 ή μεγ�
 msgid "Fixed Fee:"
 msgstr "Σταθερό Τέλος:"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "Το Flash δεν είναι διαθέσιμο σε αυτή τη συσκευή"
 
@@ -7564,8 +7564,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "Γεια σου {SMS_FIRST_NAME_VARIABLE}, οι πόρτες ανοίγουν στις 19:00."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Γεια, πόσο κοστίζει η είσοδος και πού είναι το πάρτι;"
 
@@ -7712,8 +7712,8 @@ msgid "Highlighted promo code"
 msgstr "Προβεβλημένος κωδικός προσφοράς"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8225,7 +8225,7 @@ msgstr "Θεσμοί και τοπική αυτοδιοίκηση"
 msgid "Instructions for Anicka"
 msgstr "Οδηγίες για την Anicka"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "Οδηγίες για τον βοηθό"
 
@@ -10582,7 +10582,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "Απενεργοποιημένο από προεπιλογή."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12526,8 +12526,8 @@ msgstr "Αποτροπή υπερπώλησης με κοινό απόθεμα �
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
@@ -13329,7 +13329,7 @@ msgstr "Επιστροφές"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "Η επιστροφή είναι δυνατή έως την έναρξη της εκδήλωσης ή έως την προθεσμία που ορίζεται στις ρυθμίσεις της εκδήλωσης (Διάφορα)."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "Επιστροφές χρημάτων, παράπονα, ασυνήθιστα αιτήματα και ερωτήσεις που δεν απαντώνται από τα δεδομένα σας επισημαίνονται ως \"Προς διεκπεραίωση\" με τον λόγο, χωρίς πρόταση."
 
@@ -14009,9 +14009,13 @@ msgstr "Στρογγυλή φωτογραφία στο κουμπί συνομι
 msgid "Runs the event"
 msgstr "Διοργανώνει την εκδήλωση"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "Δικλίδες ασφαλείας: το πολύ μία αυτόματη απάντηση ανά SMS πελάτη, τίποτα αν εσύ ή η ομάδα σου έχετε ήδη γράψει στην επαφή μετά, καμία απάντηση σε ένα απλό «οκ» ή «ευχαριστώ» και ποτέ μετά από STOP. Παράπονα, αιτήματα θέσεων ή προσκλήσεων, τύπος, ανήλικοι, προσβασιμότητα, επιστροφές χρημάτων και κάθε αμφιβολία παραμένουν πρόταση προς έγκριση: δεν φεύγει τίποτα, καμία απάντηση αναμονής, και η συνομιλία μένει «Προς διεκπεραίωση» μέχρι κάποιος να απαντήσει πραγματικά."
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14151,7 +14155,7 @@ msgstr "Σαν Φρανσίσκο"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14226,7 +14230,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "Πείτε τι πρέπει να αλλάξει (κείμενο, εικόνα, ώρα). Θα σας προταθεί νέα έκδοση."
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "Σάρωση"
 
@@ -14744,8 +14748,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "Αποστολή απάντησης αναμονής όταν ο βοηθός δεν μπορεί να απαντήσει"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "Αποστολή απάντησης αναμονής όταν ο βοηθός δεν μπορεί να απαντήσει"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14830,7 +14834,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "Αποστολή Δοκιμαστικού"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15330,7 +15334,7 @@ msgstr "Παπαδόπουλος"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "Βοηθός SMS"
 
@@ -15992,11 +15996,11 @@ msgstr "Επιτυχής ενημέρωση Webhook"
 msgid "Suggest a reply"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "Πρόταση απαντήσεων στα SMS των πελατών μου"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "Προτεινόμενη απάντηση"
 
@@ -16351,7 +16355,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Ο βοηθός δεν μπορεί να απαντήσει αυτή τη στιγμή. Αφήστε το μήνυμά σας και ο διοργανωτής θα απαντήσει με email."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "Ο βοηθός δεν μπόρεσε να προτείνει απάντηση. Δοκιμάστε ξανά."
@@ -16715,7 +16719,7 @@ msgstr "την κοινή γραμμή"
 msgid "The show"
 msgstr "Το σόου"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "Ο βοηθός SMS δεν είναι ακόμη διαθέσιμος σε αυτή την πλατφόρμα."
@@ -17482,7 +17486,7 @@ msgstr "Προς παρακολούθηση"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "Για τις πρώτες σαρώσεις, κατέβασε έναν κωδικό QR (μενού ⋮, μετά PNG ή γραφικό) και βάλ' τον στην αφίσα σου ή αντέγραψε τον σύντομο σύνδεσμο στο bio, σε ένα story ή σε ένα μήνυμα WhatsApp."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17541,7 +17545,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "Ύφος, τι να λέει ή να μη λέει ποτέ, χρήσιμες πληροφορίες. Για παράδειγμα: στον ενικό, σύντομα και φιλικά, οι πόρτες ανοίγουν στις 22:00."
 
@@ -17695,11 +17699,11 @@ msgstr "Δοκιμάστε άλλο email"
 msgid "Turkish"
 msgstr "Τουρκικά"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "Απενεργοποίηση ήχου"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "Ενεργοποίηση ήχου"
 
@@ -17712,7 +17716,7 @@ msgstr ""
 msgid "Turn the sound on"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "Ενεργοποιημένο από προεπιλογή. Μπορείτε να το απενεργοποιήσετε οποιαδήποτε στιγμή."
 
@@ -17909,8 +17913,8 @@ msgid "Unattributed Accounts"
 msgstr "Μη Αποδιδόμενοι Λογαριασμοί"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "Αν δεν είναι επιλεγμένο, τίποτα δεν αποστέλλεται σε αυτή την περίπτωση και η συνομιλία μένει \"Προς χειρισμό\". Οι επαφές της ομάδας σας και η εποπτεία της πλατφόρμας δεν λαμβάνουν ποτέ αυτόματη απάντηση."
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "Αν δεν είναι επιλεγμένο, τίποτα δεν αποστέλλεται σε αυτή την περίπτωση και η συνομιλία μένει \"Προς χειρισμό\". Οι επαφές της ομάδας σας και η εποπτεία της πλατφόρμας δεν λαμβάνουν ποτέ αυτόματη απάντηση."
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18169,6 +18173,7 @@ msgid "USB Scanner mode deactivated"
 msgstr "Λειτουργία σαρωτή USB απενεργοποιήθηκε"
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr "Σαρωτής USB/HID"
 
@@ -18241,8 +18246,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "Χρησιμοποιείται όταν ο βοηθός δεν μπορεί να γράψει μία στο ύφος σας. Προσθέστε την υπογραφή σας αν θέλετε. Αφήστε κενό για να χρησιμοποιηθεί: \"Καλή ερώτηση, το ελέγχω και επανέρχομαι πολύ σύντομα.\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "Χρησιμοποιείται όταν ο βοηθός δεν μπορεί να γράψει μία στο ύφος σας. Προσθέστε την υπογραφή σας αν θέλετε. Αφήστε κενό για να χρησιμοποιηθεί: \"Καλή ερώτηση, το ελέγχω και επανέρχομαι πολύ σύντομα.\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19022,7 +19027,7 @@ msgstr "Όταν διαγράφεται ένα check-in"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19271,7 +19276,7 @@ msgstr "Επεξεργασία..."
 msgid "Workshop"
 msgstr "Εργαστήριο"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "Γράψτε ένα μήνυμα σαν να ήσασταν πελάτης για να δείτε τι θα πρότεινε ο βοηθός με τις παραπάνω οδηγίες."
 
@@ -19356,7 +19361,7 @@ msgstr ""
 msgid "You"
 msgstr "Εσείς"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "Σκανάρατε ήδη αυτό το εισιτήριο"
 

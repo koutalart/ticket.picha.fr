@@ -2026,7 +2026,7 @@ msgstr "助手"
 msgid "Assistant photo"
 msgstr "助手照片"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "助手设置已保存"
 
@@ -7106,7 +7106,7 @@ msgstr "固定费用必须为0或更大"
 msgid "Fixed Fee:"
 msgstr "固定费用："
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "该设备不支持闪存"
 
@@ -7562,8 +7562,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "{SMS_FIRST_NAME_VARIABLE}，您好，晚上7点开门。"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "你好，门票多少钱，派对在哪里？"
 
@@ -7710,8 +7710,8 @@ msgid "Highlighted promo code"
 msgstr "重点推荐的优惠码"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8223,7 +8223,7 @@ msgstr "政府机构和地方单位"
 msgid "Instructions for Anicka"
 msgstr "给 Anicka 的说明"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "给助手的说明"
 
@@ -10580,7 +10580,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "默认关闭。"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12524,8 +12524,8 @@ msgstr "通过在多种门票类型之间共享库存来防止超卖。"
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "预览"
 
@@ -13325,7 +13325,7 @@ msgstr "退款"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "可在活动开始前退款，或在活动设置（其他）中设定的期限之前退款。"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "退款、投诉、特殊请求以及无法根据您的数据回答的问题会标记为\"待处理\"并注明原因，不提供建议。"
 
@@ -14005,9 +14005,13 @@ msgstr "在即时通讯样式下，显示在聊天按钮和对话中的圆形照
 msgid "Runs the event"
 msgstr "负责活动"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "安全规则：每条客户短信最多一条自动回复；如果你或你的团队之后已给该联系人发过消息，则不发送；对简单的“好的”或“谢谢”不回复；收到 STOP 后绝不回复。投诉、座位或邀请请求、媒体、未成年人、无障碍、退款以及任何不确定的情况都保留为待审核的建议：不发送任何内容，也不发送等待回复，对话保持“待处理”，直到有人真正回复。"
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14147,7 +14151,7 @@ msgstr "旧金山"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14222,7 +14226,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "说明需要修改的内容（文字、图片、时间），我们会为您提供新版本。"
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "扫描"
 
@@ -14740,8 +14744,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "助手无法回答时发送等待回复"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "助手无法回答时发送等待回复"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14826,7 +14830,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "发送测试"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15326,7 +15330,7 @@ msgstr "史密斯"
 msgid "SMS"
 msgstr "短信"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "短信助手"
 
@@ -15988,11 +15992,11 @@ msgstr "Webhook 更新成功"
 msgid "Suggest a reply"
 msgstr "建议回复"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "为客户短信推荐回复"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "建议回复"
 
@@ -16347,7 +16351,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "助手暂时无法回答。请留下您的消息，主办方会通过电子邮件回复。"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "助手无法提供回复建议，请重试。"
@@ -16711,7 +16715,7 @@ msgstr "共享线路"
 msgid "The show"
 msgstr "演出"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "此平台尚未提供短信助手。"
@@ -17478,7 +17482,7 @@ msgstr "待跟进"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "想获得第一批扫描，请下载二维码（⋮ 菜单，然后选 PNG 或海报图）并放到海报上，或将短链接复制到简介、快拍或 WhatsApp 消息中。"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17537,7 +17541,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "语气、该说或绝不能说的内容、有用的信息。例如：用亲切的称呼，简短友好，晚上10点开门。"
 
@@ -17691,11 +17695,11 @@ msgstr "尝试其他邮箱"
 msgid "Turkish"
 msgstr "土耳其语"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "关闭声音"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "开启声音"
 
@@ -17708,7 +17712,7 @@ msgstr "关闭声音"
 msgid "Turn the sound on"
 msgstr "开启声音"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "默认开启。您可以随时关闭。"
 
@@ -17905,8 +17909,8 @@ msgid "Unattributed Accounts"
 msgstr "未归因账户"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "取消勾选后，这种情况下不会发送任何内容，对话保持\"待处理\"。您的团队联系人和平台监管永远不会收到自动回复。"
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "取消勾选后，这种情况下不会发送任何内容，对话保持\"待处理\"。您的团队联系人和平台监管永远不会收到自动回复。"
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18165,6 +18169,7 @@ msgid "USB Scanner mode deactivated"
 msgstr "USB扫描仪模式已停用"
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr "USB/HID扫描仪"
 
@@ -18237,8 +18242,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "当助手无法用您的语气撰写时使用。如需要，请添加您的签名。留空则使用：\"好问题，我核实一下，很快回复您。\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "当助手无法用您的语气撰写时使用。如需要，请添加您的签名。留空则使用：\"好问题，我核实一下，很快回复您。\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19018,7 +19023,7 @@ msgstr "当签到被删除时"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19267,7 +19272,7 @@ msgstr "工作..."
 msgid "Workshop"
 msgstr "研讨会"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "以客户的身份写一条消息，查看助手根据上述说明会给出什么建议。"
 
@@ -19352,7 +19357,7 @@ msgstr ""
 msgid "You"
 msgstr "您"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "您已经扫描过此票"
 
