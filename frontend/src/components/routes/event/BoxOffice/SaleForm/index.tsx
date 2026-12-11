@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 import {TableSkeleton} from "../../../../common/TableSkeleton";
 import {useCreateBoxOfficeSale} from "../../../../../mutations/useCreateBoxOfficeSale.ts";
+import {useCheckInBoxOfficeAttendee} from "../../../../../mutations/useCheckInBoxOfficeAttendee.ts";
 import {useKioskTicketPrinter} from "../../../../../hooks/useKioskTicketPrinter.tsx";
 import {BoxOfficePaymentMethod, BoxOfficeSale} from "../../../../../api/box-office.client.ts";
 import {IdParam} from "../../../../../types.ts";
@@ -58,6 +59,8 @@ interface SaleFormValues {
 }
 
 type SaleStep = 'tarifs' | 'formulaire' | 'paiement';
+
+const KIOSK_DEFAULT_FIRST_NAME = 'Sur place';
 
 interface BasketLine {
     productId: number;
@@ -135,6 +138,7 @@ export const SaleForm = ({
     const errorHandler = useFormErrorResponseHandler();
     const isAdmin = useIsCurrentUserAdmin();
     const createSale = useCreateBoxOfficeSale();
+    const checkIn = useCheckInBoxOfficeAttendee();
     const callingCodeDigits = phoneCallingCode.replace(/\D/g, '') || '262';
     const {printTickets, printerPromptModal, isReprinting} = useKioskTicketPrinter({
         eventId,
@@ -314,7 +318,8 @@ export const SaleForm = ({
                     })),
                     phone: usablePhone(values.phone) || undefined,
                     phone_calling_code: callingCodeDigits || undefined,
-                    first_name: values.first_name || undefined,
+                    first_name: values.first_name
+                        || (variant === 'kiosk' && !usableEmail(values.email) && !usablePhone(values.phone) ? KIOSK_DEFAULT_FIRST_NAME : undefined),
                     last_name: values.last_name || undefined,
                     email: usableEmail(values.email) || undefined,
                     locale: values.locale,
@@ -336,6 +341,10 @@ export const SaleForm = ({
                 ? t`Ticket created — ${sale.attendee.public_id}`
                 : t`${soldAttendees.length} tickets created`);
             resetForNextSale();
+
+            if (variant === 'kiosk' && !isFreeCart) {
+                await Promise.allSettled(soldAttendeeIds.map((attendeePublicId) => checkIn.mutateAsync({eventId, attendeePublicId})));
+            }
 
             await printTickets(soldAttendeeIds);
         } catch (error: any) {
@@ -386,7 +395,7 @@ export const SaleForm = ({
     const handleKioskContinue = () => {
         if (step === 'tarifs' && canContinueFromTarifs) {
             setCartOpen(false);
-            setStep('formulaire');
+            setStep(isFreeCart ? 'formulaire' : 'paiement');
             return;
         }
 
@@ -415,7 +424,7 @@ export const SaleForm = ({
         if (step === 'formulaire') {
             setStep('tarifs');
         } else if (step === 'paiement') {
-            setStep('formulaire');
+            setStep(variant === 'kiosk' && !isFreeCart ? 'tarifs' : 'formulaire');
         }
     };
 
