@@ -2026,7 +2026,7 @@ msgstr "Asistan"
 msgid "Assistant photo"
 msgstr "Asistan fotoğrafı"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "Asistan ayarları kaydedildi"
 
@@ -7106,7 +7106,7 @@ msgstr "Sabit ücret 0 veya daha büyük olmalıdır"
 msgid "Fixed Fee:"
 msgstr "Sabit Ücret:"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "Bu cihazda flaş mevcut değil"
 
@@ -7562,8 +7562,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "Merhaba {SMS_FIRST_NAME_VARIABLE}, kapılar saat 19:00'da açılıyor."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Merhaba, giriş ne kadar ve parti nerede?"
 
@@ -7710,8 +7710,8 @@ msgid "Highlighted promo code"
 msgstr "Öne çıkan promosyon kodu"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8223,7 +8223,7 @@ msgstr "Kurumlar ve yerel yönetimler"
 msgid "Instructions for Anicka"
 msgstr "Anicka için talimatlar"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "Asistan için talimatlar"
 
@@ -10580,7 +10580,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "Varsayılan olarak kapalı."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12524,8 +12524,8 @@ msgstr "Birden fazla bilet türünde stok paylaşarak aşırı satışı önleyi
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "Önizleme"
 
@@ -13325,7 +13325,7 @@ msgstr "İadeler"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "İade, etkinlik başlayana kadar veya etkinlik ayarlarında (Çeşitli) belirlenen süreye kadar mümkündür."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "İadeler, şikayetler, olağan dışı talepler ve verilerinizden yanıtlanamayan sorular gerekçesiyle \"İşlenecek\" olarak işaretlenir, öneri sunulmaz."
 
@@ -14005,9 +14005,13 @@ msgstr "Mesajlaşma stilinde sohbet düğmesinde ve sohbette gösterilen yuvarla
 msgid "Runs the event"
 msgstr "Etkinliği yönetiyor"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "Güvenceler: müşteri SMS'i başına en fazla bir otomatik yanıt, siz veya ekibiniz kişiye daha sonra yazdıysanız hiçbir şey, basit bir \"tamam\" veya \"teşekkürler\"e yanıt yok ve STOP'tan sonra asla. Şikayetler, yer veya davet talepleri, basın, reşit olmayanlar, erişilebilirlik, iadeler ve her türlü şüphe onaylanacak bir öneri olarak kalır: hiçbir şey gönderilmez, bekleme yanıtı yok ve konuşma biri gerçekten yanıt verene kadar \"İşlenecek\" olarak kalır."
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14147,7 +14151,7 @@ msgstr "San Francisco"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14222,7 +14226,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "Neyin değişmesi gerektiğini söyleyin (metin, görsel, saat). Size yeni bir sürüm önerilecek."
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "Tara"
 
@@ -14740,8 +14744,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "Asistan yanıt veremediğinde bir bekleme yanıtı gönder"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "Asistan yanıt veremediğinde bir bekleme yanıtı gönder"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14826,7 +14830,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "Test Gönder"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15326,7 +15330,7 @@ msgstr "Smith"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "SMS asistanı"
 
@@ -15988,11 +15992,11 @@ msgstr "Webhook Başarıyla Güncellendi"
 msgid "Suggest a reply"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "Müşterilerimin SMS'lerine yanıt öner"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "Önerilen yanıt"
 
@@ -16347,7 +16351,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Asistan şu anda yanıt veremiyor. Mesajınızı bırakın, organizatör e-postayla yanıt verecek."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "Asistan bir yanıt öneremedi. Lütfen tekrar deneyin."
@@ -16711,7 +16715,7 @@ msgstr "ortak hat"
 msgid "The show"
 msgstr "Gösteri"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "SMS asistanı bu platformda henüz kullanılamıyor."
@@ -17478,7 +17482,7 @@ msgstr "Takip edilecek"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "İlk taramalar için bir QR kod indir (⋮ menüsü, sonra PNG ya da görsel) ve afişine koy ya da kısa bağlantısını bio'na, bir hikayeye veya WhatsApp mesajına kopyala."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17537,7 +17541,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "Üslup, söylenmesi veya asla söylenmemesi gerekenler, faydalı bilgiler. Örneğin: samimi hitap, kısa ve güler yüzlü olmak, kapılar 22:00'de açılır."
 
@@ -17691,11 +17695,11 @@ msgstr "Başka bir e-posta deneyin"
 msgid "Turkish"
 msgstr "Türkçe"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "Sesi kapat"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "Sesi aç"
 
@@ -17708,7 +17712,7 @@ msgstr ""
 msgid "Turn the sound on"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "Varsayılan olarak açık. İstediğiniz zaman kapatabilirsiniz."
 
@@ -17905,8 +17909,8 @@ msgid "Unattributed Accounts"
 msgstr "Atıfsız Hesaplar"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "İşaretli değilse bu durumda hiçbir şey gönderilmez ve konuşma \"İşlenecek\" olarak kalır. Ekip kişileriniz ve platform denetimi hiçbir zaman otomatik yanıt almaz."
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "İşaretli değilse bu durumda hiçbir şey gönderilmez ve konuşma \"İşlenecek\" olarak kalır. Ekip kişileriniz ve platform denetimi hiçbir zaman otomatik yanıt almaz."
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18165,6 +18169,7 @@ msgid "USB Scanner mode deactivated"
 msgstr "USB Tarayıcı modu devre dışı bırakıldı"
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr "USB/HID Tarayıcı"
 
@@ -18237,8 +18242,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "Asistan sizin tonunuzda bir yanıt yazamadığında kullanılır. İsterseniz imzanızı ekleyin. Şunu kullanmak için boş bırakın: \"Güzel soru, kontrol edip çok yakında size döneceğim.\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "Asistan sizin tonunuzda bir yanıt yazamadığında kullanılır. İsterseniz imzanızı ekleyin. Şunu kullanmak için boş bırakın: \"Güzel soru, kontrol edip çok yakında size döneceğim.\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19018,7 +19023,7 @@ msgstr "Bir giriş silindiğinde"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19267,7 +19272,7 @@ msgstr "Çalışıyor..."
 msgid "Workshop"
 msgstr "Atölye"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "Asistanın yukarıdaki talimatlarla ne önereceğini görmek için müşteriymiş gibi bir mesaj yazın."
 
@@ -19352,7 +19357,7 @@ msgstr ""
 msgid "You"
 msgstr "Siz"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "Bu bileti zaten taradınız"
 

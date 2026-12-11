@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Domain\Sms;
 
-use HiEvents\DomainObjects\Enums\CustomerAddressForm;
 use HiEvents\DomainObjects\Enums\SmsAssistantOutcome;
 use HiEvents\DomainObjects\Enums\SmsAutoReplySkipReason;
 use HiEvents\DomainObjects\Enums\SmsAutoReplyType;
 use HiEvents\DomainObjects\Enums\SmsDraftSource;
-use HiEvents\DomainObjects\Enums\SmsMessageDirection;
 use HiEvents\DomainObjects\Generated\OrganizerSmsSettingDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\SmsConversationDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\SmsMessageDomainObjectAbstract;
@@ -18,21 +16,18 @@ use HiEvents\DomainObjects\SmsConversationDomainObject;
 use HiEvents\DomainObjects\SmsMessageDomainObject;
 use HiEvents\DomainObjects\Status\SmsConversationStatus;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
-use HiEvents\Helper\CustomerLocale;
 use HiEvents\Helper\SmsAcknowledgementDetector;
 use HiEvents\Helper\SmsSensitiveTopicDetector;
 use HiEvents\Jobs\Sms\SendSmsAutoReplyJob;
 use HiEvents\Repository\Interfaces\OrganizerSmsSettingRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsConversationRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsMessageRepositoryInterface;
-use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantResultDTO;
 use HiEvents\Services\Domain\Sms\DTO\SmsAutoReplyCheckDTO;
 use HiEvents\Services\Domain\Sms\Team\OrganizerTeamContactService;
 use HiEvents\Services\Domain\Sms\Team\PlatformSupervisorService;
 use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 
 /**
  * Answers a customer SMS on its own when the organizer allows it. The assistant's draft leaves only for a simple
@@ -49,8 +44,6 @@ class SmsAutoReplyService
 
     private const PENDING_WINDOW_HOURS = 24;
 
-    private const HOLDING_COOLDOWN_HOURS = 6;
-
     private const RECENT_INBOUND_TO_CHECK = 3;
 
     private const THREAD_LENGTH = 20;
@@ -62,7 +55,6 @@ class SmsAutoReplyService
         private readonly SmsMessageRepositoryInterface $messageRepository,
         private readonly SmsConversationService $conversationService,
         private readonly SmsLineService $lineService,
-        private readonly CustomerLocaleResolver $customerLocaleResolver,
         private readonly OrganizerTeamContactService $teamContactService,
         private readonly PlatformSupervisorService $supervisorService,
         private readonly ?UneAnickaClient $router = null,
@@ -73,27 +65,6 @@ class SmsAutoReplyService
         return $settings !== null
             && $settings->getAssistantAutoSend()
             && $this->assistantService->isActiveFor($settings);
-    }
-
-    /**
-     * The holding reply of the organizer: the one the assistant wrote in its tone, the organizer's own text, or a default.
-     */
-    public function holdingReplyFor(OrganizerSmsSettingDomainObject $settings, ?SmsAssistantResultDTO $result): string
-    {
-        foreach ([$result?->holdingReply, $settings->getAssistantHoldingReply()] as $candidate) {
-            $text = SmsAssistantReplyGenerator::cleanText((string) $candidate);
-            if ($text !== '') {
-                return $text;
-            }
-        }
-
-        $tutoiement = $this->customerLocaleResolver->addressFormForOrganizerId($settings->getOrganizerId()) === CustomerAddressForm::TU;
-
-        return __(
-            'Good question, I am checking and will get back to you very soon.',
-            [],
-            $tutoiement ? CustomerLocale::FRENCH_TUTOIEMENT : 'fr',
-        );
     }
 
     /**
@@ -118,15 +89,19 @@ class SmsAutoReplyService
         $answer = $result->outcome === SmsAssistantOutcome::DRAFT && $result->autoSendSafe && trim((string) $result->reply) !== ''
             ? (string) $result->reply
             : null;
+        if ($answer === null) {
+            return false;
+        }
 
-        SendSmsAutoReplyJob::dispatch($conversationId, $messageId, $answer, $this->holdingReplyFor($settings, $result))
+        SendSmsAutoReplyJob::dispatch($conversationId, $messageId, $answer, null)
             ->delay(now()->addSeconds(self::DELAY_SECONDS));
 
         return true;
     }
 
     /**
-     * Decides, right before sending, what may leave without the team: the answer, the holding reply, or nothing.
+     * Decides, right before sending, whether the answer may leave without the team. A holding reply never leaves:
+     * a message that only says "I am checking" without answering is what Anicka must never send.
      */
     public function check(int $conversationId, int $messageId, ?string $answer, ?string $holdingReply): SmsAutoReplyCheckDTO
     {
@@ -182,19 +157,10 @@ class SmsAutoReplyService
             }
         }
 
-        if ($holdingReply === null) {
-            return new SmsAutoReplyCheckDTO(SmsAutoReplySkipReason::EMPTY_REPLY, $conversation);
-        }
-
-        if (! $settings->getAssistantHoldingReplyEnabled()) {
-            return new SmsAutoReplyCheckDTO(SmsAutoReplySkipReason::HOLDING_DISABLED, $conversation);
-        }
-
-        if ($this->holdingReplyJustSent($thread)) {
-            return new SmsAutoReplyCheckDTO(SmsAutoReplySkipReason::HOLDING_ALREADY_SENT, $conversation);
-        }
-
-        return $this->routed(new SmsAutoReplyCheckDTO(null, $conversation, SmsAutoReplyType::HOLDING, $holdingReply));
+        return new SmsAutoReplyCheckDTO(
+            $holdingReply === null ? SmsAutoReplySkipReason::EMPTY_REPLY : SmsAutoReplySkipReason::HOLDING_DISABLED,
+            $conversation,
+        );
     }
 
     private function routed(SmsAutoReplyCheckDTO $check): SmsAutoReplyCheckDTO
@@ -315,25 +281,6 @@ class SmsAutoReplyService
         }
 
         return null;
-    }
-
-    /**
-     * @param  Collection<int, SmsMessageDomainObject>  $thread
-     */
-    private function holdingReplyJustSent(Collection $thread): bool
-    {
-        $lastOutbound = $thread
-            ->filter(fn (SmsMessageDomainObject $message) => $message->getDirection() === SmsMessageDirection::OUTBOUND->name)
-            ->last();
-
-        if ($lastOutbound === null || $lastOutbound->getAutoReplyType() !== SmsAutoReplyType::HOLDING->name) {
-            return false;
-        }
-
-        $sentAt = $lastOutbound->getCreatedAt();
-
-        return $sentAt === null
-            || Carbon::parse($sentAt, 'UTC')->greaterThan(Carbon::now('UTC')->subHours(self::HOLDING_COOLDOWN_HOURS));
     }
 
     private function isCurrentAgentDraft(SmsConversationDomainObject $conversation, string $answer): bool

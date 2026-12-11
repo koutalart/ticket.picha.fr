@@ -2026,7 +2026,7 @@ msgstr "Asystent"
 msgid "Assistant photo"
 msgstr "Zdjęcie asystentki"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:71
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:62
 msgid "Assistant settings saved"
 msgstr "Zapisano ustawienia asystenta"
 
@@ -7106,7 +7106,7 @@ msgstr "Opłata stała musi wynosić 0 lub więcej"
 msgid "Fixed Fee:"
 msgstr "Opłata stała:"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:210
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:255
 msgid "Flash is not available on this device"
 msgstr "Flesz nie jest dostępny na tym urządzeniu"
 
@@ -7562,8 +7562,8 @@ msgstr ""
 msgid "Hello {SMS_FIRST_NAME_VARIABLE}, doors open at 7pm."
 msgstr "Cześć {SMS_FIRST_NAME_VARIABLE}, wejście od 19:00."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:176
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:69
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:149
 msgid "Hello, how much is the entry and where is the party?"
 msgstr "Cześć, ile kosztuje wejście i gdzie jest impreza?"
 
@@ -7710,8 +7710,8 @@ msgid "Highlighted promo code"
 msgstr "Wyróżniony kod promocyjny"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:151
-msgid "Holding reply"
-msgstr ""
+#~ msgid "Holding reply"
+#~ msgstr ""
 
 #: src/components/routes/organizer/Sms/labels.ts:40
 msgid "Holding reply sent automatically"
@@ -8223,7 +8223,7 @@ msgstr "Instytucje i samorządy"
 msgid "Instructions for Anicka"
 msgstr "Instrukcje dla Anicki"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:120
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:111
 msgid "Instructions for the assistant"
 msgstr "Instrukcje dla asystenta"
 
@@ -10580,7 +10580,7 @@ msgstr ""
 msgid "Off by default."
 msgstr "Domyślnie wyłączone."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:131
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:122
 msgid "Off by default. A few seconds after a customer SMS, the suggested reply leaves on its own, only for simple questions answered by your instructions and your data."
 msgstr ""
 
@@ -12524,8 +12524,8 @@ msgstr "Zapobiegaj nadmiernej sprzedaży, dzieląc zapasy między wieloma typami
 #: src/components/routes/event/Settings/Sections/SmsCancellationSettings/index.tsx:223
 #: src/components/routes/event/Settings/Sections/SmsConfirmationSettings/index.tsx:199
 #: src/components/routes/event/TicketDesigner/index.tsx:231
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:168
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:188
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:141
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:161
 msgid "Preview"
 msgstr "Podgląd"
 
@@ -13325,7 +13325,7 @@ msgstr "Zwroty"
 msgid "Refunds are possible until the event starts, or until the deadline set in the event settings (Miscellaneous)."
 msgstr "Zwrot jest możliwy do rozpoczęcia wydarzenia lub do terminu ustawionego w ustawieniach wydarzenia (Różne)."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:97
 msgid "Refunds, complaints, unusual requests and questions it cannot answer from your data are marked \"To handle\" with the reason, without a suggestion."
 msgstr "Zwroty, reklamacje, nietypowe prośby i pytania, na które nie da się odpowiedzieć na podstawie Twoich danych, są oznaczane jako \"Do obsłużenia\" z powodem, bez sugestii."
 
@@ -14005,9 +14005,13 @@ msgstr "Okrągłe zdjęcie na przycisku czatu i w rozmowie, w stylu Komunikator.
 msgid "Runs the event"
 msgstr "Prowadzi wydarzenie"
 
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: nothing leaves, no holding reply, and the conversation stays \"To handle\" until someone answers for real."
+msgstr "Zabezpieczenia: najwyżej jedna automatyczna odpowiedź na SMS klienta, nic, jeśli ty lub twój zespół już napisaliście do kontaktu później, brak odpowiedzi na zwykłe „ok” lub „dzięki” i nigdy po STOP. Reklamacje, prośby o miejsca lub zaproszenia, prasa, nieletni, dostępność, zwroty i każda wątpliwość pozostają sugestią do zatwierdzenia: nic nie zostaje wysłane, żadnej odpowiedzi oczekującej, a rozmowa pozostaje „Do obsłużenia”, dopóki ktoś naprawdę nie odpowie."
+
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:139
-msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
-msgstr ""
+#~ msgid "Safeguards: at most one automatic reply per customer SMS, nothing if you or your team already wrote to the contact after it, no reply to a simple \"ok\" or \"thanks\", and never after STOP. Complaints, place or invitation requests, press, minors, accessibility, refunds and any doubt stay a suggestion to validate: the customer only gets a holding reply that promises nothing, and the conversation stays \"To handle\"."
+#~ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:473
 msgctxt "ticket card"
@@ -14147,7 +14151,7 @@ msgstr "San Francisco"
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/CheckInWelcomeSmsSettings.tsx:111
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/index.tsx:226
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/LiveChatSettings.tsx:123
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:163
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:136
 #: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:261
 #: src/components/routes/organizer/Sms/ReminderFormModal.tsx:293
 #: src/components/routes/organizer/Sms/TeamView.tsx:174
@@ -14222,7 +14226,7 @@ msgid "Say what should change (text, image, time). A new version will be propose
 msgstr "Napisz, co ma się zmienić (tekst, obraz, godzina). Otrzymasz nową wersję."
 
 #: src/components/layouts/CheckIn/index.tsx:476
-#: src/components/layouts/CheckIn/index.tsx:486
+#: src/components/layouts/CheckIn/index.tsx:490
 msgid "Scan"
 msgstr "Skanuj"
 
@@ -14740,8 +14744,8 @@ msgid "Send a confirmation SMS at each registration"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:144
-msgid "Send a holding reply when the assistant cannot answer"
-msgstr "Wysyłaj odpowiedź oczekującą, gdy asystent nie może odpowiedzieć"
+#~ msgid "Send a holding reply when the assistant cannot answer"
+#~ msgstr "Wysyłaj odpowiedź oczekującą, gdy asystent nie może odpowiedzieć"
 
 #: src/components/modals/SendMessageModal/index.tsx:227
 #: src/components/organizerTemplates/Poster/pages/ContactPage.tsx:36
@@ -14826,7 +14830,7 @@ msgstr ""
 msgid "Send Test"
 msgstr "Wyślij test"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:130
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
 msgid "Send the assistant's replies automatically"
 msgstr ""
 
@@ -15326,7 +15330,7 @@ msgstr "Smith"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:94
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:85
 msgid "SMS assistant"
 msgstr "Asystent SMS"
 
@@ -15988,11 +15992,11 @@ msgstr "Pomyślnie zaktualizowany Webhook"
 msgid "Suggest a reply"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:114
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:105
 msgid "Suggest replies to my customers' SMS"
 msgstr "Sugeruj odpowiedzi na SMS-y moich klientów"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:194
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:167
 msgid "Suggested reply"
 msgstr "Sugerowana odpowiedź"
 
@@ -16347,7 +16351,7 @@ msgstr ""
 msgid "The assistant cannot answer right now. Leave your message and the organizer will reply by email."
 msgstr "Asystent nie może teraz odpowiedzieć. Zostaw wiadomość, a organizator odpowie e-mailem."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:87
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:78
 #: src/components/routes/organizer/Sms/ConversationThread.tsx:98
 msgid "The assistant could not suggest a reply. Please try again."
 msgstr "Asystent nie mógł zaproponować odpowiedzi. Spróbuj ponownie."
@@ -16711,7 +16715,7 @@ msgstr "wspólną linię"
 msgid "The show"
 msgstr "Show"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:91
 #: src/components/routes/organizer/Sms/TeamView.tsx:145
 msgid "The SMS assistant is not available on this platform yet."
 msgstr "Asystent SMS nie jest jeszcze dostępny na tej platformie."
@@ -17478,7 +17482,7 @@ msgstr "Do obsłużenia"
 msgid "To get your first ones, download a QR code (⋮ menu, then PNG or visual) and put it on your poster, or copy its short link into your bio, a story or a WhatsApp message."
 msgstr "Aby zdobyć pierwsze skany, pobierz kod QR (menu ⋮, potem PNG lub grafika) i umieść go na plakacie albo skopiuj jego krótki link do bio, relacji lub wiadomości WhatsApp."
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:199
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:172
 #: src/components/routes/organizer/Sms/ConversationList.tsx:72
 #: src/components/routes/organizer/Sms/customerSummary.ts:19
 #: src/components/routes/organizer/Sms/labels.ts:7
@@ -17537,7 +17541,7 @@ msgstr ""
 msgid "Tone with your customers"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:121
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:112
 msgid "Tone, what to say or never say, useful information. For example: use \"tu\", stay short and friendly, doors open at 10pm."
 msgstr "Ton, co mówić, a czego nigdy, przydatne informacje. Na przykład: mów na ty, krótko i przyjaźnie, drzwi otwierane o 22:00."
 
@@ -17691,11 +17695,11 @@ msgstr "Spróbuj innego e-maila"
 msgid "Turkish"
 msgstr "Turecki"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound off"
 msgstr "Wyłącz dźwięk"
 
-#: src/components/layouts/CheckIn/index.tsx:479
+#: src/components/layouts/CheckIn/index.tsx:483
 msgid "Turn sound on"
 msgstr "Włącz dźwięk"
 
@@ -17708,7 +17712,7 @@ msgstr ""
 msgid "Turn the sound on"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:115
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:106
 msgid "Turned on by default. You can turn it off at any time."
 msgstr "Domyślnie włączone. Możesz je wyłączyć w dowolnym momencie."
 
@@ -17905,8 +17909,8 @@ msgid "Unattributed Accounts"
 msgstr "Konta nieprzypisane"
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:145
-msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
-msgstr "Gdy odznaczone, w takim przypadku nic nie zostaje wysłane, a rozmowa pozostaje \"Do obsłużenia\". Kontakty Twojego zespołu i nadzór platformy nigdy nie dostają automatycznej odpowiedzi."
+#~ msgid "Unchecked, nothing leaves in that case and the conversation stays \"To handle\". Your team contacts and the platform supervision never get an automatic reply."
+#~ msgstr "Gdy odznaczone, w takim przypadku nic nie zostaje wysłane, a rozmowa pozostaje \"Do obsłużenia\". Kontakty Twojego zespołu i nadzór platformy nigdy nie dostają automatycznej odpowiedzi."
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
@@ -18165,6 +18169,7 @@ msgid "USB Scanner mode deactivated"
 msgstr ""
 
 #: src/components/common/CheckIn/ScannerSelectionModal.tsx:50
+#: src/components/layouts/CheckIn/index.tsx:478
 msgid "USB/HID Scanner"
 msgstr ""
 
@@ -18237,8 +18242,8 @@ msgid "Used up"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:152
-msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
-msgstr "Używana, gdy asystent nie potrafi napisać jej w Twoim tonie. Dodaj podpis, jeśli chcesz. Pozostaw puste, aby użyć: \"Dobre pytanie, sprawdzę to i wkrótce odpowiem.\""
+#~ msgid "Used when the assistant cannot write one in your tone. Add your signature if you want one. Leave empty to use: \"Good question, I am checking and will get back to you very soon.\""
+#~ msgstr "Używana, gdy asystent nie potrafi napisać jej w Twoim tonie. Dodaj podpis, jeśli chcesz. Pozostaw puste, aby użyć: \"Dobre pytanie, sprawdzę to i wkrótce odpowiem.\""
 
 #: src/components/routes/account/ManageAccount/sections/Users/index.tsx:154
 msgid "User"
@@ -19018,7 +19023,7 @@ msgstr "Gdy odprawa zostanie usunięta"
 msgid "When a customer passes near one of these places, the card shows up on their lock screen with your message. 10 places at most."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:95
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:86
 msgid "When a customer writes to you, the assistant prepares a suggested reply from your events, prices and the customer's orders. Unless you turn on automatic sending, nothing leaves without you: you read the suggestion and click Send."
 msgstr ""
 
@@ -19267,7 +19272,7 @@ msgstr "W toku..."
 msgid "Workshop"
 msgstr "Warsztaty"
 
-#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:170
+#: src/components/routes/organizer/Settings/Sections/SmsSettings/SmsAssistantSettings.tsx:143
 msgid "Write a message as if you were a customer to see what the assistant would suggest with the instructions above."
 msgstr "Napisz wiadomość jako klient, aby zobaczyć, co asystent zaproponowałby z powyższymi instrukcjami."
 
@@ -19352,7 +19357,7 @@ msgstr ""
 msgid "You"
 msgstr "Ty"
 
-#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:111
+#: src/components/common/AttendeeCheckInTable/QrScanner.tsx:154
 msgid "You already scanned this ticket"
 msgstr "Ten bilet został już zeskanowany"
 
