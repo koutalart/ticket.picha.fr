@@ -33,7 +33,7 @@ use Tests\TestCase;
 
 class TicketFooterOrganizerDomainTest extends TestCase
 {
-    private const FOOTER_Y = 540;
+    private const FOOTER_Y = 510;
 
     protected function setUp(): void
     {
@@ -108,14 +108,14 @@ class TicketFooterOrganizerDomainTest extends TestCase
 
         self::assertSame(['Plateforme de gestion d\'événements', 'ticket.picha.fr'], $this->texts($footer));
         $domainText = array_values(array_filter($footer, fn ($e) => $e instanceof TicketTextElement && $e->text === 'ticket.picha.fr'))[0];
-        self::assertSame([334, 588, 41, 34, null], [$domainText->x, $domainText->y, $domainText->height, $domainText->width, $domainText->blockWidth]);
+        self::assertSame([334, 558, 41, 34, null], [$domainText->x, $domainText->y, $domainText->height, $domainText->width, $domainText->blockWidth]);
 
         $graphics = array_values(array_filter($footer, fn ($e) => $e instanceof TicketGraphicElement));
-        self::assertSame([44, 549], [$graphics[0]->x, $graphics[0]->y]);
+        self::assertSame([44, 519], [$graphics[0]->x, $graphics[0]->y]);
         self::assertSame($this->pichaLogoHex(), $graphics[0]->graphic->hex);
 
         $zpl = $this->zpl($this->ticket());
-        self::assertStringContainsString('^FO334,588^A0N,41,34^FDticket.picha.fr^FS', $zpl);
+        self::assertStringContainsString('^FO334,558^A0N,41,34^FDticket.picha.fr^FS', $zpl);
         self::assertStringContainsString($this->pichaLogoHex(), $zpl);
     }
 
@@ -128,9 +128,9 @@ class TicketFooterOrganizerDomainTest extends TestCase
         self::assertStringContainsString('^FDBilletterie officielle^FS', $zpl);
         self::assertStringNotContainsString('ticket.picha.fr', $zpl);
         self::assertStringNotContainsString($this->pichaLogoHex(), $zpl);
-        self::assertStringContainsString('^BQN,2,9^FDQA,A-SFMVW8P^FS', $zpl);
+        self::assertStringContainsString('^BQN,2,11^FDQA,A-SFMVW8P^FS', $zpl);
 
-        $withoutFooter = fn (string $value) => substr($value, 0, (int) strpos($value, '^FO36,540'));
+        $withoutFooter = fn (string $value) => substr($value, 0, (int) strpos($value, '^FO36,510'));
         self::assertSame($withoutFooter($plain), $withoutFooter($zpl));
 
         $footer = $this->footerElements($this->layout($this->ticket('mayottela1ere.fr', $this->logoPng())));
