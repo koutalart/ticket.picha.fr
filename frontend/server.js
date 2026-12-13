@@ -14,6 +14,7 @@ import "dotenv/config";
 import {sitemapIndexHandler, sitemapEventsHandler, sitemapOrganizersHandler} from "./src/sitemap/proxy.js";
 import {createRouteAssets} from "./src/ssr/routeAssets.js";
 import {forwardTrackingParams} from "./src/ssr/trackingParams.js";
+import {isShortLinkWord} from "./src/ssr/shortLinkWord.js";
 
 // Node's own fetch, kept for the server's API calls: the fetch installed by installGlobals crashes the process
 // ("Cannot cancel a stream that already has a reader") when an AbortSignal timeout fires during a response.
@@ -353,7 +354,7 @@ Sitemap: ${frontendUrl}/sitemap.xml
             res.status(500).send('Internal server error');
         }
     });
-    const QR_SHORT_ID = /^[A-Za-z0-9]{4,32}$/;
+    const QR_SHORT_ID = /^[A-Za-z0-9-]{3,32}$/;
     // QR / campaign links that land on an event page with tickets on sale open straight on the ticket form
     // ("acheter=1"). "/q/abc?acheter=0" (or any explicit value) is passed through as is, so a link can opt out.
     const BUY_INTENT_EVENT_PATH = /^\/(?:event|e)\/(\d+)\/(?!preview(?:\/|$))[^/]+\/?$/;
@@ -466,9 +467,9 @@ Sitemap: ${frontendUrl}/sitemap.xml
         return next();
     };
 
-    // Short links: /code at the root of any of our domains (7 characters), and the former /q/code that stays valid.
+    // Short links: /word at the root of any of our domains, and the former /q/code that stays valid.
     app.get('/q/:shortId', shortLinkHandler((req) => req.params.shortId));
-    app.get(/^\/([a-z0-9]{7})\/?$/, shortLinkHandler((req) => req.params[0]));
+    app.get(/^\/([a-z0-9-]{3,32})\/?$/, shortLinkHandler((req) => (isShortLinkWord(req.params[0]) ? req.params[0] : null)));
 
     // Private organizer calendar: the page shell imported with calendar:import, relayed as is.
     // Served here so its relative /api calls stay on the same origin, custom domains included.

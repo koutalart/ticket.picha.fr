@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Http\Actions\QrLinks;
 
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\Exceptions\QrLinkAliasUnavailableException;
 use HiEvents\Exceptions\QrLinkReferenceException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\QrLink\UpsertQrLinkRequest;
@@ -33,6 +34,8 @@ class UpdateQrLinkAction extends BaseAction
             );
         } catch (QrLinkReferenceException $exception) {
             throw ValidationException::withMessages([$exception->getField() => $exception->getMessage()]);
+        } catch (QrLinkAliasUnavailableException $exception) {
+            throw ValidationException::withMessages(['short_id' => $exception->getMessage()]);
         }
 
         return $this->resourceResponse(QrLinkResource::class, $qrLink);

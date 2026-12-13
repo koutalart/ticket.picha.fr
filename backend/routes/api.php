@@ -994,9 +994,9 @@ $router->prefix('/public')->group(
 
         // QR codes
         $router->get('/qr-links/{short_id}', GetQrLinkPublicAction::class)
-            ->where('short_id', '[A-Za-z0-9]{4,32}');
+            ->where('short_id', '[A-Za-z0-9-]{3,32}');
         $router->post('/qr-links/{short_id}/visits', RecordQrLinkVisitPublicAction::class)
-            ->where('short_id', '[A-Za-z0-9]{4,32}')
+            ->where('short_id', '[A-Za-z0-9-]{3,32}')
             ->middleware('throttle:60,1');
 
         // Personal contact links (?c=)

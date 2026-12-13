@@ -19,11 +19,16 @@ class QrLinkUrlService
     public const QR_COUNTED_PARAM = 'qrc';
 
     /**
-     * Path of a short link: /code at the root of the domain, or the former /q/code that stays valid.
+     * Path of a short link: /word at the root of the domain, or the former /q/code that stays valid.
      */
     public static function isShortLinkPath(string $path): bool
     {
-        return preg_match('~^/([a-z0-9]{7}|q/[a-z0-9]{4,32})/?$~', $path) === 1;
+        if (preg_match('~^/q/([a-z0-9-]{3,32})/?$~', $path) === 1) {
+            return true;
+        }
+
+        return preg_match('~^/([^/]+)/?$~', $path, $matches) === 1
+            && QrLinkShortIdGenerator::isValid($matches[1]);
     }
 
     public function getPublicUrl(QrLinkDomainObject $qrLink): string
