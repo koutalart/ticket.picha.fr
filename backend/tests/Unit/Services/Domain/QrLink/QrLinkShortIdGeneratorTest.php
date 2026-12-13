@@ -57,7 +57,7 @@ class QrLinkShortIdGeneratorTest extends TestCase
 
     public function test_automatic_links_keep_the_event_word(): void
     {
-        $this->assertMatchesRegularExpression('/^finale-basket-[a-z0-9]{4}$/', $this->generator()->generateForAutomaticLink('Finale Basket'));
+        $this->assertMatchesRegularExpression('/^finale-basket-[a-z0-9]{6}$/', $this->generator()->generateForAutomaticLink('Finale Basket'));
         $this->assertMatchesRegularExpression('/^[a-z0-9]{7}$/', $this->generator()->generateForAutomaticLink(''));
     }
 

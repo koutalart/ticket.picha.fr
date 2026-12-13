@@ -24,7 +24,7 @@ class CreateShortLinkAssistantCommand extends AbstractAssistantCommand
         {--nom= : Name of the link, shown in the QR codes list (required)}
         {--evenement= : Event the link opens}
         {--url= : Or the web address the link opens (https://...)}
-        {--alias= : Word of the link (toulouse gives /toulouse); taken from the name when absent}';
+        {--alias= : Readable word of the link (toulouse gives /toulouse); without it the code stays random, for personal links}';
 
     protected $description = 'Assistant, level 1: create a tracked short link with its QR code';
 
@@ -93,6 +93,7 @@ class CreateShortLinkAssistantCommand extends AbstractAssistantCommand
             eventId: $scope->event?->getId(),
             destinationUrl: $url,
             shortId: $this->optionalString('alias'),
+            unguessableShortId: true,
         ));
     }
 }

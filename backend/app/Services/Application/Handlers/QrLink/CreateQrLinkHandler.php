@@ -33,7 +33,7 @@ class CreateQrLinkHandler
             'organizer_id' => $dto->organizerId,
             'short_id' => $dto->shortId !== null && trim($dto->shortId) !== ''
                 ? $this->shortIdGenerator->fromAlias($dto->shortId)
-                : $this->shortIdGenerator->generate($dto->name),
+                : $this->shortIdGenerator->generate($dto->unguessableShortId ? null : $dto->name),
         ]);
     }
 }

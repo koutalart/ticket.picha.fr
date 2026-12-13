@@ -26,5 +26,6 @@ class UpsertQrLinkDTO extends BaseDataObject
         public ?array $socialLinks = null,
         public ?array $design = null,
         public ?string $shortId = null,
+        public bool $unguessableShortId = false,
     ) {}
 }

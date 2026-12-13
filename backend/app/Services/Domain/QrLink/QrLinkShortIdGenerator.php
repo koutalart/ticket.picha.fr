@@ -86,17 +86,18 @@ class QrLinkShortIdGenerator
 
     /**
      * Links created on their own (SMS, e-mails) can be many for one event: the event word plus
-     * four random characters (finale-basket-x7k2) keeps them readable without counting duplicates.
+     * six random characters (finale-basket-x7k2p9) keeps them readable and still hard to guess,
+     * since they can lead to an order or a ticket.
      *
      * @throws UniqueIdGenerationFailedException
      */
     public function generateForAutomaticLink(string $title): string
     {
-        $base = rtrim(Str::substr(self::slugify($title), 0, self::MAX_LENGTH - 5), '-');
+        $base = rtrim(Str::substr(self::slugify($title), 0, self::MAX_LENGTH - 7), '-');
 
         if (Str::length($base) >= self::MIN_LENGTH) {
             for ($attempt = 0; $attempt < self::RANDOM_ATTEMPTS; $attempt++) {
-                $candidate = $base.'-'.Str::lower(Str::random(4));
+                $candidate = $base.'-'.Str::lower(Str::random(6));
 
                 if (self::isValid($candidate) && $this->isFree($candidate)) {
                     return $candidate;
