@@ -41,6 +41,7 @@ import {OnlineEventDetails} from "../../../common/OnlineEventDetails";
 import {AddToCalendarCTA} from "../../../common/AddToCalendarCTA";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {CheckoutContent} from "../../../layouts/Checkout/CheckoutContent";
+import {AttendeeTicket} from "../../../common/AttendeeTicket";
 import {EditAttendeeModal} from "./EditAttendeeModal";
 import {EditOrderModal} from "./EditOrderModal";
 
@@ -492,6 +493,9 @@ export const OrderSummaryAndProducts = () => {
 
     const allowSelfEdit = event?.settings?.allow_attendee_self_edit ?? true;
     const allowAttendanceResponse = !!event?.settings?.allow_attendee_attendance_response && order?.status === 'COMPLETED';
+    const validTickets = order?.status === 'COMPLETED'
+        ? (order.attendees || []).filter((attendee) => attendee.status !== 'CANCELLED')
+        : [];
 
     useEffect(() => {
         if (allowAttendanceResponse && event && order?.attendees?.some(attendee => attendee.status !== 'CANCELLED')) {
@@ -670,6 +674,26 @@ export const OrderSummaryAndProducts = () => {
                             {t`Your order details have been updated. A confirmation email has been sent to the new email address.`}
                         </Text>
                     </Alert>
+                )}
+
+                {validTickets.length > 0 && (
+                    <section className={classes.tickets}>
+                        <h1 className={classes.heading}>
+                            <Group gap="xs">
+                                <IconTicket size={20}/>
+                                {t`Tickets`}
+                            </Group>
+                        </h1>
+                        {validTickets.map((attendee) => (
+                            <AttendeeTicket
+                                key={attendee.id}
+                                attendee={attendee}
+                                product={attendee.product as Product}
+                                event={event}
+                                hideButtons
+                            />
+                        ))}
+                    </section>
                 )}
 
                 <InlineOrderSummary
