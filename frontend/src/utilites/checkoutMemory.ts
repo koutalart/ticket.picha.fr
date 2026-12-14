@@ -182,13 +182,6 @@ export const readBuyerProfile = (): BuyerContact | null => {
     return normaliseContact(stored);
 };
 
-const LINK_CONTACT_PARAMS: Record<keyof BuyerContact, string[]> = {
-    first_name: ['prenom', 'first_name'],
-    last_name: ['nom', 'last_name'],
-    email: ['email'],
-    phone: ['telephone', 'phone'],
-};
-
 export const readContactFromLink = (): BuyerContact | null => {
     if (typeof window === 'undefined') {
         return null;
@@ -196,10 +189,10 @@ export const readContactFromLink = (): BuyerContact | null => {
     const params = new URLSearchParams(window.location.search);
     const value = (keys: string[]) => keys.map(key => params.get(key)?.trim() || '').find(Boolean) || '';
     return normaliseContact({
-        first_name: value(LINK_CONTACT_PARAMS.first_name),
-        last_name: value(LINK_CONTACT_PARAMS.last_name),
-        email: value(LINK_CONTACT_PARAMS.email),
-        phone: value(LINK_CONTACT_PARAMS.phone),
+        first_name: value(['prenom', 'first_name']),
+        last_name: value(['nom', 'last_name']),
+        email: '',
+        phone: '',
     });
 };
 
