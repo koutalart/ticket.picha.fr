@@ -43,6 +43,7 @@ import {
     isAnswerEmpty,
     isFreeEvent,
     isSingleConsentQuestion,
+    isQuestionShown,
     PHONE_PATTERN,
     resolveEmbeddedRegistrationTicket,
     sortQuestions,
@@ -599,6 +600,18 @@ export const EmbeddedRegistration = ({
         return typeof answer === 'string' ? answer.trim() : '';
     };
 
+    const orderQuestionsById = useMemo(
+        () => new Map(orderQuestions.map(question => [Number(question.id), question])),
+        [orderQuestions],
+    );
+    const orderAnswersById = new Map<number, unknown>(
+        form.values.order.questions.map(answer => [Number(answer.question_id), answer.response.answer])
+    );
+    const conditionKey = orderQuestions
+        .map(question => isQuestionShown(question, orderQuestionsById, orderAnswersById) ? '1' : '0')
+        .join('');
+    const isOrderQuestionShown = (index: number) => conditionKey[index] !== '0';
+
     const steps = useMemo<Step[]>(() => {
         const result: Step[] = [
             ...(isPaidMode ? [{id: 'selection', kind: 'selection' as StepKind, questionIndexes: [], consentIndexes: []}] : []),
@@ -611,7 +624,7 @@ export const EmbeddedRegistration = ({
             consentIndexes: [],
         };
         orderQuestions.forEach((question, index) => {
-            if (index === phoneQuestionIndex) {
+            if (index === phoneQuestionIndex || conditionKey[index] === '0') {
                 return;
             }
             if (isSingleConsentQuestion(question)) {
@@ -629,7 +642,7 @@ export const EmbeddedRegistration = ({
         }
         result.push(contact);
         return result;
-    }, [orderQuestions, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep, contactOnParticipantsStep]);
+    }, [orderQuestions, conditionKey, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep, contactOnParticipantsStep]);
 
     const safeStepIndex = Math.min(stepIndex, steps.length - 1);
 
@@ -872,7 +885,9 @@ export const EmbeddedRegistration = ({
     }));
 
     const orderAnswersForSubmit = () => toAnswers(form.values.order.questions.map((answer, index) =>
-        index === phoneQuestionIndex && !isPhoneSelected ? {...answer, response: {answer: ''}} : answer
+        (index === phoneQuestionIndex && !isPhoneSelected) || !isOrderQuestionShown(index)
+            ? {...answer, response: {answer: ''}}
+            : answer
     ));
 
     const groupByProduct = (items: EmbeddedCheckoutItem[]) => {

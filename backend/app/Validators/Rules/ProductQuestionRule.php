@@ -31,10 +31,12 @@ class ProductQuestionRule extends BaseQuestionRule
             $productId = $this->getProductIdFromProductPriceId($productData['product_price_id']);
             $questions = $productData['questions'] ?? [];
 
+            $answers = $this->answersByQuestionId($this->orderAnswersFromData(), $questions);
             $requiredQuestionIds = $this->questions
-                ->filter(function (QuestionDomainObject $question) use ($productId) {
+                ->filter(function (QuestionDomainObject $question) use ($productId, $answers) {
                     return $question->getRequired()
                         && !$question->getIsHidden()
+                        && $this->isQuestionShown($question, $answers)
                         && $question->getProducts()?->map(fn($product) => $product->getId())->contains($productId);
                 })
                 ->map(fn(QuestionDomainObject $question) => $question->getId());
@@ -68,6 +70,7 @@ class ProductQuestionRule extends BaseQuestionRule
             }
 
             $questions = $productRequestData['questions'] ?? [];
+            $answers = $this->answersByQuestionId($this->orderAnswersFromData(), $questions);
             foreach ($questions as $questionIndex => $question) {
                 $questionDomainObject = $this->getQuestionDomainObject($question['question_id'] ?? null);
                 $key = 'products.' . $productIndex . '.questions.' . $questionIndex . '.response';
@@ -76,6 +79,10 @@ class ProductQuestionRule extends BaseQuestionRule
 
                 if (!$questionDomainObject) {
                     $validationMessages[$key . '.answer'][] = __('This question is outdated. Please reload the page.');
+                    continue;
+                }
+
+                if (!$this->isQuestionShown($questionDomainObject, $answers)) {
                     continue;
                 }
 

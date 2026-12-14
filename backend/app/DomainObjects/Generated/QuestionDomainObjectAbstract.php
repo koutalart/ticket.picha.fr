@@ -23,6 +23,7 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     final public const ORDER = 'order';
     final public const IS_HIDDEN = 'is_hidden';
     final public const DESCRIPTION = 'description';
+    final public const SHOW_IF = 'show_if';
 
     protected int $id;
     protected int $event_id;
@@ -37,6 +38,7 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     protected int $order = 1;
     protected bool $is_hidden = false;
     protected ?string $description = null;
+    protected array|string|null $show_if = null;
 
     public function toArray(): array
     {
@@ -54,6 +56,7 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
                     'order' => $this->order ?? null,
                     'is_hidden' => $this->is_hidden ?? null,
                     'description' => $this->description ?? null,
+                    'show_if' => $this->show_if ?? null,
                 ];
     }
 
@@ -198,5 +201,16 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     public function getDescription(): ?string
     {
         return $this->description;
+    }
+
+    public function setShowIf(array|string|null $show_if): self
+    {
+        $this->show_if = $show_if;
+        return $this;
+    }
+
+    public function getShowIf(): array|string|null
+    {
+        return $this->show_if;
     }
 }
