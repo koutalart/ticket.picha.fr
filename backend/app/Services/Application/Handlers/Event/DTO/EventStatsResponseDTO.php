@@ -31,6 +31,8 @@ class EventStatsResponseDTO extends BaseDTO
         public int                          $total_attendance_confirmed = 0,
         public int                          $total_cancelled_by_attendee = 0,
         public float                        $total_organizer_sales = 0,
+        public float                        $online_organizer_sales = 0,
+        public float                        $onsite_organizer_sales = 0,
     )
     {
     }

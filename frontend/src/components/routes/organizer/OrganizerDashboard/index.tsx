@@ -19,6 +19,7 @@ import {currenciesMap} from "../../../../../data/currencies.ts";
 import {Event, EventStatus, Order, QueryFilterOperator, QueryFilters} from '../../../../types';
 import {OrganizerEventRow} from "./OrganizerEventRow.tsx";
 import {QrLinksOverview} from "./QrLinksOverview.tsx";
+import {OrganizerPayouts} from "./OrganizerPayouts.tsx";
 import {isSectionEnabled} from "../../../../utilites/organizerSections.ts";
 import classes from './OrganizerDashboard.module.scss';
 
@@ -94,6 +95,12 @@ export const OrganizerDashboard = () => {
     };
 
     const awaitingPayment = Number(stats?.total_awaiting_payment ?? 0);
+    const onlineSales = Number(stats?.online_organizer_sales ?? 0);
+    const onsiteSales = Number(stats?.onsite_organizer_sales ?? 0);
+    const salesBreakdown = onlineSales > 0 || onsiteSales > 0 ? [
+        t`Online sales (paid out by Stripe): ${formatCurrency(onlineSales, currency)}`,
+        t`On-site sales (already collected by you): ${formatCurrency(onsiteSales, currency)}`,
+    ] : null;
 
     // Only free registrations so far: talk about registrations rather than sales.
     const onlyFreeRegistrations = !!stats && stats.total_orders > 0
@@ -107,6 +114,7 @@ export const OrganizerDashboard = () => {
             label: t`Your sales`,
             value: stats ? formatCurrency(stats.total_organizer_sales ?? stats.total_gross_sales, currency) : null,
             hint: awaitingPayment > 0 ? t`+ ${formatCurrency(awaitingPayment, currency)} awaiting payment collection` : null,
+            breakdown: salesBreakdown,
         },
         {label: t`Tickets sold`, value: stats ? formatNumber(stats.total_attendees_registered) : null},
         {label: t`Orders`, value: stats ? formatNumber(stats.total_orders) : null},
@@ -157,6 +165,11 @@ export const OrganizerDashboard = () => {
                                 ? <Skeleton height={36} width={90} radius="sm"/>
                                 : <span className={'highlight' in item && item.highlight ? `${classes.statValue} ${classes.statValueHighlight}` : classes.statValue}>{item.value}</span>}
                             {'hint' in item && item.hint && <span className={classes.statHint}>{item.hint}</span>}
+                            {'breakdown' in item && item.breakdown && (
+                                <span className={classes.statBreakdown}>
+                                    {item.breakdown.map((line) => <span key={line}>{line}</span>)}
+                                </span>
+                            )}
                         </>
                     );
 
@@ -185,6 +198,8 @@ export const OrganizerDashboard = () => {
                     </Menu>
                 )}
             </section>
+
+            {organizerId && !onlyFreeRegistrations && <OrganizerPayouts organizerId={organizerId} currency={currency}/>}
 
             {organizerId && organizer && isSectionEnabled(organizer, 'qr-codes') && (
                 <QrLinksOverview organizerId={organizerId}/>

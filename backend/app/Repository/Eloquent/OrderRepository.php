@@ -15,6 +15,7 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Models\Order;
 use HiEvents\Models\OrderItem;
+use HiEvents\Repository\DTO\Order\OrderSalesChannelRowDTO;
 use HiEvents\Repository\DTO\RecentTicketPurchaseDTO;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -404,5 +405,72 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             ->selectRaw('(select count(*) from attendees where attendees.order_id = orders.id and attendees.deleted_at is null) as ticket_count')
             ->selectRaw('(select count(distinct attendee_check_ins.attendee_id) from attendee_check_ins where attendee_check_ins.order_id = orders.id and attendee_check_ins.deleted_at is null) as checked_in_count')
             ->toBase();
+    }
+
+    public function findSalesChannelRowsForEvent(int $eventId): Collection
+    {
+        return $this->findSalesChannelRows(
+            'o.event_id = :eventId',
+            ['eventId' => $eventId],
+        );
+    }
+
+    public function findSalesChannelRowsForOrganizer(int $organizerId, int $accountId, string $currencyCode): Collection
+    {
+        return $this->findSalesChannelRows(
+            'e.organizer_id = :organizerId AND e.account_id = :accountId AND e.currency = :currencyCode',
+            [
+                'organizerId' => $organizerId,
+                'accountId' => $accountId,
+                'currencyCode' => $currencyCode,
+            ],
+        );
+    }
+
+    /**
+     * Same orders as the sales_total_organizer backfill: paid or free, COMPLETED or CANCELLED after being paid.
+     *
+     * @return Collection<int, OrderSalesChannelRowDTO>
+     */
+    private function findSalesChannelRows(string $scope, array $bindings): Collection
+    {
+        $rows = $this->db->select(<<<SQL
+            SELECT
+                o.id,
+                o.total_gross,
+                o.total_fee,
+                o.total_refunded,
+                o.payment_status,
+                COALESCE(protection.total, 0) AS refund_protection,
+                EXISTS (
+                    SELECT 1 FROM stripe_payments sp
+                    WHERE sp.order_id = o.id
+                      AND sp.deleted_at IS NULL
+                ) AS has_stripe_payment
+            FROM orders o
+            INNER JOIN events e ON e.id = o.event_id
+            LEFT JOIN (
+                SELECT oi.order_id, SUM(oi.total_before_additions + COALESCE(oi.total_tax, 0)) AS total
+                FROM order_items oi
+                INNER JOIN products p ON p.id = oi.product_id
+                WHERE p.is_refund_protection = true
+                  AND oi.deleted_at IS NULL
+                GROUP BY oi.order_id
+            ) protection ON protection.order_id = o.id
+            WHERE $scope
+              AND o.deleted_at IS NULL
+              AND o.status IN ('COMPLETED', 'CANCELLED')
+              AND o.payment_status IN ('PAYMENT_RECEIVED', 'NO_PAYMENT_REQUIRED')
+        SQL, $bindings);
+
+        return collect($rows)->map(static fn(object $row) => new OrderSalesChannelRowDTO(
+            orderId: (int)$row->id,
+            totalGross: (float)$row->total_gross,
+            totalFee: (float)$row->total_fee,
+            totalRefunded: (float)$row->total_refunded,
+            refundProtection: (float)$row->refund_protection,
+            hasStripePayment: (bool)$row->has_stripe_payment,
+            paymentStatus: (string)$row->payment_status,
+        ));
     }
 }

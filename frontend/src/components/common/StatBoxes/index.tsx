@@ -87,6 +87,10 @@ export const StatBoxes = () => {
         {number: formatNumber(eventStats?.total_products_sold as number), description: t`Products sold`, icon: <IconShoppingCart size={18}/>, backgroundColor: "#4B7BE5"},
         {number: formatCurrency(eventStats?.total_refunded as number || 0, event?.currency), description: t`Refunded`, icon: <IconCreditCardRefund size={18}/>, backgroundColor: "#49A6B7"},
         {number: formatCurrency(eventStats?.total_organizer_sales ?? eventStats?.total_gross_sales ?? 0, event?.currency), description: t`Your sales`, icon: <IconCash size={18}/>, backgroundColor: "#7C63E6"},
+        ...(Number(eventStats?.online_organizer_sales ?? 0) > 0 || Number(eventStats?.onsite_organizer_sales ?? 0) > 0 ? [
+            {number: formatCurrency(Number(eventStats?.online_organizer_sales ?? 0), event?.currency), description: t`Online sales (paid out by Stripe)`, icon: <IconCash size={18}/>, backgroundColor: "#4B7BE5"},
+            {number: formatCurrency(Number(eventStats?.onsite_organizer_sales ?? 0), event?.currency), description: t`On-site sales (already collected by you)`, icon: <IconCash size={18}/>, backgroundColor: "#63B3A1"},
+        ] : []),
         ...(Number(eventStats?.total_awaiting_payment) > 0 ? [{
             number: formatCurrency(Number(eventStats?.total_awaiting_payment), event?.currency),
             description: t`Awaiting payment collection`,

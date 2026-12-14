@@ -212,7 +212,7 @@ msgid "{0} organizers"
 msgstr "{0} nhà tổ chức"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:445
-#: src/components/routes/event/EventDashboard/index.tsx:200
+#: src/components/routes/event/EventDashboard/index.tsx:207
 msgid "{0} places left"
 msgstr ""
 
@@ -312,6 +312,18 @@ msgstr "Tối đa {COMMENT_MAX_LENGTH} ký tự."
 #: src/components/common/Countdown/index.tsx:37
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{ngày} ngày, {giờ} giờ, {phút} phút và {giây} giây"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:51
+msgid "{delay, plural, one {Stripe pays out each sale # day after the payment.} other {Stripe pays out each sale # days after the payment.}}"
+msgstr "{delay, plural, one {Stripe chuyển tiền mỗi giao dịch # ngày sau khi thanh toán.} other {Stripe chuyển tiền mỗi giao dịch # ngày sau khi thanh toán.}}"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:37
+msgid "{delay, plural, one {Stripe pays out every {weekday} the sales paid at least # day before.} other {Stripe pays out every {weekday} the sales paid at least # days before.}}"
+msgstr "{delay, plural, one {Stripe chuyển tiền vào mỗi {weekday} cho các giao dịch đã thanh toán ít nhất # ngày trước.} other {Stripe chuyển tiền vào mỗi {weekday} cho các giao dịch đã thanh toán ít nhất # ngày trước.}}"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:45
+msgid "{delay, plural, one {Stripe pays out on day {monthDay} of each month the sales paid at least # day before.} other {Stripe pays out on day {monthDay} of each month the sales paid at least # days before.}}"
+msgstr "{delay, plural, one {Stripe chuyển tiền vào ngày {monthDay} hằng tháng cho các giao dịch đã thanh toán ít nhất # ngày trước.} other {Stripe chuyển tiền vào ngày {monthDay} hằng tháng cho các giao dịch đã thanh toán ít nhất # ngày trước.}}"
 
 #: src/components/routes/event/GettingStarted/index.tsx:191
 msgid "{doneCount} of {0} steps done"
@@ -419,12 +431,12 @@ msgstr ""
 msgid "{value} days"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:215
+#: src/components/routes/event/EventDashboard/index.tsx:222
 msgid "/ {0} scanned"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:99
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:109
+#: src/components/routes/event/EventDashboard/index.tsx:103
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:116
 msgid "+ {0} awaiting payment collection"
 msgstr ""
 
@@ -1394,7 +1406,7 @@ msgstr "Tất cả"
 msgid "All"
 msgstr "Tất cả"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:76
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:77
 msgctxt "events tab"
 msgid "All"
 msgstr "Tất cả"
@@ -1518,6 +1530,10 @@ msgstr "Đã có tài khoản? <0>{0}</0>"
 #: src/components/routes/organizer/Contacts/ImportContactsModal.tsx:259
 msgid "already known, completed without being overwritten"
 msgstr "đã có, được bổ sung mà không ghi đè"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:111
+msgid "Already paid out"
+msgstr "Đã chuyển"
 
 #: src/components/modals/RefundOrderModal/index.tsx:126
 msgid "Already Refunded"
@@ -2064,7 +2080,7 @@ msgid "Attendance confirmation unavailable"
 msgstr ""
 
 #: src/components/common/AttendeeTable/index.tsx:307
-#: src/components/routes/event/EventDashboard/index.tsx:108
+#: src/components/routes/event/EventDashboard/index.tsx:112
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:111
 msgid "Attendance confirmed"
 msgstr ""
@@ -2289,6 +2305,11 @@ msgstr "Tự động lên lịch 3 tin nhắn SMS nhắc nhở cho mỗi sự ki
 msgid "Available"
 msgstr "Còn chỗ"
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:107
+msgctxt "stripe balance"
+msgid "Available"
+msgstr "Khả dụng"
+
 #: src/components/routes/event/HomepageDesigner/index.tsx:375
 msgid "Available once a cover video has been added."
 msgstr "Khả dụng sau khi đã thêm video bìa."
@@ -2340,7 +2361,7 @@ msgstr "Đang chờ thanh toán"
 msgid "Awaiting Payment"
 msgstr "Đang chờ thanh toán"
 
-#: src/components/common/StatBoxes/index.tsx:92
+#: src/components/common/StatBoxes/index.tsx:96
 msgid "Awaiting payment collection"
 msgstr ""
 
@@ -2438,7 +2459,7 @@ msgstr "Thẻ tên + vào cửa"
 msgid "Badge printing…"
 msgstr "Đang in thẻ đeo…"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:124
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:132
 msgid "Balance due to PICHA"
 msgstr "Số dư nợ PICHA"
 
@@ -2889,7 +2910,7 @@ msgid "Cancelled"
 msgstr "Đã hủy"
 
 #: src/components/common/AttendeeTable/index.tsx:312
-#: src/components/routes/event/EventDashboard/index.tsx:109
+#: src/components/routes/event/EventDashboard/index.tsx:113
 msgid "Cancelled by attendee"
 msgstr ""
 
@@ -3145,7 +3166,7 @@ msgstr "Danh sách check-in không hoạt động"
 msgid "Check-in list not found"
 msgstr "Danh sách Check-In không tồn tại"
 
-#: src/components/routes/event/EventDashboard/index.tsx:220
+#: src/components/routes/event/EventDashboard/index.tsx:227
 msgid "Check-in lists"
 msgstr ""
 
@@ -3652,7 +3673,7 @@ msgctxt "orders filter"
 msgid "Completed"
 msgstr "Hoàn thành"
 
-#: src/components/common/StatBoxes/index.tsx:97
+#: src/components/common/StatBoxes/index.tsx:101
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:46
 msgid "Completed orders"
 msgstr "Đơn hàng đã hoàn thành"
@@ -4271,7 +4292,7 @@ msgstr ""
 msgid "Cover video saved"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:199
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:214
 #: src/components/routes/organizer/QrCodes/QrCampaignModal.tsx:48
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:549
 msgid "Create"
@@ -4383,7 +4404,7 @@ msgstr "Tạo mẫu tùy chỉnh"
 #: src/components/common/NoEventsBlankSlate/index.tsx:27
 #: src/components/layouts/OrganizerLayout/index.tsx:178
 #: src/components/routes/organizer/Events/index.tsx:66
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:236
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:251
 msgid "Create Event"
 msgstr "Tạo sự kiện"
 
@@ -4735,7 +4756,7 @@ msgstr "Tối"
 #: src/components/layouts/Admin/index.tsx:13
 #: src/components/layouts/Event/index.tsx:97
 #: src/components/layouts/Event/index.tsx:139
-#: src/components/routes/event/EventDashboard/index.tsx:125
+#: src/components/routes/event/EventDashboard/index.tsx:129
 #: src/components/routes/organizer/EventAssistant/index.tsx:594
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -5240,7 +5261,7 @@ msgid "Downloading Invoice"
 msgstr "Tải xuống hóa đơn"
 
 #: src/components/common/EventCard/index.tsx:84
-#: src/components/routes/event/EventDashboard/index.tsx:136
+#: src/components/routes/event/EventDashboard/index.tsx:140
 #: src/components/routes/event/GettingStarted/index.tsx:164
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerEventRow.tsx:28
 #: src/components/routes/organizer/Publications/labels.ts:7
@@ -5251,7 +5272,7 @@ msgstr "Bản nháp"
 msgid "Draft saved"
 msgstr "Đã lưu bản nháp"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:79
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:80
 #: src/components/routes/organizer/Publications/labels.ts:63
 msgid "Drafts"
 msgstr "Bản nháp"
@@ -6010,7 +6031,7 @@ msgstr "Vào lúc {0}"
 msgid "entered out of {0}"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:213
+#: src/components/routes/event/EventDashboard/index.tsx:220
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:253
 msgid "Entries"
 msgstr "Lượt vào"
@@ -6108,7 +6129,7 @@ msgstr "EUR"
 #: src/components/routes/admin/Dashboard/index.tsx:305
 #: src/components/routes/admin/Messages/index.tsx:163
 #: src/components/routes/admin/Messages/index.tsx:277
-#: src/components/routes/event/EventDashboard/index.tsx:239
+#: src/components/routes/event/EventDashboard/index.tsx:246
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:93
 #: src/components/routes/events/Dashboard/index.tsx:183
 #: src/components/routes/kiosk/Settings/index.tsx:234
@@ -7244,6 +7265,10 @@ msgstr ""
 #: src/components/organizerTemplates/Poster/pages/HomePage.tsx:325
 msgid "Frequently asked questions."
 msgstr ""
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:16
+msgid "Friday"
+msgstr "Thứ Sáu"
 
 #: src/components/organizerTemplates/Tour/index.tsx:231
 msgid "from"
@@ -8730,13 +8755,13 @@ msgstr "Được sử dụng lần cuối"
 msgid "Later"
 msgstr "Để sau"
 
-#: src/components/routes/event/EventDashboard/index.tsx:267
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:246
+#: src/components/routes/event/EventDashboard/index.tsx:274
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
 msgid "Latest orders"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:267
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:246
+#: src/components/routes/event/EventDashboard/index.tsx:274
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
 msgid "Latest registrations"
 msgstr ""
 
@@ -8927,7 +8952,7 @@ msgstr ""
 msgid "Live"
 msgstr "Trực tiếp"
 
-#: src/components/routes/event/EventDashboard/index.tsx:132
+#: src/components/routes/event/EventDashboard/index.tsx:136
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerEventRow.tsx:29
 msgctxt "ongoing event"
 msgid "Live"
@@ -9138,7 +9163,7 @@ msgstr "Làm cho câu hỏi này bắt buộc"
 #: src/components/common/CheckInListList/index.tsx:143
 #: src/components/common/OrdersTable/index.tsx:152
 #: src/components/common/OrganizerWebhookTable/index.tsx:96
-#: src/components/routes/event/EventDashboard/index.tsx:173
+#: src/components/routes/event/EventDashboard/index.tsx:180
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerEventRow.tsx:114
 msgid "Manage"
 msgstr "Quản lý"
@@ -9464,6 +9489,10 @@ msgstr ""
 msgid "Mobile video saved"
 msgstr ""
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:12
+msgid "Monday"
+msgstr "Thứ Hai"
+
 #: src/components/routes/admin/Dashboard/index.tsx:163
 msgid "Monetary values are approximate totals across all currencies"
 msgstr "Giá trị tiền tệ là tổng gần đúng của tất cả các loại tiền tệ"
@@ -9480,7 +9509,7 @@ msgstr "Giám sát và quản lý các công việc nền thất bại"
 msgid "Monitor attendance in real time"
 msgstr "Theo dõi tham dự theo thời gian thực"
 
-#: src/components/routes/event/EventDashboard/index.tsx:238
+#: src/components/routes/event/EventDashboard/index.tsx:245
 msgid "Month"
 msgstr "Tháng"
 
@@ -9687,6 +9716,10 @@ msgstr "Đi tới người tham dự"
 #: src/components/routes/organizer/Loyalty/LoyaltyProgramForm.tsx:101
 msgid "Nearby notification"
 msgstr ""
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:118
+msgid "Net amounts: {0} paid online, minus {1} for PICHA and {2} of Stripe fees."
+msgstr "Số tiền ròng: {0} thanh toán trực tuyến, trừ {1} cho PICHA và {2} phí Stripe."
 
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:85
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:42
@@ -10008,7 +10041,7 @@ msgid "No event has been assigned to you."
 msgstr "Bạn chưa được giao sự kiện nào."
 
 #: src/components/routes/organizer/Events/index.tsx:96
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:231
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:246
 msgid "No event matches your search."
 msgstr ""
 
@@ -10020,7 +10053,7 @@ msgstr "Không có sự kiện"
 msgid "No events found"
 msgstr "Không tìm thấy sự kiện"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:232
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:247
 msgid "No events here yet."
 msgstr ""
 
@@ -10140,8 +10173,8 @@ msgstr "Không tìm thấy đơn hàng."
 msgid "No orders to show"
 msgstr "Không có đơn hàng nào để hiển thị"
 
-#: src/components/routes/event/EventDashboard/index.tsx:273
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:253
+#: src/components/routes/event/EventDashboard/index.tsx:280
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:268
 msgid "No orders yet."
 msgstr ""
 
@@ -10173,6 +10206,10 @@ msgstr "Hiện không có phương thức thanh toán. Vui lòng liên hệ ban 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:65
 msgid "No Payment Required"
 msgstr "Không cần thanh toán"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:128
+msgid "No payout planned for now."
+msgstr "Hiện chưa có khoản chuyển tiền nào được lên lịch."
 
 #: src/components/routes/admin/Dashboard/index.tsx:282
 msgid "No popular events in the last 14 days"
@@ -10254,7 +10291,7 @@ msgstr ""
 msgid "No registrations yet"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:273
+#: src/components/routes/event/EventDashboard/index.tsx:280
 msgid "No registrations yet."
 msgstr ""
 
@@ -10352,7 +10389,7 @@ msgstr ""
 msgid "No Tickets Found"
 msgstr "Không tìm thấy vé"
 
-#: src/components/routes/event/EventDashboard/index.tsx:177
+#: src/components/routes/event/EventDashboard/index.tsx:184
 msgid "No tickets yet."
 msgstr ""
 
@@ -10638,6 +10675,10 @@ msgstr "Thông tin thanh toán offline"
 msgid "Offline Payments Settings"
 msgstr "Cài đặt thanh toán offline"
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:138
+msgid "On its way to your bank"
+msgstr "Đang chuyển đến ngân hàng của bạn"
+
 #: src/components/common/EventCard/index.tsx:89
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:124
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:128
@@ -10676,6 +10717,15 @@ msgstr "In thẻ đeo tại chỗ"
 #: src/components/routes/landing/index.tsx:177
 msgid "On-site registration from a tablet"
 msgstr "Đăng ký tại chỗ trên máy tính bảng"
+
+#: src/components/common/StatBoxes/index.tsx:92
+msgid "On-site sales (already collected by you)"
+msgstr "Bán tại chỗ (bạn đã thu)"
+
+#: src/components/routes/event/EventDashboard/index.tsx:100
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:102
+msgid "On-site sales (already collected by you): {0}"
+msgstr "Bán tại chỗ (bạn đã thu): {0}"
 
 #: src/components/common/QuestionsTable/index.tsx:100
 #: src/components/common/QuestionsTable/index.tsx:430
@@ -10765,7 +10815,7 @@ msgstr "Đang diễn ra"
 #: src/components/forms/ProductForm/index.tsx:312
 #: src/components/routes/event/EventDashboard/index.tsx:34
 #: src/components/routes/event/EventDashboard/index.tsx:82
-#: src/components/routes/event/EventDashboard/index.tsx:136
+#: src/components/routes/event/EventDashboard/index.tsx:140
 #: src/components/routes/event/GettingStarted/index.tsx:164
 #: src/components/routes/event/orders.tsx:108
 #: src/components/routes/event/OrdersPage/OrderList.tsx:174
@@ -10805,6 +10855,15 @@ msgstr ""
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:58
 msgid "Online sales"
 msgstr ""
+
+#: src/components/common/StatBoxes/index.tsx:91
+msgid "Online sales (paid out by Stripe)"
+msgstr "Bán trực tuyến (do Stripe chuyển)"
+
+#: src/components/routes/event/EventDashboard/index.tsx:99
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:101
+msgid "Online sales (paid out by Stripe): {0}"
+msgstr "Bán trực tuyến (do Stripe chuyển): {0}"
 
 #: src/components/common/LowStockIndicator/index.tsx:28
 msgid "Only {remaining} places left"
@@ -11291,15 +11350,15 @@ msgstr "Đơn hàng đã bị hủy"
 #: src/components/layouts/Kiosk/index.tsx:58
 #: src/components/routes/admin/Attribution/index.tsx:138
 #: src/components/routes/admin/Orders/index.tsx:44
-#: src/components/routes/event/EventDashboard/index.tsx:103
+#: src/components/routes/event/EventDashboard/index.tsx:107
 #: src/components/routes/event/orders.tsx:85
 #: src/components/routes/event/orders.tsx:116
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:46
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:92
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:173
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:252
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:104
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:112
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:111
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:120
 #: src/components/routes/organizer/QrCodes/QrLinkStatsDrawer.tsx:80
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:103
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:66
@@ -11524,7 +11583,7 @@ msgstr "trên {0} dự kiến"
 msgid "Outgoing Messages"
 msgstr "Tin nhắn đi"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:148
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:156
 msgctxt "organizer home"
 msgid "Overview"
 msgstr "Tổng quan"
@@ -11565,9 +11624,9 @@ msgstr "Tiêu đề trang (công cụ tìm kiếm)"
 msgid "Page URL"
 msgstr "URL trang"
 
-#: src/components/common/StatBoxes/index.tsx:96
+#: src/components/common/StatBoxes/index.tsx:100
 #: src/components/routes/event/EventDashboard/index.tsx:92
-#: src/components/routes/event/EventDashboard/index.tsx:104
+#: src/components/routes/event/EventDashboard/index.tsx:108
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:55
 #: src/components/routes/viewer/Event.tsx:187
 msgid "Page views"
@@ -11721,7 +11780,7 @@ msgstr "Mật khẩu không giống nhau"
 msgid "Past"
 msgstr "Đã qua"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:78
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:79
 msgctxt "events tab"
 msgid "Past"
 msgstr "Đã qua"
@@ -11888,6 +11947,11 @@ msgstr "Đã bao gồm tùy chọn an tâm: {price}"
 #: src/components/routes/product-widget/Payment/RefundProtectionOption/index.tsx:64
 msgid "Peace of mind option, {amount}"
 msgstr "Tùy chọn an tâm, {amount}"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:103
+msgctxt "stripe balance"
+msgid "Pending"
+msgstr "Đang chờ"
 
 #: src/components/routes/admin/Messages/index.tsx:124
 msgid "Pending Review"
@@ -12481,7 +12545,7 @@ msgid "Preview"
 msgstr "Xem trước"
 
 #: src/components/layouts/Event/index.tsx:174
-#: src/components/routes/event/EventDashboard/index.tsx:147
+#: src/components/routes/event/EventDashboard/index.tsx:151
 #: src/components/routes/event/GettingStarted/index.tsx:178
 msgctxt "event menu"
 msgid "Preview"
@@ -13107,7 +13171,7 @@ msgstr "Nhận mã"
 msgid "Receive product updates from {0}."
 msgstr "Nhận cập nhật sản phẩm từ {0}."
 
-#: src/components/routes/event/EventDashboard/index.tsx:236
+#: src/components/routes/event/EventDashboard/index.tsx:243
 msgid "Recent"
 msgstr "Gần đây"
 
@@ -13345,7 +13409,7 @@ msgstr "Người tham dự đã đăng ký"
 #: src/components/routes/event/orders.tsx:86
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:27
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:103
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:110
 msgid "Registered people"
 msgstr ""
 
@@ -13402,7 +13466,7 @@ msgid "Registrations"
 msgstr ""
 
 #: src/components/routes/event/EventDashboard/index.tsx:89
-#: src/components/routes/event/EventDashboard/index.tsx:256
+#: src/components/routes/event/EventDashboard/index.tsx:263
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:92
 msgid "Registrations"
 msgstr ""
@@ -13416,7 +13480,7 @@ msgstr "Đăng ký theo nguồn"
 msgid "Registrations day by day"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:227
+#: src/components/routes/event/EventDashboard/index.tsx:234
 msgid "Registrations over time"
 msgstr ""
 
@@ -13885,7 +13949,7 @@ msgstr "Trở lại trang sự kiện"
 msgid "Revenue"
 msgstr "Doanh thu"
 
-#: src/components/routes/event/EventDashboard/index.tsx:232
+#: src/components/routes/event/EventDashboard/index.tsx:239
 msgctxt "chart"
 msgid "Revenue"
 msgstr "Doanh thu"
@@ -14020,7 +14084,7 @@ msgstr "Doanh số theo nguồn"
 msgid "Sales ended"
 msgstr "Bán hàng kết thúc"
 
-#: src/components/routes/event/EventDashboard/index.tsx:227
+#: src/components/routes/event/EventDashboard/index.tsx:234
 msgid "Sales over time"
 msgstr ""
 
@@ -14058,6 +14122,10 @@ msgstr "Địa điểm Mẫu"
 #: src/components/routes/organizer/Settings/Sections/AddressSettings/index.tsx:93
 msgid "San Francisco"
 msgstr "San Francisco"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:17
+msgid "Saturday"
+msgstr "Thứ Bảy"
 
 #: src/components/common/OrganizerFontManager/index.tsx:149
 #: src/components/common/PlatformFeesSettings/index.tsx:249
@@ -14293,7 +14361,7 @@ msgid "Search affiliates..."
 msgstr "Tìm kiếm đối tác..."
 
 #: src/components/routes/organizer/Events/index.tsx:60
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:136
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:144
 msgid "Search an event…"
 msgstr ""
 
@@ -14413,7 +14481,7 @@ msgstr "Thanh toán an toàn qua Stripe"
 msgid "Secured access"
 msgstr "Truy cập an toàn"
 
-#: src/components/routes/event/EventDashboard/index.tsx:269
+#: src/components/routes/event/EventDashboard/index.tsx:276
 #: src/components/routes/organizer/OrganizerDashboard/QrLinksOverview.tsx:54
 msgid "See all"
 msgstr "Xem tất cả"
@@ -15040,7 +15108,7 @@ msgid "Share"
 msgstr "Chia sẻ"
 
 #: src/components/layouts/Event/index.tsx:175
-#: src/components/routes/event/EventDashboard/index.tsx:150
+#: src/components/routes/event/EventDashboard/index.tsx:154
 #: src/components/routes/event/GettingStarted/index.tsx:181
 msgctxt "event menu"
 msgid "Share"
@@ -15054,7 +15122,7 @@ msgstr "Chia sẻ liên kết đối tác"
 #: src/components/layouts/Event/index.tsx:217
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:102
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:131
-#: src/components/routes/event/EventDashboard/index.tsx:288
+#: src/components/routes/event/EventDashboard/index.tsx:295
 #: src/components/routes/event/GettingStarted/index.tsx:248
 msgid "Share Event"
 msgstr "Chia sẻ sự kiện"
@@ -15376,7 +15444,7 @@ msgstr ""
 #: src/components/organizerTemplates/Poster/pages/HomePage.tsx:200
 #: src/components/organizerTemplates/Tour/index.tsx:238
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:855
-#: src/components/routes/event/EventDashboard/index.tsx:201
+#: src/components/routes/event/EventDashboard/index.tsx:208
 msgid "Sold out"
 msgstr "Đã bán hết"
 
@@ -15475,6 +15543,10 @@ msgstr "Đã xảy ra lỗi. Vui lòng thử lại sau."
 #: src/components/routes/refund-approval/index.tsx:54
 msgid "Something went wrong. Please try again."
 msgstr "Có gì đó không ổn. Vui lòng thử lại"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:136
+msgid "Soon"
+msgstr "Sắp tới"
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:403
 msgid "Sorry, this promo code is not recognized"
@@ -15715,6 +15787,10 @@ msgstr "Stripe Connect"
 msgid "Stripe Connected"
 msgstr "Stripe đã kết nối"
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:87
+msgid "Stripe information is unavailable for the moment. Try again in a few minutes."
+msgstr "Thông tin Stripe hiện không khả dụng. Vui lòng thử lại sau vài phút."
+
 #: src/components/routes/event/GettingStarted/index.tsx:112
 msgid "Stripe is connected, you receive online payments."
 msgstr ""
@@ -15730,6 +15806,10 @@ msgstr "ID thanh toán Stripe"
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:50
 msgid "Stripe payments are not enabled for this event."
 msgstr "Thanh toán Stripe không được kích hoạt cho sự kiện này."
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:28
+msgid "Stripe pays out when you ask for it from your Stripe account."
+msgstr "Stripe chuyển tiền khi bạn yêu cầu từ tài khoản Stripe của mình."
 
 #: src/components/common/StripeConnectButton/index.tsx:69
 msgid "Stripe setup is already complete."
@@ -15970,6 +16050,10 @@ msgstr "Lễ hội âm nhạc mùa hè {0}"
 #: src/components/routes/welcome/index.tsx:357
 msgid "Summer Music Festival 2025"
 msgstr "Lễ hội Âm nhạc Mùa hè 2025"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:18
+msgid "Sunday"
+msgstr "Chủ Nhật"
 
 #: src/components/routes/event/Settings/Sections/DailyReportSettings/index.tsx:88
 msgid "Supervision copy"
@@ -16387,7 +16471,7 @@ msgstr ""
 msgid "The event"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:130
+#: src/components/routes/event/EventDashboard/index.tsx:134
 msgid "The event is happening now. Open the box office"
 msgstr ""
 
@@ -17113,6 +17197,10 @@ msgstr "Thông tin này sẽ được dùng để gửi thông báo và liên h�
 msgid "This will not be visible to customers, but helps you identify the affiliate."
 msgstr "Thông tin này sẽ không hiển thị với khách hàng, nhưng giúp bạn nhận diện đối tác."
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:15
+msgid "Thursday"
+msgstr "Thứ Năm"
+
 #: src/components/common/AttendeeTable/index.tsx:387
 #: src/components/routes/my-tickets/index.tsx:85
 msgid "ticket"
@@ -17255,7 +17343,7 @@ msgstr "Vé"
 #: src/components/organizerTemplates/Tour/index.tsx:153
 #: src/components/organizerTemplates/Tour/index.tsx:238
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:473
-#: src/components/routes/event/EventDashboard/index.tsx:232
+#: src/components/routes/event/EventDashboard/index.tsx:239
 #: src/components/routes/event/GettingStarted/index.tsx:83
 #: src/components/routes/event/OrdersPage/OrderList.tsx:154
 #: src/components/routes/event/products.tsx:65
@@ -17265,7 +17353,7 @@ msgstr "Vé"
 msgid "Tickets"
 msgstr "Vé"
 
-#: src/components/routes/event/EventDashboard/index.tsx:171
+#: src/components/routes/event/EventDashboard/index.tsx:178
 msgid "Tickets and capacity"
 msgstr ""
 
@@ -17301,10 +17389,10 @@ msgstr ""
 msgid "Tickets sent by SMS to"
 msgstr "Vé đã gửi qua SMS đến"
 
-#: src/components/routes/event/EventDashboard/index.tsx:102
-#: src/components/routes/event/EventDashboard/index.tsx:258
+#: src/components/routes/event/EventDashboard/index.tsx:106
+#: src/components/routes/event/EventDashboard/index.tsx:265
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:111
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:119
 msgid "Tickets sold"
 msgstr ""
 
@@ -17457,6 +17545,10 @@ msgstr "Để tăng giới hạn của bạn, hãy liên hệ với chúng tôi 
 msgid "To receive credit card payments, you need to connect your Stripe account. Stripe is our payment processing partner that ensures secure transactions and timely payouts."
 msgstr "Để nhận thanh toán bằng thẻ tín dụng, bạn cần kết nối tài khoản Stripe của mình. Stripe là đối tác xử lý thanh toán của chúng tôi, đảm bảo giao dịch an toàn và thanh toán kịp thời."
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:69
+msgid "To receive on your account"
+msgstr "Số tiền sẽ nhận vào tài khoản"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:412
 msgid "To receive practical information about the event by SMS"
 msgstr "Để nhận thông tin thực tế về sự kiện qua SMS"
@@ -17567,7 +17659,7 @@ msgstr "Tổng tiền đơn hàng"
 msgid "Total refunded"
 msgstr "Tổng đã hoàn lại"
 
-#: src/components/routes/event/EventDashboard/index.tsx:254
+#: src/components/routes/event/EventDashboard/index.tsx:261
 msgid "Total Refunded"
 msgstr "Tổng đã hoàn lại"
 
@@ -17642,6 +17734,10 @@ msgstr "Thử lại"
 #: src/components/routes/my-tickets/index.tsx:183
 msgid "Try another email"
 msgstr "Thử email khác"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:13
+msgid "Tuesday"
+msgstr "Thứ Ba"
 
 #: src/utilites/localeNames.ts:32
 msgid "Turkish"
@@ -17933,7 +18029,7 @@ msgstr "lỗi không xác định"
 #: src/components/forms/PromoCodeForm/index.tsx:133
 #: src/components/modals/OfferWaitlistModal/index.tsx:189
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:856
-#: src/components/routes/event/EventDashboard/index.tsx:205
+#: src/components/routes/event/EventDashboard/index.tsx:212
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:78
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:84
 #: src/components/routes/organizer/EventAssistant/index.tsx:458
@@ -17965,7 +18061,7 @@ msgstr "Đơn hàng chưa thanh toán"
 msgid "Unread"
 msgstr "Chưa đọc"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:116
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:124
 msgid "Unread messages"
 msgstr ""
 
@@ -18003,7 +18099,7 @@ msgstr ""
 #: src/components/common/EventStatusBadge/index.tsx:16
 #: src/components/layouts/OrganizerHomepage/index.tsx:296
 #: src/components/routes/organizer/Events/index.tsx:43
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:77
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:78
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:33
 msgid "Upcoming"
 msgstr "Sắp tới"
@@ -18019,6 +18115,10 @@ msgstr "Các sự kiện sắp tới"
 #: src/components/organizerTemplates/Poster/pages/EventsPage.tsx:23
 msgid "Upcoming events."
 msgstr ""
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:126
+msgid "Upcoming payouts"
+msgstr "Các khoản chuyển sắp tới"
 
 #: src/components/modals/EditTaxOrFeeModal/index.tsx:59
 msgid "Update {0}"
@@ -18036,7 +18136,7 @@ msgstr "Cập nhật tên sự kiện, mô tả và ngày"
 msgid "Update profile"
 msgstr "Cập nhật hồ sơ"
 
-#: src/components/routes/event/EventDashboard/index.tsx:218
+#: src/components/routes/event/EventDashboard/index.tsx:225
 msgid "Updates live during the event."
 msgstr ""
 
@@ -18834,7 +18934,11 @@ msgstr "Trang web"
 msgid "Website content — {0}"
 msgstr ""
 
-#: src/components/routes/event/EventDashboard/index.tsx:237
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:14
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+#: src/components/routes/event/EventDashboard/index.tsx:244
 msgid "Week"
 msgstr "Tuần"
 
@@ -19171,7 +19275,7 @@ msgstr "Có số điện thoại"
 msgid "with the link"
 msgstr "bằng liên kết"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:126
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:134
 msgid "Withheld on your next sales"
 msgstr "Được khấu trừ vào doanh số tiếp theo của bạn"
 
@@ -19627,7 +19731,7 @@ msgstr ""
 msgid "Your event, from idea to stage."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:195
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:210
 msgid "Your events"
 msgstr ""
 
@@ -19714,7 +19818,7 @@ msgstr "Đơn hàng của bạn đã được xuất thành công."
 msgid "Your orders will appear here once they start rolling in."
 msgstr "Đơn hàng của bạn sẽ xuất hiện ở đây sau khi chúng bắt đầu tham gia."
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:147
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:155
 msgid "Your organization"
 msgstr ""
 
@@ -19817,10 +19921,10 @@ msgstr "Yêu cầu của bạn:"
 
 #: src/components/common/StatBoxes/index.tsx:89
 #: src/components/routes/event/EventDashboard/index.tsx:95
-#: src/components/routes/event/EventDashboard/index.tsx:253
+#: src/components/routes/event/EventDashboard/index.tsx:260
 #: src/components/routes/event/orders.tsx:88
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:34
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:107
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:114
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:30
 msgid "Your sales"
 msgstr "Doanh số của bạn"

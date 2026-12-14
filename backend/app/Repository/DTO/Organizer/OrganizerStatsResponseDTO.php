@@ -23,6 +23,8 @@ class OrganizerStatsResponseDTO
         public int $orders_awaiting_payment = 0,
         public float $total_organizer_sales = 0,
         public float $platform_balance_due = 0,
+        public float $online_organizer_sales = 0,
+        public float $onsite_organizer_sales = 0,
     )
     {
     }

@@ -9,6 +9,7 @@ import {
     Order,
     Organizer,
     OrganizerFont,
+    OrganizerPayoutsSummary,
     OrganizerSettings,
     OrganizerStats,
     QueryFilters,
@@ -106,6 +107,13 @@ export const organizerClient = {
 
     getOrganizerStats: async (organizerId: IdParam, currencyCode: string) => {
         const response = await api.get<GenericDataResponse<OrganizerStats>>('organizers/' + organizerId + '/stats?currency_code=' + currencyCode);
+        return response.data;
+    },
+
+    getPayoutsSummary: async (organizerId: IdParam, currencyCode: string) => {
+        const response = await api.get<GenericDataResponse<OrganizerPayoutsSummary>>(
+            `organizers/${organizerId}/payouts-summary?currency_code=${currencyCode}`,
+        );
         return response.data;
     },
 
