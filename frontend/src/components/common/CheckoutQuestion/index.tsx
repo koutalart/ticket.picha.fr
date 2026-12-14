@@ -1,4 +1,5 @@
-import {Product, Question, QuestionType} from "../../../types.ts";
+import {IdParam, Product, Question, QuestionType} from "../../../types.ts";
+import {isQuestionShown} from "../../../utilites/embeddedRegistration.ts";
 import {UseFormReturnType} from "@mantine/form";
 import {
     ActionIcon,
@@ -364,10 +365,18 @@ export const QuestionInput = ({question, name, form}: QuestionInputProps) => {
 
 export const CheckoutOrderQuestions = ({questions, form}: CheckoutQuestionProps) => {
     let questionIndex = 0;
+    const questionsById = new Map(questions.map(question => [Number(question.id), question]));
+    const answersById = new Map<number, unknown>(
+        (form.values?.order?.questions ?? []).map((answer: { question_id: IdParam, response?: { answer?: unknown } }) =>
+            [Number(answer.question_id), answer.response?.answer])
+    );
     return (
         <>
             {questions.map((question, index) => {
                 const name = `order.questions.${questionIndex++}.response`;
+                if (!isQuestionShown(question, questionsById, answersById)) {
+                    return null;
+                }
                 return <QuestionInput key={`${index}-question`} question={question} name={name} form={form}/>
             })}
         </>

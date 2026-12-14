@@ -22,6 +22,10 @@ class UpsertQuestionRequest extends BaseRequest
             'options' => 'max:2000|required_if:type,CHECKBOX,RADIO',
             'required' => 'required|boolean',
             'is_hidden' => 'required|boolean',
+            'show_if' => ['nullable', 'array'],
+            'show_if.question_id' => ['required_with:show_if', 'integer'],
+            'show_if.values' => ['required_with:show_if', 'array', 'min:1', 'max:50'],
+            'show_if.values.*' => ['string', 'max:255'],
         ];
     }
 

@@ -15,6 +15,7 @@ use HiEvents\DomainObjects\ProductCategoryDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\PromoCodeDomainObject;
+use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
 use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
@@ -24,6 +25,7 @@ use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
+use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Domain\CapacityAssignment\CreateCapacityAssignmentService;
 use HiEvents\Services\Domain\CheckInList\CreateCheckInListService;
 use HiEvents\Services\Domain\CreateWebhookService;
@@ -37,6 +39,8 @@ use Throwable;
 
 class DuplicateEventService
 {
+    private array $questionIdMap = [];
+
     public function __construct(
         private readonly EventRepositoryInterface        $eventRepository,
         private readonly CreateEventService              $createEventService,
@@ -52,6 +56,7 @@ class DuplicateEventService
         private readonly CreateWebhookService            $createWebhookService,
         private readonly AffiliateRepositoryInterface    $affiliateRepository,
         private readonly ProductRepositoryInterface      $productRepository,
+        private readonly QuestionRepositoryInterface     $questionRepository,
     )
     {
     }
@@ -81,6 +86,7 @@ class DuplicateEventService
         try {
             $this->databaseManager->beginTransaction();
 
+            $this->questionIdMap = [];
             $event = $this->getEventWithRelations($eventId, $accountId);
 
             $event
@@ -110,6 +116,10 @@ class DuplicateEventService
                 );
             } else {
                 $this->createProductCategoryService->createDefaultProductCategory($newEvent);
+            }
+
+            if ($duplicateQuestions) {
+                $this->cloneQuestionConditions($event);
             }
 
             if ($duplicateEventCoverImage) {
@@ -246,7 +256,7 @@ class DuplicateEventService
     {
         foreach ($event->getQuestions() as $question) {
             if ($question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name) {
-                $this->createQuestionService->createQuestion(
+                $this->questionIdMap[$question->getId()] = $this->createQuestionService->createQuestion(
                     (new QuestionDomainObject())
                         ->setTitle($question->getTitle())
                         ->setEventId($newEventId)
@@ -259,7 +269,7 @@ class DuplicateEventService
                         static fn(ProductDomainObject $product) => $oldProductToNewProductMap[$product->getId()],
                         $question->getProducts()?->all(),
                     ),
-                );
+                )->getId();
             }
         }
     }
@@ -271,7 +281,7 @@ class DuplicateEventService
     {
         foreach ($event->getQuestions() as $question) {
             if ($question->getBelongsTo() === QuestionBelongsTo::ORDER->name) {
-                $this->createQuestionService->createQuestion(
+                $this->questionIdMap[$question->getId()] = $this->createQuestionService->createQuestion(
                     (new QuestionDomainObject())
                         ->setTitle($question->getTitle())
                         ->setDescription($question->getDescription())
@@ -282,8 +292,28 @@ class DuplicateEventService
                         ->setOptions($question->getOptions())
                         ->setIsHidden($question->getIsHidden()),
                     [],
-                );
+                )->getId();
             }
+        }
+    }
+
+    private function cloneQuestionConditions(EventDomainObject $event): void
+    {
+        foreach ($event->getQuestions() as $question) {
+            $parentId = $question->getShowIfQuestionId();
+            $newId = $this->questionIdMap[$question->getId()] ?? null;
+            $newParentId = $parentId !== null ? ($this->questionIdMap[$parentId] ?? null) : null;
+
+            if ($newId === null || $newParentId === null) {
+                continue;
+            }
+
+            $this->questionRepository->updateFromArray($newId, [
+                QuestionDomainObjectAbstract::SHOW_IF => [
+                    'question_id' => $newParentId,
+                    'values' => $question->getShowIfValues(),
+                ],
+            ]);
         }
     }
 
