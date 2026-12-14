@@ -1,7 +1,7 @@
 import {CustomSelect, ItemProps} from "../../common/CustomSelect";
 import {t, Trans} from "@lingui/macro";
-import {ProductCategory, QuestionBelongsToType, QuestionType} from "../../../types.ts";
-import {Button, Group, Switch, TextInput} from "@mantine/core";
+import {IdParam, ProductCategory, Question, QuestionBelongsToType, QuestionType} from "../../../types.ts";
+import {Button, Group, MultiSelect, Select, Switch, TextInput} from "@mantine/core";
 import {
     IconAlignBoxLeftTop,
     IconCalendar,
@@ -23,6 +23,70 @@ import classes from "./QuestionForm.module.scss";
 import {Editor} from "../../common/Editor";
 import {useState} from "react";
 import {ProductSelector} from "../../common/ProductSelector";
+import {useParams} from "react-router";
+import {useGetEventQuestions} from "../../../queries/useGetEventQuestions.ts";
+
+const CHOICE_TYPES = [
+    QuestionType.CHECKBOX.toString(),
+    QuestionType.RADIO.toString(),
+    QuestionType.DROPDOWN.toString(),
+];
+
+const Condition = ({form, questionId}: { form: UseFormReturnType<any>, questionId?: IdParam }) => {
+    const {eventId} = useParams();
+    const questionsQuery = useGetEventQuestions(eventId);
+    const showIf = form.values.show_if as { question_id: IdParam, values: string[] } | null;
+
+    const candidates = (questionsQuery.data ?? []).filter((question: Question) =>
+        CHOICE_TYPES.includes(question.type)
+        && String(question.id) !== String(questionId)
+        && (form.values.belongs_to === QuestionBelongsToType.PRODUCT || question.belongs_to === QuestionBelongsToType.ORDER)
+    );
+    const parent = candidates.find((question: Question) => String(question.id) === String(showIf?.question_id));
+
+    if (candidates.length === 0) {
+        return null;
+    }
+
+    return (
+        <Card>
+            <Switch
+                checked={!!showIf}
+                onChange={event => form.setFieldValue('show_if', event.currentTarget.checked
+                    ? {question_id: null, values: []}
+                    : null)}
+                label={t`Show this question only for some answers`}
+                description={t`The question appears only if the person gives one of the answers you choose to an earlier question.`}
+            />
+            {showIf && (
+                <>
+                    <Select
+                        mt={15}
+                        label={t`Earlier question`}
+                        placeholder={t`Choose a question`}
+                        data={candidates.map((question: Question) => ({value: String(question.id), label: question.title}))}
+                        value={showIf.question_id ? String(showIf.question_id) : null}
+                        onChange={value => form.setFieldValue('show_if', {question_id: value ? Number(value) : null, values: []})}
+                        error={form.errors.show_if as string}
+                        required
+                        searchable
+                    />
+                    {parent && (
+                        <MultiSelect
+                            mt={15}
+                            label={t`Show when the answer is`}
+                            placeholder={t`Choose one or more answers`}
+                            data={[...new Set(parent.options ?? [])]}
+                            value={showIf.values ?? []}
+                            onChange={values => form.setFieldValue('show_if', {...showIf, values})}
+                            required
+                        />
+                    )}
+                </>
+            )}
+        </Card>
+    );
+};
 
 const Options = ({form}: { form: UseFormReturnType<any> }) => {
     return (
@@ -76,9 +140,10 @@ const Options = ({form}: { form: UseFormReturnType<any> }) => {
 interface QuestionFormProps {
     form: UseFormReturnType<any>;
     productCategories?: ProductCategory[];
+    questionId?: IdParam;
 }
 
-export const QuestionForm = ({form, productCategories}: QuestionFormProps) => {
+export const QuestionForm = ({form, productCategories, questionId}: QuestionFormProps) => {
     const [showDescription, setShowDescription] = useState(false);
 
     const belongToOptions: ItemProps[] = [
@@ -218,6 +283,8 @@ export const QuestionForm = ({form, productCategories}: QuestionFormProps) => {
             )}
 
             {multiAnswerQuestionTypes.includes(form.values.type) && <Options form={form}/>}
+
+            <Condition form={form} questionId={questionId}/>
 
             <Switch
                 mt={20}

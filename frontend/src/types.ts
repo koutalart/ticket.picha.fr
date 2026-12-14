@@ -1184,6 +1184,12 @@ export interface Question {
     belongs_to: string;
     is_hidden: boolean;
     order?: number;
+    show_if?: QuestionShowIf | null;
+}
+
+export interface QuestionShowIf {
+    question_id: IdParam;
+    values: string[];
 }
 
 export interface CapacityAssignment {
@@ -1237,6 +1243,7 @@ export interface QuestionRequestData {
     options: string[];
     product_ids?: string[];
     belongs_to: string;
+    show_if?: QuestionShowIf | null;
 }
 
 export interface Message {

@@ -65,4 +65,29 @@ class QuestionDomainObject extends Generated\QuestionDomainObjectAbstract
 
         return array_diff((array)$answer, $this->getOptions()) === [];
     }
+
+    public function getShowIfQuestionId(): ?int
+    {
+        $showIf = $this->getShowIf();
+
+        return is_array($showIf) && isset($showIf['question_id']) ? (int)$showIf['question_id'] : null;
+    }
+
+    public function getShowIfValues(): array
+    {
+        $showIf = $this->getShowIf();
+
+        return is_array($showIf) && is_array($showIf['values'] ?? null) ? array_values($showIf['values']) : [];
+    }
+
+    public function isShownForAnswer(mixed $parentAnswer): bool
+    {
+        if ($this->getShowIfQuestionId() === null) {
+            return true;
+        }
+
+        $given = array_map('strval', array_filter((array)$parentAnswer, fn($value) => $value !== null && $value !== ''));
+
+        return array_intersect($given, $this->getShowIfValues()) !== [];
+    }
 }

@@ -207,3 +207,28 @@ export const isAnswerEmpty = (answer: unknown): boolean => {
     }
     return String(answer).trim() === '';
 };
+
+export const isQuestionShown = (
+    question: Question,
+    questionsById: Map<number, Question>,
+    answersByQuestionId: Map<number, unknown>,
+    depth = 0,
+): boolean => {
+    const parentId = question.show_if?.question_id;
+    if (parentId === undefined || parentId === null || parentId === '') {
+        return true;
+    }
+    const parent = questionsById.get(Number(parentId));
+    if (!parent) {
+        return true;
+    }
+    if (depth > 20 || !isQuestionShown(parent, questionsById, answersByQuestionId, depth + 1)) {
+        return false;
+    }
+    const raw = answersByQuestionId.get(Number(parentId));
+    const given = (Array.isArray(raw) ? raw : [raw])
+        .filter(value => value !== null && value !== undefined && value !== '')
+        .map(String);
+    const expected = question.show_if?.values ?? [];
+    return given.some(value => expected.includes(value));
+};

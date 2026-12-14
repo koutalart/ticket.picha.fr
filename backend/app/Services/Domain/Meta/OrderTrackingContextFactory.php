@@ -36,7 +36,7 @@ class OrderTrackingContextFactory
 
     private const CLICK_ID_PATTERN = '/^[A-Za-z0-9_\-.]{1,500}$/';
 
-    private const QR_CODE_PATTERN = '/^[a-z0-9]{4,32}$/';
+    private const QR_CODE_PATTERN = '/^[a-z0-9-]{3,32}$/';
 
     private const DOMAIN_PATTERN = '/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/';
 

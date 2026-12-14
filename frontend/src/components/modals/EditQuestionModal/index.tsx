@@ -35,6 +35,7 @@ export const EditQuestionModal = ({onClose, questionId}: EditQuestionModalProps)
             product_ids: [],
             belongs_to: "ORDER",
             is_hidden: false,
+            show_if: null,
         },
     });
 
@@ -54,6 +55,7 @@ export const EditQuestionModal = ({onClose, questionId}: EditQuestionModalProps)
                 product_ids: data.product_ids?.map(id => String(id)),
                 belongs_to: data.belongs_to,
                 is_hidden: data.is_hidden,
+                show_if: data.show_if ?? null,
             });
         }
         , [questionQuery.isFetched]);
@@ -95,7 +97,7 @@ export const EditQuestionModal = ({onClose, questionId}: EditQuestionModalProps)
             heading={t`Edit Question`}
         >
             <form onSubmit={form.onSubmit((values) => mutation.mutate(values as any as Question))}>
-                <QuestionForm form={form} productCategories={productsCategories}/>
+                <QuestionForm form={form} productCategories={productsCategories} questionId={questionId}/>
                 {!questionQuery.isFetched && <LoadingOverlay visible/>}
                 <Button loading={mutation.isPending} type="submit" fullWidth mt="xl">
                     {mutation.isPending ? t`Working...` : t`Edit Question`}

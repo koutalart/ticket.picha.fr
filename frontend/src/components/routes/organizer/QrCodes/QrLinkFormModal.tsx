@@ -31,6 +31,7 @@ import {useCreateQrLink} from "../../../../mutations/useCreateQrLink.ts";
 import {useUpsertQrCampaign} from "../../../../mutations/useUpsertQrCampaign.ts";
 import {useUpdateQrLink} from "../../../../mutations/useUpdateQrLink.ts";
 import {useGetOrganizerEvents} from "../../../../queries/useGetOrganizerEvents.ts";
+import {isShortLinkWord, shortLinkWordFrom} from "../../../../utilites/shortLinkWord.ts";
 import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler.tsx";
 import {showSuccess} from "../../../../utilites/notifications.tsx";
 import {DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, QrCodeImage} from "./QrCodeImage.tsx";
@@ -52,6 +53,7 @@ const PLATFORMS: { value: QrLinkSocialPlatform, label: string }[] = [
 
 interface FormValues {
     name: string;
+    short_id: string;
     qr_campaign_id: string | null;
     destination_type: QrLinkDestinationType;
     destination_url: string;
@@ -77,6 +79,7 @@ const STEP_COUNT = 4;
 
 const FIELD_STEPS: Record<string, number> = {
     name: 0,
+    short_id: 0,
     destination_type: 1,
     destination_url: 1,
     app_store_url: 1,
@@ -130,6 +133,7 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
     const form = useForm<FormValues>({
         initialValues: {
             name: qrLink?.name || '',
+            short_id: qrLink?.short_id || '',
             qr_campaign_id: qrLink
                 ? (qrLink.qr_campaign_id ? String(qrLink.qr_campaign_id) : null)
                 : (defaultCampaignId ? String(defaultCampaignId) : null),
@@ -161,6 +165,9 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
         },
         validate: {
             name: (value) => value.trim() ? null : t`Please give this QR code a name`,
+            short_id: (value) => !value.trim() || isShortLinkWord(value.trim().toLowerCase())
+                ? null
+                : t`Use 3 to 32 lowercase letters, digits or dashes, not a reserved word`,
         },
     });
 
@@ -252,6 +259,9 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
         if (index === 0 && !values.name.trim()) {
             errors.name = t`Please give this QR code a name`;
         }
+        if (index === 0 && values.short_id.trim() && !isShortLinkWord(values.short_id.trim().toLowerCase())) {
+            errors.short_id = t`Use 3 to 32 lowercase letters, digits or dashes, not a reserved word`;
+        }
         if (index === 1) {
             if (values.destination_type === 'URL' && !values.destination_url.trim()) {
                 errors.destination_url = t`Please enter a link`;
@@ -300,6 +310,7 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
 
         const payload: QrLinkRequest = {
             name: values.name.trim(),
+            short_id: values.short_id.trim().toLowerCase() || null,
             qr_campaign_id: values.qr_campaign_id ? Number(values.qr_campaign_id) : null,
             destination_type: values.destination_type,
             destination_url: ['URL', 'APP'].includes(values.destination_type) ? values.destination_url.trim() || null : null,
@@ -353,6 +364,25 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
                 {description && <span className={classes.choiceDescription}>{description}</span>}
             </span>
         </button>
+    );
+
+    const linkWordPrefix = qrLink?.public_url
+        ? qrLink.public_url.replace(/^https?:\/\//, '').replace(/[^/]*$/, '')
+        : '/';
+
+    const shortIdField = (
+        <TextInput
+            {...form.getInputProps('short_id')}
+            onChange={(event) => form.setFieldValue('short_id', event.currentTarget.value.toLowerCase())}
+            label={t`Link word`}
+            leftSection={<Text size="xs" c="dimmed" pl={6}>{linkWordPrefix}</Text>}
+            leftSectionWidth={Math.min(220, linkWordPrefix.length * 7 + 14)}
+            placeholder={shortLinkWordFrom(form.values.name) || 'toulouse'}
+            description={qrLink
+                ? t`Changing it breaks QR codes and links already shared.`
+                : t`Leave empty to use the name. A readable link is clicked more often.`}
+            mt={isWizard ? 'md' : undefined}
+        />
     );
 
     const nameField = (
@@ -670,6 +700,7 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
             <p className={classes.wizardHelp}>{questions[step].help}</p>
 
             {step === 0 && nameField}
+            {step === 0 && shortIdField}
             {step === 1 && (
                 <Stack gap="md">
                     {destinationTypeField}
@@ -694,6 +725,7 @@ export const QrLinkFormModal = ({qrLink, campaigns, defaultCampaignId, backgroun
                     <div className={classes.formLayout}>
                         <Stack gap="md">
                             {nameField}
+                            {shortIdField}
                             {campaignField}
                             {destinationTypeField}
                             {destinationDetails}
