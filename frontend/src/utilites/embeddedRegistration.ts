@@ -20,7 +20,7 @@ const isPaidProduct = (product: Product) =>
     product.type === 'DONATION' || !!product.prices?.some(price => Number(price.price) > 0);
 
 export const isFreeEvent = (event?: Event): boolean => {
-    const products = getEventProducts(event);
+    const products = getEventProducts(event).filter(product => !isCheckoutRefundProtection(product));
     return products.length > 0 && products.every(product => !isPaidProduct(product));
 };
 

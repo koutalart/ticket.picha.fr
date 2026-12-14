@@ -182,6 +182,20 @@ export const readBuyerProfile = (): BuyerContact | null => {
     return normaliseContact(stored);
 };
 
+export const readContactFromLink = (): BuyerContact | null => {
+    if (typeof window === 'undefined') {
+        return null;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const value = (keys: string[]) => keys.map(key => params.get(key)?.trim() || '').find(Boolean) || '';
+    return normaliseContact({
+        first_name: value(['prenom', 'first_name']),
+        last_name: value(['nom', 'last_name']),
+        email: '',
+        phone: '',
+    });
+};
+
 export const saveBuyerProfile = (contact: BuyerContact) => {
     const normalised = normaliseContact(contact);
     if (!normalised) {
