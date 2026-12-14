@@ -2,6 +2,7 @@ import axios from "axios";
 import {isSsr} from "../utilites/helpers.ts";
 import {getConfig} from "../utilites/config.ts";
 import {SOLUTION_SLUGS} from "../components/routes/solutions/slugs.ts";
+import {isShortLinkWord} from "../utilites/shortLinkWord.ts";
 
 const BASE_URL = isSsr()
     ? getConfig('VITE_API_URL_SERVER')
@@ -59,7 +60,7 @@ api.interceptors.response.use(
         const { status } = error.response;
         const currentPath = window?.location.pathname;
         const isAllowedUnauthenticatedPath = currentPath === '/'
-            || /^\/[a-z0-9]{7}\/?$/i.test(currentPath)
+            || isShortLinkWord(currentPath.replace(/^\/|\/$/g, '').toLowerCase())
             || ALLOWED_UNAUTHENTICATED_PATHS.some(path => currentPath.includes(path));
         const isManageEventPath = currentPath.startsWith('/manage/event/');
         const isKioskPath = currentPath.startsWith('/kiosk');

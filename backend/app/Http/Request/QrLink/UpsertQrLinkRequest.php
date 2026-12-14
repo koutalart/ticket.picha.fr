@@ -20,6 +20,7 @@ class UpsertQrLinkRequest extends BaseRequest
     {
         return [
             'name' => ['required', 'string', 'max:120'],
+            'short_id' => ['nullable', 'string', 'max:32'],
             'destination_type' => ['required', Rule::in(QrLinkDestinationType::valuesArray())],
             'destination_url' => [
                 'nullable',

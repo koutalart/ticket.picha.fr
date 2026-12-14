@@ -2,19 +2,19 @@ import {isSsr} from "./helpers.ts";
 import {getAttributionTrackingContext} from "./attribution";
 import {OrderTrackingContext} from "../api/order.client.ts";
 import {qrLinkClientPublic} from "../api/qr-link.client.ts";
+import {SHORT_LINK_CODE} from "./shortLinkWord.ts";
 
 const STORAGE_KEY = 'picha_qr_link';
 const QUERY_PARAM = 'qr';
 const COUNTED_PARAM = 'qrc';
 const EXPIRY_DAYS = 30;
-const SHORT_ID_PATTERN = /^[a-z0-9]{4,32}$/;
 
 let landingVisitRecorded = false;
 let rememberedCode: string | null = null;
 
 const normalizeQrLinkCode = (code: string | null | undefined): string | null => {
     const normalized = code?.trim().toLowerCase();
-    return normalized && SHORT_ID_PATTERN.test(normalized) ? normalized : null;
+    return normalized && SHORT_LINK_CODE.test(normalized) ? normalized : null;
 };
 
 export const rememberQrLinkCode = (code: string | null | undefined): void => {

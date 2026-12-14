@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Application\Handlers\QrLink;
 
 use HiEvents\DomainObjects\QrLinkDomainObject;
+use HiEvents\Exceptions\QrLinkAliasUnavailableException;
 use HiEvents\Exceptions\QrLinkReferenceException;
 use HiEvents\Exceptions\UniqueIdGenerationFailedException;
 use HiEvents\Repository\Interfaces\QrLinkRepositoryInterface;
@@ -20,6 +21,7 @@ class CreateQrLinkHandler
     ) {}
 
     /**
+     * @throws QrLinkAliasUnavailableException
      * @throws QrLinkReferenceException
      * @throws UniqueIdGenerationFailedException
      */
@@ -29,7 +31,9 @@ class CreateQrLinkHandler
             ...$this->attributesBuilder->build($dto),
             'account_id' => $dto->accountId,
             'organizer_id' => $dto->organizerId,
-            'short_id' => $this->shortIdGenerator->generate(),
+            'short_id' => $dto->shortId !== null && trim($dto->shortId) !== ''
+                ? $this->shortIdGenerator->fromAlias($dto->shortId)
+                : $this->shortIdGenerator->generate($dto->unguessableShortId ? null : $dto->name),
         ]);
     }
 }

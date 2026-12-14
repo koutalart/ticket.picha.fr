@@ -30,6 +30,7 @@ class QrLinkDTOFactory
             description: $request->validated('description'),
             socialLinks: $request->validated('social_links'),
             design: $request->validated('design'),
+            shortId: $request->validated('short_id'),
         );
     }
 }

@@ -70,7 +70,7 @@ class SmsShortLinkService
             QrLinkDomainObjectAbstract::ACCOUNT_ID => $accountId,
             QrLinkDomainObjectAbstract::ORGANIZER_ID => $organizerId,
             QrLinkDomainObjectAbstract::EVENT_ID => $eventId,
-            QrLinkDomainObjectAbstract::SHORT_ID => $this->shortIdGenerator->generate(),
+            QrLinkDomainObjectAbstract::SHORT_ID => $this->shortIdGenerator->generateForAutomaticLink($title),
             QrLinkDomainObjectAbstract::NAME => mb_substr(trim(__('Automatic SMS link').' '.$title), 0, self::NAME_MAX_LENGTH),
             QrLinkDomainObjectAbstract::DESTINATION_TYPE => QrLinkDestinationType::URL->value,
             QrLinkDomainObjectAbstract::DESTINATION_URL => $url,

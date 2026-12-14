@@ -16,6 +16,7 @@ import {
 
 export interface QrLinkRequest {
     name: string;
+    short_id?: string | null;
     destination_type: QrLinkDestinationType;
     destination_url?: string | null;
     app_store_url?: string | null;
