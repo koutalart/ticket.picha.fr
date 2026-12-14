@@ -14,6 +14,7 @@ class Question extends BaseModel
     {
         return [
             QuestionDomainObjectAbstract::OPTIONS => 'array',
+            QuestionDomainObjectAbstract::SHOW_IF => 'array',
         ];
     }
 

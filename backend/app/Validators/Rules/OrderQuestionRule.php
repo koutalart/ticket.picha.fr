@@ -16,6 +16,7 @@ class OrderQuestionRule extends BaseQuestionRule
         $requiredQuestionIds = $this->questions
             ->filter(fn(QuestionDomainObject $question) => $question->getRequired())
             ->filter(fn(QuestionDomainObject $question) => !$question->getIsHidden())
+            ->filter(fn(QuestionDomainObject $question) => $this->isQuestionShown($question, $this->answersByQuestionId($orderQuestions)))
             ->map(fn(QuestionDomainObject $question) => $question->getId());
 
         if (array_diff($requiredQuestionIds->toArray(), $orderQuestions->pluck('question_id')->toArray())) {
@@ -29,6 +30,7 @@ class OrderQuestionRule extends BaseQuestionRule
     {
         $validationMessages = [];
         $usedFileIds = [];
+        $answers = $this->answersByQuestionId($questions);
         foreach ($questions as $index => $orderQuestion) {
             $questionDomainObject = $this->getQuestionDomainObject($orderQuestion['question_id']);
             $key = 'order.questions.' . $index . '.response';
@@ -37,6 +39,10 @@ class OrderQuestionRule extends BaseQuestionRule
 
             if (!$questionDomainObject) {
                 $validationMessages[$key . '.answer'][] = 'This question is outdated. Please reload the page.';
+                continue;
+            }
+
+            if (!$this->isQuestionShown($questionDomainObject, $answers)) {
                 continue;
             }
 

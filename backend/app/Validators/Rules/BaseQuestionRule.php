@@ -99,6 +99,51 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
         return $productPrice->getProductId();
     }
 
+    protected function isQuestionShown(QuestionDomainObject $question, array $answersByQuestionId, int $depth = 0): bool
+    {
+        $parentId = $question->getShowIfQuestionId();
+
+        if ($parentId === null) {
+            return true;
+        }
+
+        $parent = $this->getQuestionDomainObject($parentId);
+
+        if (!$parent) {
+            return true;
+        }
+
+        if ($depth > 20 || !$this->isQuestionShown($parent, $answersByQuestionId, $depth + 1)) {
+            return false;
+        }
+
+        return $question->isShownForAnswer($answersByQuestionId[$parentId] ?? null);
+    }
+
+    protected function answersByQuestionId(iterable ...$answerLists): array
+    {
+        $answers = [];
+
+        foreach ($answerLists as $answerList) {
+            foreach ($answerList as $item) {
+                if (!isset($item['question_id'])) {
+                    continue;
+                }
+                $response = $item['response'] ?? null;
+                $answers[(int)$item['question_id']] = is_array($response) && array_key_exists('answer', $response)
+                    ? $response['answer']
+                    : $response;
+            }
+        }
+
+        return $answers;
+    }
+
+    protected function orderAnswersFromData(): array
+    {
+        return $this->data['order']['questions'] ?? [];
+    }
+
     protected function getQuestionDomainObject(?int $questionId): ?QuestionDomainObject
     {
         if ($questionId === null) {

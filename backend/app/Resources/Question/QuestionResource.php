@@ -18,6 +18,7 @@ class QuestionResource extends BaseResource
             'type' => $this->getType(),
             'title' => $this->getTitle(),
             'description' => $this->getDescription(),
+            'show_if' => $this->getShowIf(),
             'options' => $this->getOptions(),
             'required' => $this->getRequired(),
             'event_id' => $this->getEventId(),
