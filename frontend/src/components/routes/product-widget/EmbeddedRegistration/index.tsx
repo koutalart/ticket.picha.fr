@@ -66,6 +66,7 @@ import {
     DraftAnswer,
     DraftAwaitingPayment,
     readBuyerProfile,
+    readContactFromLink,
     readCheckoutDraft,
     rememberPendingContact,
     saveBuyerProfile,
@@ -291,6 +292,7 @@ export const EmbeddedRegistration = ({
     const [leaving, setLeaving] = useState<{ step: Step, direction: 'forward' | 'backward' } | null>(null);
     const [confirmingRemovalKey, setConfirmingRemovalKey] = useState<string | null>(null);
     const [memoryReady, setMemoryReady] = useState(false);
+    const [nameFromLink, setNameFromLink] = useState(false);
     const [restoreStepId, setRestoreStepId] = useState<string | null>(null);
     const [awaitingPayment, setAwaitingPayment] = useState<DraftAwaitingPayment | null>(null);
     const {offset: clockOffset} = useGetServerClockOffset(!!awaitingPayment);
@@ -300,7 +302,16 @@ export const EmbeddedRegistration = ({
     const draftClosed = useRef(false);
     const getProfile = () => {
         if (profileRef.current === undefined) {
-            profileRef.current = readBuyerProfile();
+            const stored = readBuyerProfile();
+            const fromLink = readContactFromLink();
+            profileRef.current = fromLink
+                ? {
+                    first_name: fromLink.first_name || stored?.first_name || '',
+                    last_name: fromLink.last_name || stored?.last_name || '',
+                    email: fromLink.email || stored?.email || '',
+                    phone: fromLink.phone || stored?.phone || '',
+                }
+                : stored;
         }
         return profileRef.current;
     };
@@ -574,6 +585,7 @@ export const EmbeddedRegistration = ({
                 },
             });
         }
+        setNameFromLink(!!readContactFromLink()?.first_name);
         setMemoryReady(true);
     }, []);
 
@@ -615,7 +627,7 @@ export const EmbeddedRegistration = ({
     const steps = useMemo<Step[]>(() => {
         const result: Step[] = [
             ...(isPaidMode ? [{id: 'selection', kind: 'selection' as StepKind, questionIndexes: [], consentIndexes: []}] : []),
-            ...(namesOnParticipantsStep ? [] : [{id: 'name', kind: 'name' as StepKind, questionIndexes: [], consentIndexes: []}]),
+            ...(namesOnParticipantsStep || nameFromLink ? [] : [{id: 'name', kind: 'name' as StepKind, questionIndexes: [], consentIndexes: []}]),
         ];
         const contact: Step = {
             id: 'contact',
@@ -642,7 +654,7 @@ export const EmbeddedRegistration = ({
         }
         result.push(contact);
         return result;
-    }, [orderQuestions, conditionKey, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep, contactOnParticipantsStep]);
+    }, [orderQuestions, conditionKey, isPaidMode, needsParticipantsStep, phoneQuestionIndex, namesOnParticipantsStep, contactOnParticipantsStep, nameFromLink]);
 
     const safeStepIndex = Math.min(stepIndex, steps.length - 1);
 
