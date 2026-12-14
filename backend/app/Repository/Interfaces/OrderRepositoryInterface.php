@@ -8,6 +8,7 @@ use Carbon\CarbonInterface;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
+use HiEvents\Repository\DTO\Order\OrderSalesChannelRowDTO;
 use HiEvents\Repository\DTO\RecentTicketPurchaseDTO;
 use HiEvents\Services\Application\Handlers\BoxOffice\DTO\BoxOfficeOrderFilterDTO;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -59,4 +60,16 @@ interface OrderRepositoryInterface extends RepositoryInterface
     public function paginateForBoxOffice(int $eventId, BoxOfficeOrderFilterDTO $filter): LengthAwarePaginator;
 
     public function findForBoxOffice(int $eventId, string $orderPublicId): ?object;
+
+    /**
+     * Orders counted in sales_total_organizer, one row each, with what is needed to tell online from on-site sales.
+     *
+     * @return Collection<int, OrderSalesChannelRowDTO>
+     */
+    public function findSalesChannelRowsForEvent(int $eventId): Collection;
+
+    /**
+     * @return Collection<int, OrderSalesChannelRowDTO>
+     */
+    public function findSalesChannelRowsForOrganizer(int $organizerId, int $accountId, string $currencyCode): Collection;
 }

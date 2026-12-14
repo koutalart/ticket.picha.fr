@@ -5,11 +5,15 @@ namespace HiEvents\Services\Application\Handlers\Organizer;
 use HiEvents\Repository\DTO\Organizer\OrganizerStatsResponseDTO;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Organizer\DTO\GetOrganizerStatsRequestDTO;
+use HiEvents\Services\Domain\Order\OrganizerSalesChannelSplitService;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 class GetOrganizerStatsHandler
 {
-    public function __construct(private readonly OrganizerRepositoryInterface $repository)
+    public function __construct(
+        private readonly OrganizerRepositoryInterface      $repository,
+        private readonly OrganizerSalesChannelSplitService $salesChannelSplitService,
+    )
     {
     }
 
@@ -24,10 +28,23 @@ class GetOrganizerStatsHandler
             throw new ResourceNotFoundException('Organizer not found');
         }
 
-        return $this->repository->getOrganizerStats(
+        $currencyCode = $statsRequestDTO->currencyCode ?? $organizer->getCurrency();
+
+        $stats = $this->repository->getOrganizerStats(
             organizerId: $statsRequestDTO->organizerId,
             accountId: $statsRequestDTO->accountId,
-            currencyCode: $statsRequestDTO->currencyCode ?? $organizer->getCurrency(),
+            currencyCode: $currencyCode,
         );
+
+        $salesChannels = $this->salesChannelSplitService->getForOrganizer(
+            organizerId: $statsRequestDTO->organizerId,
+            accountId: $statsRequestDTO->accountId,
+            currencyCode: $currencyCode,
+        );
+
+        $stats->online_organizer_sales = $salesChannels->onlineSales;
+        $stats->onsite_organizer_sales = $salesChannels->onsiteSales;
+
+        return $stats;
     }
 }

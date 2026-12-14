@@ -533,3 +533,32 @@ $lavender: #efe9fb;
     text-decoration: underline;
   }
 }
+
+.statBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: $muted;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  @media (max-width: 767px) {
+    font-size: 12px;
+  }
+}
+
+.payoutStats {
+  margin-bottom: 20px;
+}
+
+.payoutNote {
+  margin: 0 0 8px;
+  color: $muted;
+  font-size: 15px;
+}
+
+.payoutSubtitle {
+  margin: 28px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}

@@ -520,6 +520,8 @@ export interface EventStats {
     total_attendance_confirmed?: number;
     total_cancelled_by_attendee?: number;
     total_organizer_sales?: number;
+    online_organizer_sales?: number;
+    onsite_organizer_sales?: number;
 }
 
 export interface OrganizerStats {
@@ -536,6 +538,26 @@ export interface OrganizerStats {
     orders_awaiting_payment?: number;
     total_organizer_sales?: number;
     platform_balance_due?: number;
+    online_organizer_sales?: number;
+    onsite_organizer_sales?: number;
+}
+
+export interface OrganizerPayoutsSummary {
+    status: 'available' | 'not_connected' | 'unavailable';
+    currency: string | null;
+    pending: number;
+    available: number;
+    paid_out: number;
+    gross_sales: number;
+    platform_fees: number;
+    stripe_fees: number;
+    payments_count: number;
+    schedule: { date: string; amount: number }[];
+    upcoming_payouts: { amount: number; arrival_date: string | null; status: string }[];
+    payout_interval: 'manual' | 'daily' | 'weekly' | 'monthly' | null;
+    payout_delay_days: number | null;
+    payout_weekly_anchor: string | null;
+    payout_monthly_anchor: number | null;
 }
 
 export interface OrganizerSiteContent {

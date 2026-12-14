@@ -95,6 +95,10 @@ export const EventDashboard = () => {
             label: t`Your sales`,
             value: stats ? formatCurrency(stats.total_organizer_sales ?? stats.total_gross_sales, event.currency) : null,
             note: stats && stats.total_refunded > 0 ? t`including ${formatCurrency(stats.total_refunded, event.currency)} refunded` : null,
+            breakdown: stats && (Number(stats.online_organizer_sales ?? 0) > 0 || Number(stats.onsite_organizer_sales ?? 0) > 0) ? [
+                t`Online sales (paid out by Stripe): ${formatCurrency(Number(stats.online_organizer_sales ?? 0), event.currency)}`,
+                t`On-site sales (already collected by you): ${formatCurrency(Number(stats.onsite_organizer_sales ?? 0), event.currency)}`,
+            ] : null,
             pending: Number(stats?.total_awaiting_payment ?? 0) > 0
                 ? t`+ ${formatCurrency(Number(stats?.total_awaiting_payment), event.currency)} awaiting payment collection`
                 : null,
@@ -160,6 +164,9 @@ export const EventDashboard = () => {
                             ? <Skeleton height={30} width={80} radius="sm"/>
                             : <span className={classes.figureValue}>{figure.value}</span>}
                         {'note' in figure && figure.note && <span className={classes.figureNote}>{figure.note}</span>}
+                        {'breakdown' in figure && figure.breakdown && figure.breakdown.map((line) => (
+                            <span key={line} className={classes.figureNote}>{line}</span>
+                        ))}
                         {'pending' in figure && figure.pending && <span className={classes.figurePending}>{figure.pending}</span>}
                     </div>
                 ))}

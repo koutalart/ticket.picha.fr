@@ -308,6 +308,7 @@ use HiEvents\Http\Actions\Booth\GetBoothTicketContactsAction;
 use HiEvents\Http\Actions\Booth\VerifyBoothTicketAction;
 use HiEvents\Http\Actions\Organizers\Settings\GetOrganizerSettingsAction;
 use HiEvents\Http\Actions\Organizers\Settings\PartialUpdateOrganizerSettingsAction;
+use HiEvents\Http\Actions\Organizers\Stats\GetOrganizerPayoutsSummaryAction;
 use HiEvents\Http\Actions\Organizers\Stats\GetOrganizerStatsAction;
 use HiEvents\Http\Actions\Organizers\DeleteOrganizerAction;
 use HiEvents\Http\Actions\Organizers\GetOrganizerDeletionStatusAction;
@@ -490,6 +491,7 @@ $router->middleware(['auth:api'])->group(
         $router->get('/organizers/{organizer_id}', GetOrganizerAction::class);
         $router->get('/organizers/{organizer_id}/events', GetOrganizerEventsAction::class);
         $router->get('/organizers/{organizer_id}/stats', GetOrganizerStatsAction::class);
+        $router->get('/organizers/{organizer_id}/payouts-summary', GetOrganizerPayoutsSummaryAction::class);
         $router->get('/organizers/{organizer_id}/orders', GetOrganizerOrdersAction::class);
         $router->get('/organizers/{organizer_id}/contacts', GetContactsAction::class);
         $router->get('/organizers/{organizer_id}/contacts/summary', GetContactsSummaryAction::class);

@@ -8,6 +8,7 @@ use HiEvents\Services\Application\Handlers\Event\DTO\EventStatsRequestDTO;
 use HiEvents\Services\Application\Handlers\Event\DTO\EventStatsResponseDTO;
 use HiEvents\Services\Domain\Event\DTO\EventCheckInStatsResponseDTO;
 use HiEvents\Services\Domain\Event\DTO\EventDailyStatsResponseDTO;
+use HiEvents\Services\Domain\Order\OrganizerSalesChannelSplitService;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Collection;
 
@@ -16,6 +17,7 @@ readonly class EventStatsFetchService
     public function __construct(
         private DatabaseManager $db,
         private EventRepositoryInterface $eventRepository,
+        private OrganizerSalesChannelSplitService $salesChannelSplitService,
     )
     {
     }
@@ -64,6 +66,7 @@ readonly class EventStatsFetchService
         SQL, ['eventId' => $eventId]);
 
         $attendanceResponses = $this->getAttendanceResponseStats($eventId);
+        $salesChannels = $this->salesChannelSplitService->getForEvent($eventId);
 
         // Use the results to populate the response DTO
         return new EventStatsResponseDTO(
@@ -84,6 +87,8 @@ readonly class EventStatsFetchService
             total_attendance_confirmed: (int) $attendanceResponses->confirmed_count,
             total_cancelled_by_attendee: (int) $attendanceResponses->cancelled_count,
             total_organizer_sales: (float) ($totalsResult->total_organizer_sales ?? 0),
+            online_organizer_sales: $salesChannels->onlineSales,
+            onsite_organizer_sales: $salesChannels->onsiteSales,
         );
     }
 
