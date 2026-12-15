@@ -44,6 +44,7 @@ class QrLinkShortIdGenerator
         'sell', 'settings', 'sitemap', 'sms', 'sold-out-waitlist', 'sounds', 'static', 'storage', 'subscribers',
         'support', 'taxes-and-fees', 'terms', 'ticket-designer', 'undefined', 'users', 'venue', 'webhooks',
         'welcome', 'widget', 'widget-test', 'www',
+        'a-propos', 'evenements', 'partenaires', 'services',
         'emargement-numerique', 'impression-badges-evenement', 'controle-acces-qr-code',
         'logiciel-evenement-collectivites', 'location-materiel-evenementiel',
     ];
