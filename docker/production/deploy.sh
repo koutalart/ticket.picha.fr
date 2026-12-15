@@ -31,7 +31,11 @@ main() {
     COMPOSE="docker compose -p picha-ticket-prod --env-file docker/production/.env -f docker/production/docker-compose.prod.yml"
 
     echo "==> Sauvegarde avant mise à jour"
-    bash docker/production/backup.sh
+    if [ "$(id -u)" -eq 0 ]; then
+        bash docker/production/backup.sh
+    else
+        sudo -n bash docker/production/backup.sh
+    fi
 
     echo "==> Code : $BRANCH"
     git fetch --quiet origin "$BRANCH"
