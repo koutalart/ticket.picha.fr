@@ -30,7 +30,7 @@ server {
     server_tokens off;
 
     location /api/ {
-        proxy_pass http://127.0.0.1:8081/;
+        proxy_pass http://picha_api/;
         proxy_http_version 1.1;
         proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;
@@ -40,7 +40,7 @@ server {
     }
 
     location / {
-        proxy_pass http://127.0.0.1:3001;
+        proxy_pass http://picha_front;
         proxy_http_version 1.1;
         proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;

@@ -25,6 +25,39 @@ debloquer_conteneurs() {
     done
 }
 
+# Attend qu'un conteneur réponde sur son port local (code HTTP < 500), 3 min max.
+attendre_port() {
+    attempt=0
+    while :; do
+        code=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://127.0.0.1:$1/" || true)
+        if [ "$code" != "000" ] && [ "$code" -lt 500 ]; then
+            echo "    port $1 prêt ($code)"
+            return 0
+        fi
+        attempt=$((attempt + 1))
+        if [ "$attempt" -ge 90 ]; then
+            echo "ERREUR : rien ne répond sur le port $1 après 3 min" >&2
+            return 1
+        fi
+        sleep 2
+    done
+}
+
+# Remplace des services et attend leurs ports. nginx envoie le trafic au relais
+# (8082 / 3002) tant que le principal (8081 / 3001) ne répond pas, et inversement :
+# en remplaçant les relais puis les principaux, le site ne coupe jamais.
+remplacer() {
+    ports="$1"
+    shift
+    $COMPOSE up -d --no-build --no-deps "$@" &
+    up_pid=$!
+    debloquer_conteneurs "$up_pid"
+    wait "$up_pid"
+    for port in $ports; do
+        attendre_port "$port"
+    done
+}
+
 main() {
     BRANCH="${1:-staging}"
     cd "${PICHA_DIR:-/opt/picha-ticket}"
@@ -46,11 +79,14 @@ main() {
     echo "==> Images"
     $COMPOSE build
 
-    echo "==> Conteneurs"
-    $COMPOSE up -d --no-build &
-    up_pid=$!
-    debloquer_conteneurs "$up_pid"
-    wait "$up_pid"
+    echo "==> Conteneurs : relais d'abord, le principal répond"
+    remplacer "8082 3002" backend-relais frontend-relais
+
+    echo "==> Conteneurs : principaux, le relais répond"
+    remplacer "8081 3001" backend frontend
+
+    echo "==> Conteneurs : file d'attente et tâches planifiées"
+    $COMPOSE up -d --no-build
 
     echo "==> Migrations"
     $COMPOSE exec -T backend php artisan migrate --force --no-interaction
