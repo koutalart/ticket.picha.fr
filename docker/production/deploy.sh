@@ -9,6 +9,22 @@ set -eu
 
 # Tout le script est dans main() : sh le lit en entier avant de l'exécuter,
 # même si le git merge ci-dessous remplace ce fichier pendant l'exécution.
+# Pendant le remplacement, Docker met parfois 10 à 15 min à supprimer les anciens
+# conteneurs : les nouveaux restent « Created » sous le nom <id>_picha-ticket-prod-<svc>-1
+# et l'API répond 502. Au bout de 45 s on les démarre ; compose les renomme ensuite seul.
+debloquer_conteneurs() {
+    waited=0
+    while kill -0 "$1" 2>/dev/null; do
+        sleep 5
+        waited=$((waited + 5))
+        [ "$waited" -lt 45 ] && continue
+        for id in $(docker ps -aq --filter status=created --filter name=_picha-ticket-prod-); do
+            echo "    démarrage de $(docker inspect -f '{{.Name}}' "$id") (ancien conteneur pas encore supprimé)"
+            docker start "$id" >/dev/null || true
+        done
+    done
+}
+
 main() {
     BRANCH="${1:-staging}"
     cd "${PICHA_DIR:-/opt/picha-ticket}"
@@ -23,8 +39,14 @@ main() {
     git merge --ff-only --quiet "origin/$BRANCH"
     echo "    $(git log --oneline -1)"
 
+    echo "==> Images"
+    $COMPOSE build
+
     echo "==> Conteneurs"
-    $COMPOSE up -d --build
+    $COMPOSE up -d --no-build &
+    up_pid=$!
+    debloquer_conteneurs "$up_pid"
+    wait "$up_pid"
 
     echo "==> Migrations"
     $COMPOSE exec -T backend php artisan migrate --force --no-interaction
