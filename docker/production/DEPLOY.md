@@ -3,7 +3,7 @@
 VPS OVH `vps-2570be55.vps.ovh.net` (51.210.5.75), alias SSH `cathy-vps`.
 Le serveur héberge aussi Cathy, innocent976 et le staging PICHA : **ne toucher qu'aux éléments `picha-ticket-prod`**.
 
-Architecture : nginx du VPS (HTTPS) → `/api/` → backend `127.0.0.1:8081`, `/` → frontend `127.0.0.1:3001`.
+Architecture : nginx du VPS (HTTPS) → `/api/` → backend `127.0.0.1:8081`, `/` → frontend `127.0.0.1:3001`. Chacun a un relais (8082, 3002) que nginx prend quand le principal ne répond pas (`nginx/picha-upstreams.conf`, à copier dans `/etc/nginx/conf.d/`) : deploy.sh remplace les relais puis les principaux, le site ne coupe pas.
 Conteneurs du projet Docker `picha-ticket-prod` : postgres, redis, backend, queue-worker, scheduler, frontend.
 
 ## 1. DNS (OVH, zone picha.fr)

@@ -37,6 +37,7 @@ services:
     build:
       context: ../../backend
       dockerfile: Dockerfile
+    image: picha-ticket-prod-backend
     restart: unless-stopped
     mem_limit: 768m
     env_file: ../../backend/.env.production
@@ -94,15 +95,51 @@ services:
       - /data/anicka/memoire:/anicka-memoire:ro
     networks: [picha-prod-net]
 
+  # Relais : même image que backend, sur 8082. nginx l'utilise seulement quand
+  # backend (8081) ne répond pas, pendant un déploiement par exemple. deploy.sh
+  # remplace l'un puis l'autre : l'API ne coupe jamais.
+  backend-relais:
+    image: picha-ticket-prod-backend
+    restart: unless-stopped
+    mem_limit: 768m
+    env_file: ../../backend/.env.production
+    environment:
+      AUTORUN_ENABLED: "true"
+      AUTORUN_LARAVEL_MIGRATION: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - backend_storage:/var/www/html/storage
+      - /data/anicka/memoire:/anicka-memoire:ro
+    networks:
+      picha-prod-net:
+        aliases: [backend]
+
   frontend:
     build:
       context: ../../frontend
       dockerfile: Dockerfile.ssr
+    image: picha-ticket-prod-frontend
     restart: unless-stopped
     mem_limit: 512m
     env_file: ../../frontend/.env.production
     ports:
       - "127.0.0.1:3001:5678"
+    depends_on: [backend]
+    networks: [picha-prod-net]
+
+  frontend-relais:
+    image: picha-ticket-prod-frontend
+    restart: unless-stopped
+    mem_limit: 512m
+    env_file: ../../frontend/.env.production
+    ports:
+      - "127.0.0.1:3002:5678"
     depends_on: [backend]
     networks: [picha-prod-net]
 
