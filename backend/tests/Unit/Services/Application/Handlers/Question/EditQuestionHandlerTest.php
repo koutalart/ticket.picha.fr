@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\Services\Application\Handlers\Question\DTO\UpsertQuestionDTO;
 use HiEvents\Services\Application\Handlers\Question\EditQuestionHandler;
 use HiEvents\Services\Domain\Question\EditQuestionService;
+use HiEvents\Services\Domain\Question\QuestionConditionService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Mockery;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
@@ -20,8 +21,10 @@ class EditQuestionHandlerTest extends TestCase
     public function testDescriptionIsPurifiedOnEdit(): void
     {
         $editQuestionService = Mockery::mock(EditQuestionService::class);
+        $questionConditionService = Mockery::mock(QuestionConditionService::class);
         $purifier = Mockery::mock(HtmlPurifierService::class);
 
+        $questionConditionService->shouldReceive('normalize')->andReturn(null);
         $purifier->shouldReceive('purify')->andReturnUsing(fn($v) => is_string($v) ? 'PURIFIED:' . $v : $v);
 
         $capturedQuestion = null;
@@ -33,7 +36,7 @@ class EditQuestionHandlerTest extends TestCase
                 return $question;
             });
 
-        $handler = new EditQuestionHandler($editQuestionService, $purifier);
+        $handler = new EditQuestionHandler($editQuestionService, $questionConditionService, $purifier);
 
         $dto = new UpsertQuestionDTO(
             title: 'Dietary requirements',
