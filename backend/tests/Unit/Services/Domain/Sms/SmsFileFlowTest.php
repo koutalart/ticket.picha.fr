@@ -3,6 +3,7 @@
 namespace Tests\Unit\Services\Domain\Sms;
 
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Mail\Sms\PlatformSupervisionAlertMail;
 use HiEvents\Models\OrganizerSmsSetting;
@@ -25,6 +26,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\BoxOfficeTestFixtures;
 use Tests\TestCase;
 
@@ -125,7 +127,7 @@ class SmsFileFlowTest extends TestCase
         $this->assertSame('picha-sms-'.$message->getId(), $stored->request_id);
     }
 
-    public function test_urgent_sms_falls_back_to_sms_picha_when_the_queue_is_down_and_never_logs_the_key(): void
+    public function test_sms_typed_by_a_person_falls_back_to_sms_picha_when_the_queue_is_down_and_never_logs_the_key(): void
     {
         $logged = [];
         Log::listen(function ($event) use (&$logged) {
@@ -150,7 +152,7 @@ class SmsFileFlowTest extends TestCase
         }
     }
 
-    public function test_urgent_sms_refused_by_the_queue_falls_back_to_sms_picha(): void
+    public function test_sms_typed_by_a_person_refused_by_the_queue_falls_back_to_sms_picha(): void
     {
         Http::fake([
             self::FILE_URL.'/*' => Http::response(['erreur' => 'ligne inconnue : +262639000000'], 422),
@@ -162,7 +164,7 @@ class SmsFileFlowTest extends TestCase
         $this->assertSame('direct-2', SmsMessage::find($message->getId())->provider_message_id);
     }
 
-    public function test_disabled_queue_keeps_the_direct_call(): void
+    public function test_disabled_queue_keeps_the_direct_call_for_a_person(): void
     {
         config(['services.sms_file.enabled' => false]);
         Http::fake([
@@ -174,6 +176,62 @@ class SmsFileFlowTest extends TestCase
 
         Http::assertSentCount(1);
         Http::assertNotSent(fn (Request $request) => str_starts_with($request->url(), self::FILE_URL));
+    }
+
+    #[DataProvider('automaticAuthors')]
+    public function test_automatic_sms_is_never_sent_directly_when_the_queue_is_down(SmsMessageAuthorType $author): void
+    {
+        Http::fake([
+            self::FILE_URL.'/*' => Http::failedConnection('Connection refused'),
+            self::SMS_API.'/*' => Http::response(['data' => ['id' => 'direct']], 200),
+        ]);
+
+        $this->assertNotSentDirectly($author);
+    }
+
+    #[DataProvider('automaticAuthors')]
+    public function test_automatic_sms_refused_by_the_queue_is_not_sent_directly(SmsMessageAuthorType $author): void
+    {
+        Http::fake([
+            self::FILE_URL.'/*' => Http::response(['erreur' => 'refusé par le modérateur'], 422),
+            self::SMS_API.'/*' => Http::response(['data' => ['id' => 'direct']], 200),
+        ]);
+
+        $this->assertNotSentDirectly($author);
+    }
+
+    #[DataProvider('automaticAuthors')]
+    public function test_automatic_sms_is_not_sent_when_the_queue_is_disabled(SmsMessageAuthorType $author): void
+    {
+        config(['services.sms_file.enabled' => false]);
+        Http::fake([self::SMS_API.'/*' => Http::response(['data' => ['id' => 'direct']], 200)]);
+
+        $this->assertNotSentDirectly($author);
+        Http::assertNothingSent();
+    }
+
+    public static function automaticAuthors(): array
+    {
+        return [
+            'agent' => [SmsMessageAuthorType::AGENT],
+            'automatic' => [SmsMessageAuthorType::AUTOMATIC],
+            'campaign' => [SmsMessageAuthorType::CAMPAIGN],
+        ];
+    }
+
+    private function assertNotSentDirectly(SmsMessageAuthorType $author): void
+    {
+        try {
+            app(SmsSendService::class)->send(new SendSmsDTO(organizerId: $this->organizerId, phone: self::CUSTOMER, content: 'Bonjour', authorType: $author));
+            $this->fail('An automatic SMS must not go out without the queue');
+        } catch (SmsGatewayException) {
+        }
+
+        Http::assertNotSent(fn (Request $request) => str_starts_with($request->url(), self::SMS_API));
+        $stored = SmsMessage::query()->where('organizer_id', $this->organizerId)->latest('id')->first();
+        $this->assertSame('FAILED', $stored->status);
+        $this->assertSame($author->name, $stored->author_type);
+        $this->assertNull($stored->provider_message_id);
     }
 
     public function test_stop_is_still_respected_before_the_queue(): void

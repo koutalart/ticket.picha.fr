@@ -39,9 +39,9 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Nudges a person who runs the organizer (role ORGANIZER) when a message of Anicka that waits for an answer
- * (sms_messages.awaits_reply: the introduction, an assistant answer that asks a question, a previous nudge) got no
- * reply after 72 hours. A nudge waits for an answer too, so the next one comes 72 hours later, until the person
- * writes back. Nudges leave between 9:00 and 19:00 local time only. Contacts in copy, platform supervisors and
+ * (sms_messages.awaits_reply: the introduction, an assistant answer that asks a question) got no reply after 72 hours.
+ * A message is nudged once only: the nudge does not wait for an answer itself, so no second nudge follows it. Nudges
+ * leave between 9:00 and 19:00 local time only. Contacts in copy, platform supervisors and
  * numbers that replied STOP are never nudged. Reports and activity SMS never wait for an answer.
  *
  * The same sentence is never sent twice to a contact while unused variants remain. Once all were used, the variant
@@ -261,6 +261,13 @@ class OrganizerNudgeService
             return $base(OrganizerNudgePlanDTO::STATE_ANSWERED, $extra);
         }
 
+        if ($this->nudgeRepository->findFirstWhere([
+            OrganizerTeamNudgeDomainObjectAbstract::ORGANIZER_TEAM_CONTACT_ID => $contact->getId(),
+            OrganizerTeamNudgeDomainObjectAbstract::AWAITED_SMS_MESSAGE_ID => $awaited->getId(),
+        ]) !== null) {
+            return $base(OrganizerNudgePlanDTO::STATE_ALREADY_NUDGED, $extra);
+        }
+
         $nextAt = self::nextSendingTime(max($awaitedAt->copy()->addHours(self::DELAY_HOURS), $local));
         $variant = self::chooseVariant($this->usedVariants($contact->getId()));
         $extra += ['nextNudgeAt' => $nextAt->format('Y-m-d H:i'), 'variant' => $variant, 'text' => self::text($variant)];
@@ -319,7 +326,6 @@ class OrganizerNudgeService
                     authorType: SmsMessageAuthorType::AGENT,
                     keepDraft: true,
                     replyInConversation: true,
-                    awaitsReply: true,
                 ));
             } catch (SmsRecipientOptedOutException|InvalidSmsPhoneNumberException $exception) {
                 $this->nudgeRepository->updateFromArray($nudge->getId(), [

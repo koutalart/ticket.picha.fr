@@ -32,6 +32,7 @@ use HiEvents\Services\Domain\LiveChat\LiveChatReplyGenerator;
 use HiEvents\Services\Domain\LiveChat\LiveChatService;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
 use Illuminate\Contracts\Mail\Mailer;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -39,6 +40,8 @@ use Throwable;
 /**
  * Brings the organizer's answer back to the visitor: in the chat (shown at once if the page is still open), by SMS or
  * e-mail when the visitor left contact details, and records it as a confirmed fact of the event for the next visitors.
+ * The text is rewritten by the assistant: the SMS leaves as Anicka's (moderated by the central queue), and the e-mail
+ * only once the moderator has read it.
  */
 class LiveChatAnswerRelayService
 {
@@ -54,6 +57,7 @@ class LiveChatAnswerRelayService
         private readonly CustomerLocaleResolver $localeResolver,
         private readonly Mailer $mailer,
         private readonly LoggerInterface $logger,
+        private readonly ContentModerationClient $moderation,
     ) {}
 
     public function relay(int $questionId): bool
@@ -130,7 +134,7 @@ class LiveChatAnswerRelayService
                     organizerId: $question->getOrganizerId(),
                     phone: $phone,
                     content: $intro."\n".$text,
-                    authorType: SmsMessageAuthorType::AUTOMATIC,
+                    authorType: SmsMessageAuthorType::AGENT,
                     keepDraft: true,
                 ));
 
@@ -145,6 +149,14 @@ class LiveChatAnswerRelayService
 
         $email = $session->getVisitorEmail();
         if ($email === null || $email === '') {
+            return;
+        }
+
+        if (! $this->moderation->review('billetterie-relais', 'email', $email, $intro."\n".$text, 'question:'.$question->getId())->allowed) {
+            $this->logger->warning('Live chat answer: e-mail to the visitor held by the moderator', [
+                'live_chat_question_id' => $question->getId(),
+            ]);
+
             return;
         }
 

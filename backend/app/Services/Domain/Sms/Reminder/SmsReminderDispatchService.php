@@ -52,6 +52,7 @@ use Throwable;
  * When the central SMS queue is enabled, the due SMS are handed to it in one request (stable ref per recipient) and the
  * queue paces them: no pause here.
  * The personal link of a recipient goes alone in a second SMS (tracked short link), right after their text.
+ * Nothing is started or sent between 21:30 and 7:00 in the timezone of the event.
  */
 class SmsReminderDispatchService
 {
@@ -78,6 +79,10 @@ class SmsReminderDispatchService
     {
         $started = 0;
         foreach ($this->dueReminders() as $campaign) {
+            if ($this->isQuietTimeFor($campaign)) {
+                continue;
+            }
+
             if ($this->claimCampaign($campaign)) {
                 $this->refreshRecipients($campaign);
                 $started++;
@@ -95,6 +100,10 @@ class SmsReminderDispatchService
         foreach ($this->remindersBeingSent() as $campaign) {
             if ($budget <= 0) {
                 break;
+            }
+
+            if ($this->isQuietTimeFor($campaign)) {
+                continue;
             }
 
             [$batchSent, $batchFailed, $queueDown] = $throughFile
@@ -439,6 +448,30 @@ class SmsReminderDispatchService
     public static function queueLinkRef(SmsCampaignDomainObject $campaign, SmsCampaignRecipientDomainObject $recipient): string
     {
         return self::queueRef($campaign, $recipient).':lien';
+    }
+
+    /**
+     * The hour is checked again when sending, in the timezone of the event: between 21:30 and 7:00 the reminder waits.
+     */
+    private function isQuietTimeFor(SmsCampaignDomainObject $campaign): bool
+    {
+        if ($campaign->getEventId() === null) {
+            return false;
+        }
+
+        /** @var EventDomainObject|null $event */
+        $event = $this->eventRepository->findFirstWhere([EventDomainObjectAbstract::ID => $campaign->getEventId()]);
+        if ($event === null) {
+            return false;
+        }
+
+        try {
+            $local = Carbon::now('UTC')->setTimezone($event->getTimezone() ?: 'UTC');
+        } catch (Throwable) {
+            return false;
+        }
+
+        return SmsReminderQuietHours::isQuiet($local);
     }
 
     private function findEvent(SmsCampaignDomainObject $campaign): ?EventDomainObject

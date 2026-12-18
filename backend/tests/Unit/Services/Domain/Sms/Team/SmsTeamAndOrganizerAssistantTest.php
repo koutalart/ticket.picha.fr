@@ -28,6 +28,7 @@ use Illuminate\Support\Str;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 /**
@@ -37,6 +38,7 @@ class SmsTeamAndOrganizerAssistantTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const LINE_NUMBER = '+262639000000';
 
@@ -101,6 +103,9 @@ class SmsTeamAndOrganizerAssistantTest extends TestCase
 
         Bus::fake([SendSmsInboundAlertJob::class, GenerateSmsDraftJob::class]);
         Mail::fake();
+
+        $this->relaySmsQueueToGateway();
+        $this->allowEveryReplyFromTheRouter();
     }
 
     protected function tearDown(): void

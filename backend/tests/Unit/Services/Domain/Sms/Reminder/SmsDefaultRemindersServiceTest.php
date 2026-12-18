@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Mockery;
 use Mockery\MockInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Tests\TestCase;
@@ -107,6 +108,31 @@ class SmsDefaultRemindersServiceTest extends TestCase
             $this->assertFalse($attributes['auto_edited']);
             $this->assertDoesNotMatchRegularExpression('/[•·—–]/u', $attributes['message']);
         }
+    }
+
+    #[DataProvider('sameDayTimes')]
+    public function test_the_reminder_of_the_day_never_falls_between_21_30_and_7(string $startUtc, string $expectedLocal): void
+    {
+        $event = (new EventDomainObject)->setId(8)->setStartDate($startUtc)->setTimezone('Indian/Mayotte');
+
+        $this->assertSame(
+            $expectedLocal,
+            Carbon::parse(SmsDefaultRemindersService::scheduledAt(SmsDefaultRemindersService::KEY_SAME_DAY, $event), 'UTC')
+                ->setTimezone('Indian/Mayotte')
+                ->toDateTimeString(),
+        );
+    }
+
+    public static function sameDayTimes(): array
+    {
+        return [
+            'evening show at 20:00, 3 hours before' => ['2026-12-20 17:00:00', '2026-12-20 17:00:00'],
+            'morning event at 9:00 moves to 7:00' => ['2026-12-20 06:00:00', '2026-12-20 07:00:00'],
+            'party at 1:00 moves to 21:00 the evening before' => ['2026-12-19 22:00:00', '2026-12-19 21:00:00'],
+            'party at 0:30 (21:30) moves to 21:00 the evening before' => ['2026-12-19 21:30:00', '2026-12-19 21:00:00'],
+            'event at 7:00 moves to 21:00 the evening before' => ['2026-12-20 04:00:00', '2026-12-19 21:00:00'],
+            'event at 10:00 keeps 7:00' => ['2026-12-20 07:00:00', '2026-12-20 07:00:00'],
+        ];
     }
 
     public function test_texts_in_vous(): void

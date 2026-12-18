@@ -45,22 +45,47 @@ class UneAnickaClientTest extends TestCase
         $this->assertTrue($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
     }
 
-    public function test_unreachable_or_broken_router_never_blocks(): void
+    public function test_unreachable_or_broken_router_refuses_automatic_replies(): void
     {
         Http::fake(['172.22.0.1:8097/*' => fn () => throw new ConnectionException('timeout')]);
-        $this->assertTrue($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+        $this->assertFalse($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+        $this->assertFalse($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
 
         Http::fake(['172.22.0.1:8097/*' => Http::response('erreur', 500)]);
-        $this->assertTrue($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+        $this->assertFalse($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+
     }
 
-    public function test_disabled_router_is_not_called(): void
+    public function test_answer_without_ok_refuses_an_automatic_reply(): void
+    {
+        Http::fake(['172.22.0.1:8097/*' => Http::response(['regle' => 'R0'])]);
+
+        $this->assertFalse($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
+    }
+
+    public function test_router_turned_off_changes_nothing(): void
     {
         config(['services.une_anicka.enabled' => false]);
         Http::fake();
 
         $this->assertTrue($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+        $this->assertTrue($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
         Http::assertNothingSent();
+    }
+
+    public function test_missing_contact_refuses_automatic_replies(): void
+    {
+        Http::fake();
+
+        $this->assertFalse($this->client()->decide('billetterie-assistant', ' ', 'sms')->allowed);
+        Http::assertNothingSent();
+    }
+
+    public function test_human_reply_is_never_held_when_the_router_is_down(): void
+    {
+        Http::fake(['172.22.0.1:8097/*' => fn () => throw new ConnectionException('timeout')]);
+
+        $this->assertTrue($this->client()->decide('humain-chatwoot', 'chat:abc', 'chat', 'Bonjour', 8, kind: 'humain')->allowed);
     }
 
     public function test_human_reply_is_sent_as_human(): void

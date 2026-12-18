@@ -84,6 +84,7 @@ class SmsOrganizerNudgeCommand extends Command
             OrganizerNudgePlanDTO::STATE_OUTSIDE_HOURS => 'a nudge is due, waiting for 9:00',
             OrganizerNudgePlanDTO::STATE_WAITING => 'less than 72 hours since the message',
             OrganizerNudgePlanDTO::STATE_ANSWERED => 'answered, no nudge',
+            OrganizerNudgePlanDTO::STATE_ALREADY_NUDGED => 'already nudged once, no other nudge',
             OrganizerNudgePlanDTO::STATE_OPTED_OUT => 'replied STOP, never nudged',
             OrganizerNudgePlanDTO::STATE_SUPERVISOR => 'platform supervisor, never nudged',
             default => 'no message waiting for an answer',

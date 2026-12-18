@@ -23,13 +23,16 @@ use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\LiveChat\LiveChatService;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
 use Illuminate\Contracts\Mail\Mailer;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
  * Writes to the customer of a refund request by the channel they left: SMS when the chat has their number, otherwise
- * the e-mail of the order. Every message is also added to the chat, for when they come back to it.
+ * the e-mail of the order. Every message is also added to the chat, for when they come back to it. A text written by
+ * the assistant leaves as Anicka's SMS (moderated by the central queue), and its e-mail only once the moderator has
+ * read it.
  */
 class RefundCustomerNotifier
 {
@@ -46,6 +49,7 @@ class RefundCustomerNotifier
         private readonly CustomerLocaleResolver $localeResolver,
         private readonly Mailer $mailer,
         private readonly LoggerInterface $logger,
+        private readonly ContentModerationClient $moderation,
     ) {}
 
     public function locale(LiveChatRefundRequestDomainObject $request): string
@@ -56,7 +60,7 @@ class RefundCustomerNotifier
     /**
      * @return string|null The channel used, null when the customer could not be reached
      */
-    public function notify(LiveChatRefundRequestDomainObject $request, string $text, bool $alsoInChat = true): ?string
+    public function notify(LiveChatRefundRequestDomainObject $request, string $text, bool $alsoInChat = true, bool $writtenByAssistant = false): ?string
     {
         if ($alsoInChat) {
             $this->recordInChat($request, $text);
@@ -69,7 +73,7 @@ class RefundCustomerNotifier
                     organizerId: $request->getOrganizerId(),
                     phone: $phone,
                     content: $text,
-                    authorType: SmsMessageAuthorType::AUTOMATIC,
+                    authorType: $writtenByAssistant ? SmsMessageAuthorType::AGENT : SmsMessageAuthorType::AUTOMATIC,
                     keepDraft: true,
                 ));
 
@@ -85,6 +89,13 @@ class RefundCustomerNotifier
         $email = $request->getCustomerEmail();
         if ($email === null || $email === '') {
             $this->logger->warning('Refund request: no way to reach the customer', ['live_chat_refund_request_id' => $request->getId()]);
+
+            return null;
+        }
+
+        if ($writtenByAssistant
+            && ! $this->moderation->review('billetterie-remboursement', 'email', $email, $text, 'remboursement:'.$request->getId())->allowed) {
+            $this->logger->warning('Refund request: e-mail to the customer held by the moderator', ['live_chat_refund_request_id' => $request->getId()]);
 
             return null;
         }

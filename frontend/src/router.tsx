@@ -1,6 +1,7 @@
 import { Navigate, RouteObject } from "react-router";
 import ErrorPage from "./error-page.tsx";
 import { publicEventRouteLoader } from "./routeLoaders/publicEventRouteLoader.ts";
+import { legalPageLoader } from "./routeLoaders/legalPageLoader.ts";
 import { eventDedicatedPageRouteLoader } from "./routeLoaders/eventDedicatedPageRouteLoader.ts";
 import { EVENT_PAGE_SLUGS } from "./utilites/eventPages.ts";
 import { publicOrganizerRouteLoader } from "./routeLoaders/publicOrganizerRouteLoader.ts";
@@ -697,6 +698,7 @@ export const router: RouteObject[] = [
     },
     {
         path: "/legal/:slug",
+        loader: legalPageLoader,
         async lazy() {
             const LegalPage = await import("./components/routes/legal");
             return { Component: LegalPage.default };

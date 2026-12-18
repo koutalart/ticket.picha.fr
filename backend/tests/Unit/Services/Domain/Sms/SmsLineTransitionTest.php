@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 /**
@@ -37,6 +38,7 @@ class SmsLineTransitionTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const NOW = '2026-10-23 12:00:00';
 
@@ -102,6 +104,9 @@ class SmsLineTransitionTest extends TestCase
             $assistant->shouldReceive('queueDraftIfEligible');
             $assistant->shouldReceive('isActiveFor')->andReturnTrue();
         });
+
+        $this->relaySmsQueueToGateway();
+        $this->allowEveryReplyFromTheRouter();
     }
 
     protected function tearDown(): void

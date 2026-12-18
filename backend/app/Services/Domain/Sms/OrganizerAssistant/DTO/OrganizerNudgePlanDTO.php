@@ -26,6 +26,8 @@ class OrganizerNudgePlanDTO extends BaseDataObject
 
     public const STATE_ALREADY_CLAIMED = 'already_claimed';
 
+    public const STATE_ALREADY_NUDGED = 'already_nudged';
+
     public const STATE_FAILED = 'failed';
 
     /**

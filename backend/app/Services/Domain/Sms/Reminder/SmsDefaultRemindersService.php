@@ -30,7 +30,9 @@ use Throwable;
 
 /**
  * The 3 reminders created automatically with each new event when the organizer turned them on:
- * one week before at 18:00, the day before at 18:00 and 3 hours before the start, in the event timezone.
+ * one week before at 18:00, the day before at 18:00 and 3 hours before the start, in the event timezone. The one of the
+ * day never falls between 21:30 and 7:00: it moves to 7:00, or to 21:00 the evening before for an event that starts
+ * earlier.
  */
 class SmsDefaultRemindersService
 {
@@ -215,7 +217,7 @@ class SmsDefaultRemindersService
         $local = match ($key) {
             self::KEY_WEEK_BEFORE => $start->copy()->subDays(7)->setTime(self::EVENING_HOUR, 0),
             self::KEY_DAY_BEFORE => $start->copy()->subDay()->setTime(self::EVENING_HOUR, 0),
-            self::KEY_SAME_DAY => $start->copy()->subHours(self::SAME_DAY_HOURS_BEFORE)->setSecond(0),
+            self::KEY_SAME_DAY => SmsReminderQuietHours::adjust($start->copy()->subHours(self::SAME_DAY_HOURS_BEFORE)->setSecond(0), $start),
             default => null,
         };
 

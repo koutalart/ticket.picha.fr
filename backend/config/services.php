@@ -68,6 +68,13 @@ return [
         'timeout_seconds' => (int) env('UNE_ANICKA_TIMEOUT_SECONDS', 4),
     ],
 
+    'moderation' => [
+        'enabled' => filter_var(env('MODERATION_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'url' => env('MODERATION_URL', 'http://172.22.0.1:8098'),
+        'key' => env('MODERATION_KEY'),
+        'timeout_seconds' => (int) env('MODERATION_TIMEOUT_SECONDS', 20),
+    ],
+
     'sms_file' => [
         'enabled' => filter_var(env('SMS_FILE_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
         'url' => env('SMS_FILE_URL', 'http://172.22.0.1:8097'),

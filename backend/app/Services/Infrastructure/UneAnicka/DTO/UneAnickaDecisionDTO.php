@@ -18,4 +18,9 @@ class UneAnickaDecisionDTO extends BaseDataObject
     {
         return new self(allowed: true, rule: '-', reason: $reason);
     }
+
+    public static function refusedByDefault(string $reason): self
+    {
+        return new self(allowed: false, rule: '-', reason: $reason);
+    }
 }

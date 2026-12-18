@@ -19,12 +19,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 class EventDailyActivityTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const TIMEZONE = 'Indian/Mayotte';
 
@@ -76,6 +78,8 @@ class EventDailyActivityTest extends TestCase
                 return 'provider-'.(++$this->providerIds);
             });
         });
+
+        $this->relaySmsQueueToGateway();
     }
 
     protected function tearDown(): void

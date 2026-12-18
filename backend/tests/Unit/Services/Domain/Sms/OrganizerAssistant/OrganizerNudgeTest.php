@@ -21,12 +21,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 class OrganizerNudgeTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const TIMEZONE = 'Indian/Mayotte';
 
@@ -75,6 +77,9 @@ class OrganizerNudgeTest extends TestCase
 
         $this->teamOf(self::RESPONSABLE, OrganizerTeamContactRole::ORGANIZER);
         $this->teamOf(self::COPY, OrganizerTeamContactRole::COPY);
+
+        $this->relaySmsQueueToGateway();
+        $this->allowEveryReplyFromTheRouter();
     }
 
     protected function tearDown(): void
@@ -108,7 +113,7 @@ class OrganizerNudgeTest extends TestCase
         $this->assertCount(1, $this->sent);
     }
 
-    public function test_one_nudge_after_72_hours_then_every_72_hours_with_a_new_sentence_until_the_organizer_answers(): void
+    public function test_one_nudge_only_72_hours_after_a_message_that_waits_for_an_answer(): void
     {
         $service = $this->enabledService();
         app(OrganizerIntroService::class)->send($this->organizerId, 'Bonjour, je suis Anicka.');
@@ -123,21 +128,18 @@ class OrganizerNudgeTest extends TestCase
         $this->assertSame(OrganizerNudgePlanDTO::STATE_SENT, $results[0]->state);
         $this->assertSame([self::RESPONSABLE, self::RESPONSABLE], array_column($this->sent, 'to'));
         $this->assertSame("Vous êtes là ? Vous recevez bien mes messages ? 🙂\n\nAnicka", $this->sent[1]['content']);
+        $this->assertFalse((bool) DB::table('sms_messages')->where('content', $this->sent[1]['content'])->value('awaits_reply'));
 
         $this->assertSame([], $service->sendDue());
-        $this->travelToLocal($start->copy()->addHours(100));
-        $this->assertSame([], $service->sendDue());
-
-        $this->travelToLocal($start->copy()->addHours(144));
-        $this->assertCount(1, $service->sendDue());
-        $this->assertCount(3, $this->sent);
-        $this->assertNotSame($this->sent[1]['content'], $this->sent[2]['content']);
-        $this->assertSame(2, DB::table('organizer_team_nudges')->where('status', 'SENT')->count());
+        foreach ([144, 216, 24 * 30] as $hours) {
+            $this->travelToLocal($start->copy()->addHours($hours)->setTime(10, 0));
+            $this->assertSame([], $service->sendDue());
+        }
+        $this->assertCount(2, $this->sent);
+        $this->assertSame(1, DB::table('organizer_team_nudges')->where('status', 'SENT')->count());
+        $this->assertSame(OrganizerNudgePlanDTO::STATE_ALREADY_NUDGED, $service->plan($this->organizerId)[0]->state);
 
         $this->inbound(self::RESPONSABLE, 'Oui je suis là');
-        $this->travelToLocal($start->copy()->addDays(30));
-        $this->assertSame([], $service->sendDue());
-        $this->assertCount(3, $this->sent);
         $this->assertSame(OrganizerNudgePlanDTO::STATE_ANSWERED, $service->plan($this->organizerId)[0]->state);
     }
 
@@ -227,8 +229,8 @@ class OrganizerNudgeTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $results = $service->sendDue();
-        $this->assertSame(OrganizerNudgePlanDTO::STATE_ALREADY_CLAIMED, $results[0]->state);
+        $this->assertSame([], $service->sendDue());
+        $this->assertSame(OrganizerNudgePlanDTO::STATE_ALREADY_NUDGED, $service->plan($this->organizerId)[0]->state);
         $this->assertCount(1, $this->sent);
     }
 

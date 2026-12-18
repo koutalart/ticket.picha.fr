@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\LiveChat;
 
 use HiEvents\DomainObjects\Enums\OrganizerTeamContactRole;
+use HiEvents\Exceptions\EventAssistantFailedException;
 use HiEvents\Jobs\Sms\GenerateOrganizerAssistantReplyJob;
 use HiEvents\Jobs\Sms\SendSmsInboundAlertJob;
 use HiEvents\Mail\Sms\PlatformSupervisionAlertMail;
@@ -19,6 +20,10 @@ use HiEvents\Services\Domain\Sms\Team\OrganizerTeamContactService;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
 use HiEvents\Services\Infrastructure\AI\DTO\ClaudeStructuredAnswerDTO;
 use HiEvents\Services\Infrastructure\HttpSms\HttpSmsClient;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\ModerationDecisionDTO;
+use HiEvents\Services\Infrastructure\UneAnicka\DTO\UneAnickaDecisionDTO;
+use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Bus;
@@ -29,6 +34,7 @@ use Illuminate\Testing\TestResponse;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 /**
@@ -39,6 +45,7 @@ class LiveChatQuestionFlowTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const LINE_NUMBER = '+262639000000';
 
@@ -114,6 +121,9 @@ class LiveChatQuestionFlowTest extends TestCase
 
         Bus::fake([SendSmsInboundAlertJob::class, GenerateOrganizerAssistantReplyJob::class]);
         Mail::fake();
+
+        $this->relaySmsQueueToGateway();
+        $this->allowEveryReplyFromTheRouter();
     }
 
     protected function tearDown(): void
@@ -137,7 +147,7 @@ class LiveChatQuestionFlowTest extends TestCase
         $this->assertSame([
             'Le D est bien au programme samedi.',
             'Je demande confirmation et je vous redis ici.',
-            "Je vérifie. Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?",
+            'Je vérifie. Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?',
         ], $agent);
 
         $question = DB::table('live_chat_questions')->where('organizer_id', $this->organizerId)->first();
@@ -160,7 +170,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.pending_question', true);
 
         $this->assertSame(
-            ["Merci, je vérifie et je vous réponds au ".self::VISITOR.'.'],
+            ['Merci, je vérifie et je vous réponds au '.self::VISITOR.'.'],
             collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
         $question = DB::table('live_chat_questions')->first();
@@ -184,7 +194,7 @@ class LiveChatQuestionFlowTest extends TestCase
 
         $this->chat('post', '/public/live-chat/contact', $sessionId, ['email' => 'Visiteur@Example.com'])
             ->assertOk()
-            ->assertJsonPath('data.messages.0.content', "Merci, je vérifie et je vous réponds par e-mail à visiteur@example.com.")
+            ->assertJsonPath('data.messages.0.content', 'Merci, je vérifie et je vous réponds par e-mail à visiteur@example.com.')
             ->assertJsonPath('data.pending_question', true);
 
         $this->assertSame('AWAITING', DB::table('live_chat_questions')->value('status'));
@@ -284,7 +294,7 @@ class LiveChatQuestionFlowTest extends TestCase
             ->assertJsonPath('data.ask_contact', true);
 
         $this->assertSame(
-            ["Je fais suivre votre demande à l'organisateur.", "Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?"],
+            ["Je fais suivre votre demande à l'organisateur.", 'Vous me laissez votre numéro ou votre e-mail pour que je puisse vous répondre ?'],
             collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->values()->all(),
         );
     }
@@ -366,7 +376,7 @@ class LiveChatQuestionFlowTest extends TestCase
         $this->chatAnswer(['Je vérifie et je reviens vers vous ici.'], question: 'Jah D One sera-t-il présent ?');
         $this->chat('post', '/public/live-chat/messages', $sessionId, ['message' => self::QUESTION])->assertOk();
         $questionId = (int) DB::table('live_chat_questions')->value('id');
-        $this->claude->shouldReceive('askWithUsage')->once()->andThrow(new \HiEvents\Exceptions\EventAssistantFailedException('boom'));
+        $this->claude->shouldReceive('askWithUsage')->once()->andThrow(new EventAssistantFailedException('boom'));
 
         $this->receive(self::ORGANIZER, "q{$questionId} : non, remplacé par Terrell", 'in-1');
 
@@ -493,6 +503,67 @@ class LiveChatQuestionFlowTest extends TestCase
 
         $this->assertSame(0, DB::table('live_chat_questions')->count());
         $this->assertTrue((bool) DB::table('live_chat_sessions')->where('public_id', $sessionId)->value('needs_follow_up'));
+    }
+
+    public function test_a_reply_refused_by_the_moderator_is_never_shown_and_the_question_goes_to_the_organizer(): void
+    {
+        $moderation = Mockery::mock(ContentModerationClient::class);
+        $moderation->shouldReceive('review')
+            ->once()
+            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation) => $source === 'billetterie-chat'
+                && $channel === 'chat'
+                && $contact === self::VISITOR
+                && $text === 'Entrée gratuite pour tout le monde ce soir !'
+                && str_starts_with((string) $conversation, 'chat:'))
+            ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'promesse non vérifiée'));
+        $this->app->instance(ContentModerationClient::class, $moderation);
+
+        $sessionId = $this->openChatWithContact();
+        $this->chatAnswer(['Entrée gratuite pour tout le monde ce soir !']);
+
+        $response = $this->chat('post', '/public/live-chat/messages', $sessionId, ['message' => 'Est-ce que c\'est gratuit ?'])
+            ->assertOk()
+            ->assertJsonPath('data.pending_question', true);
+
+        $agent = collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->all();
+        $this->assertSame(['Bonne question, je vérifie pour être sûre de bien vous répondre.'], $agent);
+        $this->assertSame(0, DB::table('live_chat_messages')->where('content', 'like', '%gratuite%')->count());
+
+        $question = DB::table('live_chat_questions')->where('organizer_id', $this->organizerId)->first();
+        $this->assertSame('AWAITING', $question->status);
+        $this->assertSame('Est-ce que c\'est gratuit ?', $question->question);
+        $this->assertSame([self::ORGANIZER], array_column($this->sent, 'to'));
+    }
+
+    public function test_when_the_moderator_cannot_decide_nothing_is_generated_and_the_organizer_is_asked(): void
+    {
+        $router = Mockery::mock(UneAnickaClient::class);
+        $router->shouldReceive('decide')->andReturn(UneAnickaDecisionDTO::refusedByDefault('router unreachable'));
+        $this->app->instance(UneAnickaClient::class, $router);
+        $this->claude->shouldNotReceive('askWithUsage');
+
+        $sessionId = $this->openChatWithContact();
+        $response = $this->chat('post', '/public/live-chat/messages', $sessionId, ['message' => self::QUESTION])
+            ->assertOk()
+            ->assertJsonPath('data.pending_question', true);
+
+        $agent = collect($response->json('data.messages'))->where('author_type', 'AGENT')->pluck('content')->all();
+        $this->assertSame(['Bonne question, je vérifie pour être sûre de bien vous répondre.'], $agent);
+        $this->assertSame(self::QUESTION, DB::table('live_chat_questions')->value('question'));
+    }
+
+    public function test_a_reply_held_by_a_rule_of_the_router_writes_nothing(): void
+    {
+        $router = Mockery::mock(UneAnickaClient::class);
+        $router->shouldReceive('decide')->andReturn(new UneAnickaDecisionDTO(allowed: false, rule: 'R3', reason: 'Jo écrit déjà'));
+        $this->app->instance(UneAnickaClient::class, $router);
+        $this->claude->shouldNotReceive('askWithUsage');
+
+        $sessionId = $this->openChatWithContact();
+        $response = $this->chat('post', '/public/live-chat/messages', $sessionId, ['message' => self::QUESTION])->assertOk();
+
+        $this->assertSame([], collect($response->json('data.messages'))->where('author_type', 'AGENT')->all());
+        $this->assertSame(0, DB::table('live_chat_questions')->count());
     }
 
     private function chatAnswer(array $messages, ?string $question = null): void
