@@ -2,11 +2,14 @@
 
 namespace Tests\Unit\Services\Infrastructure\Moderation;
 
+use HiEvents\Services\Domain\LiveChat\LiveChatService;
+use HiEvents\Services\Domain\Moderation\ModerationContextBuilder;
 use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Psr\Log\NullLogger;
+use ReflectionProperty;
 use Tests\TestCase;
 
 class ContentModerationClientTest extends TestCase
@@ -15,6 +18,14 @@ class ContentModerationClientTest extends TestCase
     {
         parent::setUp();
         config(['services.moderation' => ['enabled' => true, 'url' => 'http://172.22.0.1:8098', 'key' => 'cle', 'timeout_seconds' => 20]]);
+    }
+
+    public function test_the_chat_service_gets_the_moderator_from_the_container(): void
+    {
+        $service = $this->app->make(LiveChatService::class);
+
+        $this->assertInstanceOf(ContentModerationClient::class, (new ReflectionProperty($service, 'moderation'))->getValue($service));
+        $this->assertInstanceOf(ModerationContextBuilder::class, (new ReflectionProperty($service, 'moderationContext'))->getValue($service));
     }
 
     private function client(): ContentModerationClient
@@ -26,14 +37,15 @@ class ContentModerationClientTest extends TestCase
     {
         Http::fake(['172.22.0.1:8098/*' => Http::response(['ok' => true])]);
 
-        $this->assertTrue($this->client()->review('billetterie-chat', 'chat', '+262639444555', 'Bonjour', 'chat:abc')->allowed);
+        $this->assertTrue($this->client()->review('billetterie-chat', 'chat', '', 'Bonjour', 'chat:abc', "Type : chat\nVisiteur : Salut")->allowed);
         Http::assertSent(fn (Request $request) => $request->url() === 'http://172.22.0.1:8098/v1/relire'
             && $request->hasHeader('x-moderation-key', 'cle')
             && $request['source'] === 'billetterie-chat'
             && $request['canal'] === 'chat'
-            && $request['contact'] === '+262639444555'
+            && $request['contact'] === ''
             && $request['texte'] === 'Bonjour'
-            && $request['conversation'] === 'chat:abc');
+            && $request['conversation'] === 'chat:abc'
+            && $request['contexte'] === "Type : chat\nVisiteur : Salut");
     }
 
     public function test_a_refusal_is_kept_with_its_reason(): void

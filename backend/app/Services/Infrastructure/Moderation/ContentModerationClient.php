@@ -12,7 +12,8 @@ use Throwable;
 
 /**
  * Has a text written by the assistant read by the moderator of picha-vps (moderation_vps.relire, behind a small local
- * HTTP point) before a person gets it. Not configured: nothing changes. Configured but silent, in error or unclear:
+ * HTTP point) before a person gets it. The context (ModerationContextBuilder) tells the moderator what was asked, so it
+ * never has to look the contact up elsewhere. Not configured: nothing changes. Configured but silent, in error or unclear:
  * the text is refused.
  */
 class ContentModerationClient
@@ -27,7 +28,7 @@ class ContentModerationClient
         return (bool) $this->config->get('services.moderation.enabled', false) && $this->url() !== '' && $this->key() !== '';
     }
 
-    public function review(string $source, string $channel, string $contact, string $text, ?string $conversation = null): ModerationDecisionDTO
+    public function review(string $source, string $channel, string $contact, string $text, ?string $conversation = null, string $context = ''): ModerationDecisionDTO
     {
         if (! $this->isEnabled()) {
             return new ModerationDecisionDTO(allowed: true, reason: 'moderation not configured');
@@ -45,6 +46,7 @@ class ContentModerationClient
                     'contact' => $contact,
                     'texte' => mb_substr($text, 0, 4000),
                     'conversation' => $conversation,
+                    'contexte' => $context,
                 ]);
         } catch (Throwable $exception) {
             return $this->refused($source, 'moderator unreachable', $exception->getMessage());
