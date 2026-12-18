@@ -2,7 +2,9 @@
 import {ReactNode} from "react";
 import {legalEntity as e} from "./legalEntity.ts";
 
-export type LegalSlug = "mentions-legales" | "cgu" | "cgv" | "confidentialite" | "cookies";
+import {LegalSlug} from "./legalSlugs.ts";
+
+export type {LegalSlug};
 
 export interface LegalDocument {
     slug: LegalSlug;

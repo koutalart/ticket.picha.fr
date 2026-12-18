@@ -1,4 +1,4 @@
-import {LoaderFunctionArgs, redirect} from "react-router";
+import {data, LoaderFunctionArgs, redirect} from "react-router";
 import {promoCodeClientPublic} from "../api/promo-code.client.ts";
 import {getEventPublicQuery} from "../queries/useGetEventPublic.ts";
 import {getQueryClient} from "../utilites/ssrQueryClient.ts";
@@ -6,7 +6,7 @@ import {getEventQuestionsPublicQuery} from "../queries/useGetEventQuestionsPubli
 import {getHighlightedPromoQuery, normalizeHighlightedPromoCode} from "../queries/getHighlightedPromoQuery.ts";
 import {isEmbeddedRegistrationEnabled, isFreeEvent} from "../utilites/embeddedRegistration.ts";
 
-export const publicEventRouteLoader = async ({params, request}: LoaderFunctionArgs) => {
+export const loadPublicEvent = async ({params, request}: LoaderFunctionArgs) => {
     try {
         const url = new URL(request.url);
         const queryParams = new URLSearchParams(url.search);
@@ -58,4 +58,10 @@ export const publicEventRouteLoader = async ({params, request}: LoaderFunctionAr
         console.error(error);
         throw error;
     }
+};
+
+export const publicEventRouteLoader = async (args: LoaderFunctionArgs) => {
+    const result = await loadPublicEvent(args);
+
+    return result.event ? result : data(result, {status: 404});
 };

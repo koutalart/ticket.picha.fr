@@ -1,10 +1,10 @@
-import {LoaderFunctionArgs, redirect} from "react-router";
+import {data, LoaderFunctionArgs, redirect} from "react-router";
 import {getQueryClient} from "../utilites/ssrQueryClient.ts";
 import {getOrganizerPublicQuery} from "../queries/useGetOrganizerPublic.ts";
 import {getOrganizerPublicEventsQuery} from "../queries/useGetOrganizerEventsPublic.ts";
 import {EventStatus, QueryFilterOperator} from "../types.ts";
 
-export const publicOrganizerRouteLoader = async ({params, request}: LoaderFunctionArgs) => {
+export const loadPublicOrganizer = async ({params, request}: LoaderFunctionArgs) => {
     const {organizerId, organizerSlug} = params;
     const url = new URL(request.url);
     const queryParams = new URLSearchParams(url.search);
@@ -70,3 +70,9 @@ export const publicOrganizerRouteLoader = async ({params, request}: LoaderFuncti
         throw error;
     }
 }
+
+export const publicOrganizerRouteLoader = async (args: LoaderFunctionArgs) => {
+    const result = await loadPublicOrganizer(args);
+
+    return result.organizer ? result : data(result, {status: 404});
+};

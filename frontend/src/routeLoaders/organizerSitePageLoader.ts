@@ -1,6 +1,6 @@
-import {publicEventRouteLoader} from "./publicEventRouteLoader.ts";
-import {LoaderFunctionArgs} from "react-router";
-import {publicOrganizerRouteLoader} from "./publicOrganizerRouteLoader.ts";
+import {loadPublicEvent} from "./publicEventRouteLoader.ts";
+import {data, LoaderFunctionArgs} from "react-router";
+import {loadPublicOrganizer} from "./publicOrganizerRouteLoader.ts";
 import {getQueryClient} from "../utilites/ssrQueryClient.ts";
 import {getOrganizerPublicEventsQuery} from "../queries/useGetOrganizerEventsPublic.ts";
 import {getCustomDomainOrganizer} from "../utilites/customDomain.ts";
@@ -19,10 +19,10 @@ const loadSitePage = async (
     siteBasePath?: string,
     siteOrigin?: string,
 ) => {
-    const data = await publicOrganizerRouteLoader({...args, params: {organizerId, organizerSlug}});
+    const organizerPage = await loadPublicOrganizer({...args, params: {organizerId, organizerSlug}});
 
     let pastEventsData = null;
-    if (sitePage === 'evenements' && data?.organizer) {
+    if (sitePage === 'evenements' && organizerPage.organizer) {
         pastEventsData = await getQueryClient().fetchQuery(getOrganizerPublicEventsQuery(organizerId, {
             pageNumber: 1,
             perPage: 12,
@@ -35,7 +35,9 @@ const loadSitePage = async (
         }));
     }
 
-    return {...data, sitePage, siteBasePath, siteOrigin, pastEventsData};
+    const result = {...organizerPage, sitePage, siteBasePath, siteOrigin, pastEventsData};
+
+    return organizerPage.organizer ? result : data(result, {status: 404});
 };
 
 export const customDomainHomeLoader = async (args: LoaderFunctionArgs) => {
@@ -46,7 +48,7 @@ export const customDomainHomeLoader = async (args: LoaderFunctionArgs) => {
 
     const currentEvent = organizer.current_event;
     if (currentEvent && !new URL(args.request.url).searchParams.has('accueil')) {
-        const eventPage = await publicEventRouteLoader({
+        const eventPage = await loadPublicEvent({
             ...args,
             params: {eventId: String(currentEvent.id), eventSlug: currentEvent.slug},
         });
