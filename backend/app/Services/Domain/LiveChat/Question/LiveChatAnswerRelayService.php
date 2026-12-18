@@ -30,6 +30,7 @@ use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\LiveChat\Knowledge\EventAssistantKnowledgeService;
 use HiEvents\Services\Domain\LiveChat\LiveChatReplyGenerator;
 use HiEvents\Services\Domain\LiveChat\LiveChatService;
+use HiEvents\Services\Domain\Moderation\ModerationContextBuilder;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
 use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
@@ -58,6 +59,7 @@ class LiveChatAnswerRelayService
         private readonly Mailer $mailer,
         private readonly LoggerInterface $logger,
         private readonly ContentModerationClient $moderation,
+        private readonly ModerationContextBuilder $moderationContext,
     ) {}
 
     public function relay(int $questionId): bool
@@ -152,7 +154,7 @@ class LiveChatAnswerRelayService
             return;
         }
 
-        if (! $this->moderation->review('billetterie-relais', 'email', $email, $intro."\n".$text, 'question:'.$question->getId())->allowed) {
+        if (! $this->moderation->review('billetterie-relais', 'email', $email, $intro."\n".$text, 'question:'.$question->getId(), $this->moderationContext->forRelay($question))->allowed) {
             $this->logger->warning('Live chat answer: e-mail to the visitor held by the moderator', [
                 'live_chat_question_id' => $question->getId(),
             ]);
