@@ -19,12 +19,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 class EventDailyReportTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const LINE_NUMBER = '+262639000000';
 
@@ -80,6 +82,8 @@ class EventDailyReportTest extends TestCase
                 return 'provider-'.count($this->sent);
             });
         });
+
+        $this->relaySmsQueueToGateway();
     }
 
     protected function tearDown(): void
