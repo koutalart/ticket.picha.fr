@@ -51,6 +51,7 @@ use HiEvents\Services\Domain\LiveChat\TicketResend\DTO\LiveChatTicketResendReply
 use HiEvents\Services\Domain\LiveChat\TicketResend\LiveChatTicketResendService;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantEventInfoDTO;
 use HiEvents\Services\Domain\Sms\SmsAssistantEventCatalogService;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
 use HiEvents\Services\Infrastructure\UneAnicka\DTO\UneAnickaDecisionDTO;
 use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
 use Illuminate\Cache\RateLimiter;
@@ -155,6 +156,7 @@ class LiveChatService
         private readonly LiveChatTicketResendService $ticketResendService,
         private readonly LiveChatPromoContextBuilder $promoContextBuilder,
         private readonly ?UneAnickaClient $router = null,
+        private readonly ?ContentModerationClient $moderation = null,
     ) {}
 
     public function getConfig(int $organizerId, ?int $eventId = null): LiveChatConfigDTO
@@ -1059,21 +1061,20 @@ class LiveChatService
     }
 
     /**
-     * The reply written by the model is checked by the moderator before the visitor sees it.
+     * The reply written by the model is read by the moderator before the visitor sees it.
      */
     private function replyAllowed(LiveChatSessionDomainObject $session, LiveChatReplyDTO $reply): bool
     {
-        if ($this->router === null) {
+        if ($this->moderation === null) {
             return true;
         }
 
-        return $this->router->decide(
+        return $this->moderation->review(
             'billetterie-chat',
-            $this->routerContact($session),
             'chat',
+            $this->routerContact($session),
             $reply->text(),
-            $session->getOrganizerId(),
-            UneAnickaClient::KIND_REPLY,
+            'chat:'.$session->getPublicId(),
         )->allowed;
     }
 

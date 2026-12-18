@@ -13,15 +13,13 @@ use Throwable;
 /**
  * Asks the single decision point of Anicka (une_anicka, behind the central SMS queue) whether an automatic reply may
  * be written to a person: no two systems answer the same person, nobody answers over a human. The question is asked
- * before anything is recorded or mirrored. When the router is off, cannot be reached or answers badly, an automatic
- * reply is refused (and logged): nothing automatic reaches a person without the moderator. A human reply is only
- * reported to the router, so it is never held.
+ * before anything is recorded or mirrored. It decides who speaks, not what is said (see ContentModerationClient).
+ * Turned off: nothing changes. Turned on but unreachable or answering badly: an automatic reply is refused (and
+ * logged). A human reply is only reported to the router, so it is never held.
  */
 class UneAnickaClient
 {
     public const KIND_AUTO = 'auto';
-
-    public const KIND_REPLY = 'reponse';
 
     public const KIND_HUMAN = 'humain';
 
@@ -38,7 +36,7 @@ class UneAnickaClient
     public function decide(string $system, string $contact, string $channel, string $text = '', ?int $organizerId = null, string $kind = self::KIND_AUTO): UneAnickaDecisionDTO
     {
         if (! $this->isEnabled()) {
-            return $this->fallback($kind, 'router disabled', $system);
+            return UneAnickaDecisionDTO::allowedByDefault('router disabled');
         }
 
         if (trim($contact) === '') {

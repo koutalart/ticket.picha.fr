@@ -8,6 +8,8 @@ use HiEvents\DomainObjects\Enums\SmsFileState;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Models\OrganizerSmsSetting;
 use HiEvents\Services\Infrastructure\HttpSms\HttpSmsClient;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\ModerationDecisionDTO;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileMessageDTO;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileResultDTO;
 use HiEvents\Services\Infrastructure\SmsFile\SmsFileClient;
@@ -18,7 +20,7 @@ use Mockery;
 /**
  * Automatic SMS and replies only leave through the moderator. Tests that are not about moderation use a moderator that
  * lets everything through: the central queue hands each urgent SMS to the (mocked) PICHA SMS client of the test, and
- * the single router of Anicka allows every reply.
+ * the single router of Anicka and the moderator allow every reply.
  */
 trait FakesModeration
 {
@@ -49,6 +51,10 @@ trait FakesModeration
 
     protected function allowEveryReplyFromTheRouter(): void
     {
+        $moderation = Mockery::mock(ContentModerationClient::class);
+        $moderation->shouldReceive('review')->andReturn(new ModerationDecisionDTO(allowed: true, reason: 'test'));
+        $this->app->instance(ContentModerationClient::class, $moderation);
+
         $router = Mockery::mock(UneAnickaClient::class);
         $router->shouldReceive('isEnabled')->andReturnTrue();
         $router->shouldReceive('decide')->andReturn(new UneAnickaDecisionDTO(allowed: true, rule: 'OK', reason: 'test'));

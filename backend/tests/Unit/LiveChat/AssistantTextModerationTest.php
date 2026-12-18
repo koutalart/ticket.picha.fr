@@ -24,8 +24,8 @@ use HiEvents\Services\Domain\LiveChat\Question\LiveChatAnswerRelayService;
 use HiEvents\Services\Domain\LiveChat\Refund\Approval\RefundCustomerNotifier;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
-use HiEvents\Services\Infrastructure\UneAnicka\DTO\UneAnickaDecisionDTO;
-use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\ModerationDecisionDTO;
 use Illuminate\Contracts\Mail\Mailer;
 use Mockery;
 use Mockery\MockInterface;
@@ -42,7 +42,7 @@ class AssistantTextModerationTest extends TestCase
 
     private Mailer|MockInterface $mailer;
 
-    private UneAnickaClient|MockInterface $router;
+    private ContentModerationClient|MockInterface $moderation;
 
     private array $sentAs = [];
 
@@ -52,7 +52,7 @@ class AssistantTextModerationTest extends TestCase
 
         $this->sendService = Mockery::mock(SmsSendService::class);
         $this->mailer = Mockery::mock(Mailer::class);
-        $this->router = Mockery::mock(UneAnickaClient::class);
+        $this->moderation = Mockery::mock(ContentModerationClient::class);
     }
 
     public function test_refund_news_written_by_the_assistant_leaves_as_anicka_sms(): void
@@ -77,10 +77,10 @@ class AssistantTextModerationTest extends TestCase
     public function test_refund_news_e_mail_waits_for_the_moderator(): void
     {
         $this->sendService->shouldReceive('send')->andThrow(new SmsGatewayException('refusé'));
-        $this->router->shouldReceive('decide')
+        $this->moderation->shouldReceive('review')
             ->once()
-            ->with('billetterie-email', 'client@example.com', 'email', 'Le dossier avance.', 8, 'reponse')
-            ->andReturn(new UneAnickaDecisionDTO(allowed: false, rule: 'R6', reason: 'à relire'));
+            ->with('billetterie-remboursement', 'email', 'client@example.com', 'Le dossier avance.', 'remboursement:3')
+            ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'à relire'));
         $this->mailer->shouldNotReceive('to');
 
         $channel = $this->notifier()->notify($this->refundRequest(), 'Le dossier avance.', alsoInChat: false, writtenByAssistant: true);
@@ -91,7 +91,7 @@ class AssistantTextModerationTest extends TestCase
     public function test_refund_news_e_mail_leaves_once_the_moderator_agrees(): void
     {
         $this->sendService->shouldReceive('send')->andThrow(new SmsGatewayException('refusé'));
-        $this->router->shouldReceive('decide')->once()->andReturn(new UneAnickaDecisionDTO(allowed: true, rule: 'OK', reason: 'relu'));
+        $this->moderation->shouldReceive('review')->once()->andReturn(new ModerationDecisionDTO(allowed: true, reason: 'relu'));
         $this->mailer->shouldReceive('to->locale->send')->once();
 
         $this->assertSame(
@@ -110,14 +110,14 @@ class AssistantTextModerationTest extends TestCase
 
     public function test_relayed_answer_e_mail_is_held_when_the_moderator_refuses(): void
     {
-        $this->router->shouldReceive('decide')
+        $this->moderation->shouldReceive('review')
             ->once()
-            ->withArgs(fn (string $system, string $contact, string $channel, string $text, ?int $organizerId, string $kind) => $system === 'billetterie-email'
-                && $contact === 'visiteur@example.com'
+            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation) => $source === 'billetterie-relais'
                 && $channel === 'email'
+                && $contact === 'visiteur@example.com'
                 && str_contains($text, 'Oui, il sera là.')
-                && $kind === 'reponse')
-            ->andReturn(UneAnickaDecisionDTO::refusedByDefault('router unreachable'));
+                && $conversation === 'question:5')
+            ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'moderator unreachable'));
         $this->mailer->shouldNotReceive('to');
 
         $this->assertTrue($this->relayService(phone: null, email: 'visiteur@example.com')->relay(5));
@@ -130,7 +130,7 @@ class AssistantTextModerationTest extends TestCase
 
             return new SmsMessageDomainObject;
         });
-        $this->router->shouldNotReceive('decide');
+        $this->moderation->shouldNotReceive('review');
         $this->mailer->shouldNotReceive('to');
     }
 
@@ -159,7 +159,7 @@ class AssistantTextModerationTest extends TestCase
             $locale,
             $this->mailer,
             new NullLogger,
-            $this->router,
+            $this->moderation,
         );
     }
 
@@ -206,7 +206,7 @@ class AssistantTextModerationTest extends TestCase
             $locale,
             $this->mailer,
             new NullLogger,
-            $this->router,
+            $this->moderation,
         );
     }
 }

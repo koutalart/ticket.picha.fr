@@ -53,7 +53,7 @@ class UneAnickaClientTest extends TestCase
 
         Http::fake(['172.22.0.1:8097/*' => Http::response('erreur', 500)]);
         $this->assertFalse($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
-        $this->assertFalse($this->client()->decide('billetterie-chat', 'chat:abc', 'chat', 'Réponse', 8, kind: 'reponse')->allowed);
+
     }
 
     public function test_answer_without_ok_refuses_an_automatic_reply(): void
@@ -63,13 +63,13 @@ class UneAnickaClientTest extends TestCase
         $this->assertFalse($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
     }
 
-    public function test_disabled_router_is_not_called_and_refuses_automatic_replies(): void
+    public function test_router_turned_off_changes_nothing(): void
     {
         config(['services.une_anicka.enabled' => false]);
         Http::fake();
 
-        $this->assertFalse($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
-        $this->assertFalse($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
+        $this->assertTrue($this->client()->decide('billetterie-chat', 'chat:abc', 'chat')->allowed);
+        $this->assertTrue($this->client()->decide('billetterie-assistant', '+262639581657', 'sms')->allowed);
         Http::assertNothingSent();
     }
 

@@ -20,6 +20,8 @@ use HiEvents\Services\Domain\Sms\Team\OrganizerTeamContactService;
 use HiEvents\Services\Infrastructure\AI\ClaudeStructuredOutputClient;
 use HiEvents\Services\Infrastructure\AI\DTO\ClaudeStructuredAnswerDTO;
 use HiEvents\Services\Infrastructure\HttpSms\HttpSmsClient;
+use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\ModerationDecisionDTO;
 use HiEvents\Services\Infrastructure\UneAnicka\DTO\UneAnickaDecisionDTO;
 use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -505,19 +507,16 @@ class LiveChatQuestionFlowTest extends TestCase
 
     public function test_a_reply_refused_by_the_moderator_is_never_shown_and_the_question_goes_to_the_organizer(): void
     {
-        $router = Mockery::mock(UneAnickaClient::class);
-        $router->shouldReceive('decide')
-            ->withArgs(fn (string $system, string $contact, string $channel, string $text = '', ?int $organizerId = null, string $kind = 'auto') => $kind === 'auto')
-            ->andReturn(new UneAnickaDecisionDTO(allowed: true, rule: 'OK', reason: 'permis'));
-        $router->shouldReceive('decide')
+        $moderation = Mockery::mock(ContentModerationClient::class);
+        $moderation->shouldReceive('review')
             ->once()
-            ->withArgs(fn (string $system, string $contact, string $channel, string $text = '', ?int $organizerId = null, string $kind = 'auto') => $system === 'billetterie-chat'
+            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation) => $source === 'billetterie-chat'
+                && $channel === 'chat'
                 && $contact === self::VISITOR
                 && $text === 'Entrée gratuite pour tout le monde ce soir !'
-                && $organizerId === $this->organizerId
-                && $kind === 'reponse')
-            ->andReturn(new UneAnickaDecisionDTO(allowed: false, rule: 'R6', reason: 'promesse non vérifiée'));
-        $this->app->instance(UneAnickaClient::class, $router);
+                && str_starts_with((string) $conversation, 'chat:'))
+            ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'promesse non vérifiée'));
+        $this->app->instance(ContentModerationClient::class, $moderation);
 
         $sessionId = $this->openChatWithContact();
         $this->chatAnswer(['Entrée gratuite pour tout le monde ce soir !']);
