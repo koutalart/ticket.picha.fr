@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Domain\Sms;
 
 use HiEvents\DomainObjects\Enums\SmsFilePriority;
+use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
 use HiEvents\DomainObjects\Enums\SmsMessageDirection;
 use HiEvents\DomainObjects\Generated\OrganizerSmsSettingDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\SmsConversationDomainObjectAbstract;
@@ -48,8 +49,9 @@ class SmsSendService
     ) {}
 
     /**
-     * Sends one SMS now: through the central queue as « urgent » when it is enabled, otherwise straight to sms.picha.fr.
-     * When the queue cannot take it, the SMS goes straight to sms.picha.fr.
+     * Sends one SMS now through the central queue as « urgent ». Only an SMS typed by a person (HUMAN) may go straight
+     * to sms.picha.fr when the queue is off, down or refuses it: anything written by Anicka, a campaign or an automatism
+     * is moderated by the queue, so it is marked failed instead.
      *
      * @throws SmsGatewayNotConfiguredException
      * @throws SmsRecipientOptedOutException
@@ -65,7 +67,36 @@ class SmsSendService
             return $this->sendUrgentThroughFile($message, $prepared);
         }
 
+        if (! self::mayBypassQueue($prepared->sms->authorType)) {
+            $this->failWithoutQueue($message, $prepared, 'SMS queue disabled');
+        }
+
         return $this->sendDirect($message, $prepared);
+    }
+
+    public static function mayBypassQueue(SmsMessageAuthorType $authorType): bool
+    {
+        return $authorType === SmsMessageAuthorType::HUMAN;
+    }
+
+    /**
+     * @throws SmsGatewayException
+     */
+    private function failWithoutQueue(SmsMessageDomainObject $message, PreparedSmsDTO $prepared, string $error): never
+    {
+        $this->logger->warning('Automatic SMS not sent: the central queue could not moderate it', [
+            'organizer_id' => $prepared->sms->organizerId,
+            'sms_message_id' => $message->getId(),
+            'author_type' => $prepared->sms->authorType->name,
+            'error' => $error,
+        ]);
+
+        $this->messageRepository->updateFromArray($message->getId(), [
+            SmsMessageDomainObjectAbstract::STATUS => SmsMessageStatus::FAILED->name,
+            SmsMessageDomainObjectAbstract::ERROR_MESSAGE => mb_substr(__('Not sent: the SMS queue could not check it (:error)', ['error' => $error]), 0, 500),
+        ]);
+
+        throw new SmsGatewayException(__('The SMS could not be sent'));
     }
 
     /**
@@ -184,7 +215,11 @@ class SmsSendService
         try {
             $result = $this->enqueueUrgent($item);
         } catch (SmsFileUnavailableException|SmsFileRejectedException $exception) {
-            $this->logger->warning('SMS queue unavailable for an urgent SMS, sent straight to PICHA SMS', [
+            if (! self::mayBypassQueue($prepared->sms->authorType)) {
+                $this->failWithoutQueue($message, $prepared, $exception->getMessage());
+            }
+
+            $this->logger->warning('SMS queue unavailable for an SMS typed by a person, sent straight to PICHA SMS', [
                 'organizer_id' => $prepared->sms->organizerId,
                 'sms_message_id' => $message->getId(),
                 'error' => $exception->getMessage(),

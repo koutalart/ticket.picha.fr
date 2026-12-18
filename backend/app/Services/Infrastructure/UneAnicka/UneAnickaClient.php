@@ -13,10 +13,18 @@ use Throwable;
 /**
  * Asks the single decision point of Anicka (une_anicka, behind the central SMS queue) whether an automatic reply may
  * be written to a person: no two systems answer the same person, nobody answers over a human. The question is asked
- * before anything is recorded or mirrored. When the router cannot be reached, the reply is allowed (and logged).
+ * before anything is recorded or mirrored. When the router is off, cannot be reached or answers badly, an automatic
+ * reply is refused (and logged): nothing automatic reaches a person without the moderator. A human reply is only
+ * reported to the router, so it is never held.
  */
 class UneAnickaClient
 {
+    public const KIND_AUTO = 'auto';
+
+    public const KIND_REPLY = 'reponse';
+
+    public const KIND_HUMAN = 'humain';
+
     public function __construct(
         private readonly ConfigRepository $config,
         private readonly LoggerInterface $logger,
@@ -27,10 +35,14 @@ class UneAnickaClient
         return (bool) $this->config->get('services.une_anicka.enabled', false) && $this->url() !== '' && $this->key() !== '';
     }
 
-    public function decide(string $system, string $contact, string $channel, string $text = '', ?int $organizerId = null, string $kind = 'auto'): UneAnickaDecisionDTO
+    public function decide(string $system, string $contact, string $channel, string $text = '', ?int $organizerId = null, string $kind = self::KIND_AUTO): UneAnickaDecisionDTO
     {
-        if (! $this->isEnabled() || trim($contact) === '') {
-            return UneAnickaDecisionDTO::allowedByDefault('router disabled');
+        if (! $this->isEnabled()) {
+            return $this->fallback($kind, 'router disabled', $system);
+        }
+
+        if (trim($contact) === '') {
+            return $this->fallback($kind, 'no contact', $system);
         }
 
         try {
@@ -48,19 +60,19 @@ class UneAnickaClient
                     'organisateur' => $organizerId,
                 ]);
         } catch (Throwable $exception) {
-            $this->logger->warning('Une Anicka router unreachable, reply allowed', ['system' => $system, 'error' => $exception->getMessage()]);
+            $this->logger->warning('Une Anicka router unreachable', ['system' => $system, 'error' => $exception->getMessage()]);
 
-            return UneAnickaDecisionDTO::allowedByDefault('router unreachable');
+            return $this->fallback($kind, 'router unreachable', $system);
         }
 
         if (! $response->successful() || ! is_array($response->json())) {
-            $this->logger->warning('Une Anicka router answered badly, reply allowed', ['system' => $system, 'status' => $response->status()]);
+            $this->logger->warning('Une Anicka router answered badly', ['system' => $system, 'status' => $response->status()]);
 
-            return UneAnickaDecisionDTO::allowedByDefault('router error');
+            return $this->fallback($kind, 'router error', $system);
         }
 
         $decision = new UneAnickaDecisionDTO(
-            allowed: (bool) $response->json('ok', true),
+            allowed: $response->json('ok', $kind === self::KIND_HUMAN) === true,
             rule: (string) $response->json('regle', ''),
             reason: (string) $response->json('raison', ''),
         );
@@ -75,6 +87,17 @@ class UneAnickaClient
         }
 
         return $decision;
+    }
+
+    private function fallback(string $kind, string $reason, string $system): UneAnickaDecisionDTO
+    {
+        if ($kind === self::KIND_HUMAN) {
+            return UneAnickaDecisionDTO::allowedByDefault($reason);
+        }
+
+        $this->logger->warning('Une Anicka router could not decide, automatic reply refused', ['system' => $system, 'reason' => $reason]);
+
+        return UneAnickaDecisionDTO::refusedByDefault($reason);
     }
 
     private function url(): string

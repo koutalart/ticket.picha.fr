@@ -51,6 +51,7 @@ use HiEvents\Services\Domain\LiveChat\TicketResend\DTO\LiveChatTicketResendReply
 use HiEvents\Services\Domain\LiveChat\TicketResend\LiveChatTicketResendService;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantEventInfoDTO;
 use HiEvents\Services\Domain\Sms\SmsAssistantEventCatalogService;
+use HiEvents\Services\Infrastructure\UneAnicka\DTO\UneAnickaDecisionDTO;
 use HiEvents\Services\Infrastructure\UneAnicka\UneAnickaClient;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Config\Repository;
@@ -485,11 +486,13 @@ class LiveChatService
             }
         }
 
-        if (! $this->routerAllows($session, $content)) {
+        $routing = $this->routerDecision($session, $content);
+        $moderatorUnavailable = ! $routing->allowed && $routing->rule === '-';
+        if (! $routing->allowed && ! $moderatorUnavailable) {
             return new LiveChatTurnDTO(session: $session, messages: collect([$visitorMessage]));
         }
 
-        if (! $this->generator->isUnderDailyLimit($session->getOrganizerId())) {
+        if (! $moderatorUnavailable && ! $this->generator->isUnderDailyLimit($session->getOrganizerId())) {
             if (! $contactKnown) {
                 return new LiveChatTurnDTO(session: $session, messages: collect([$visitorMessage]), contactFormFallback: true);
             }
@@ -504,7 +507,7 @@ class LiveChatService
             return new LiveChatTurnDTO(session: $session, messages: collect([$visitorMessage, $holding]));
         }
 
-        $reply = $this->reply($session, $settings, $contactKnown, $content, match (true) {
+        $reply = $moderatorUnavailable ? $this->heldReply($session, $content) : $this->reply($session, $settings, $contactKnown, $content, match (true) {
             $contactAgain => 'Ta question à l\'organisateur attend encore son numéro ou son e-mail : redemande-les une seule fois, poliment et autrement que la première fois, en une phrase (le petit formulaire est affiché sous ta réponse).',
             $forwardedWithoutContact => 'Sa question vient de partir chez l\'organisateur sans coordonnées. Une phrase l\'explique automatiquement après ta réponse : ne parle ni de coordonnées ni de transmission.',
             default => null,
@@ -543,6 +546,10 @@ class LiveChatService
                 askContact: ! $contactKnown,
                 reason: $reply->reason,
             );
+        }
+
+        if (! $moderatorUnavailable && $resend === null && ! $this->replyAllowed($session, $reply)) {
+            $reply = $this->heldReply($session, $content);
         }
 
         $declined = $session->getContactDeclinedAt() !== null;
@@ -1039,17 +1046,56 @@ class LiveChatService
 
     /**
      * The single router of Anicka decides whether the assistant may answer: Jo or another channel may already be
-     * talking to this visitor. Held: nothing automatic is written, the router leaves a note and a task for a human.
+     * talking to this visitor. Held by a rule: nothing automatic is written, the router leaves a note and a task for a
+     * human. Refused because the router could not decide (rule « - »): the visitor gets the fixed waiting message.
      */
-    private function routerAllows(LiveChatSessionDomainObject $session, string $content): bool
+    private function routerDecision(LiveChatSessionDomainObject $session, string $content): UneAnickaDecisionDTO
+    {
+        if ($this->router === null) {
+            return UneAnickaDecisionDTO::allowedByDefault('no router');
+        }
+
+        return $this->router->decide('billetterie-chat', $this->routerContact($session), 'chat', $content, $session->getOrganizerId());
+    }
+
+    /**
+     * The reply written by the model is checked by the moderator before the visitor sees it.
+     */
+    private function replyAllowed(LiveChatSessionDomainObject $session, LiveChatReplyDTO $reply): bool
     {
         if ($this->router === null) {
             return true;
         }
 
-        $contact = $session->getVisitorPhone() ?? $session->getVisitorEmail() ?? 'chat:'.$session->getPublicId();
+        return $this->router->decide(
+            'billetterie-chat',
+            $this->routerContact($session),
+            'chat',
+            $reply->text(),
+            $session->getOrganizerId(),
+            UneAnickaClient::KIND_REPLY,
+        )->allowed;
+    }
 
-        return $this->router->decide('billetterie-chat', $contact, 'chat', $content, $session->getOrganizerId())->allowed;
+    private function routerContact(LiveChatSessionDomainObject $session): string
+    {
+        return $session->getVisitorPhone() ?? $session->getVisitorEmail() ?? 'chat:'.$session->getPublicId();
+    }
+
+    /**
+     * Fixed waiting message, and the question of the visitor goes to the organizer.
+     */
+    private function heldReply(LiveChatSessionDomainObject $session, string $content): LiveChatReplyDTO
+    {
+        $replies = $this->isTutoiement($session->getOrganizerId()) ? self::HOLDING_REPLIES_TU : self::HOLDING_REPLIES_VOUS;
+
+        return new LiveChatReplyDTO(
+            messages: [$replies[$session->getVisitorMessageCount() % count($replies)]],
+            needsFollowUp: false,
+            askContact: false,
+            reason: __('reply held by the moderator'),
+            questionForOrganizer: $content,
+        );
     }
 
     /**

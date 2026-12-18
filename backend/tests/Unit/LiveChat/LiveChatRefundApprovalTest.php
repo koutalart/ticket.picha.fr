@@ -40,6 +40,7 @@ use Mockery\MockInterface;
 use Stripe\Refund;
 use Stripe\StripeClient;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 /**
@@ -49,6 +50,7 @@ class LiveChatRefundApprovalTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const BUYER_EMAIL = 'Awa.Said@Example.com';
 
@@ -126,6 +128,9 @@ class LiveChatRefundApprovalTest extends TestCase
 
         Bus::fake([SendSmsInboundAlertJob::class]);
         Mail::fake();
+
+        $this->relaySmsQueueToGateway();
+        $this->allowEveryReplyFromTheRouter();
     }
 
     private const LINE_NUMBER = '+262639000000';

@@ -310,7 +310,7 @@ class RefundApprovalService
             $this->customerNotifier->locale($request),
         );
 
-        $channel = $this->customerNotifier->notify($request, $text);
+        $channel = $this->customerNotifier->notify($request, $text, writtenByAssistant: true);
         $this->log($request, self::ACTION_CUSTOMER_NOTIFIED, details: 'update '.$number.($channel !== null ? ' by '.$channel : ', unreachable'));
 
         return true;

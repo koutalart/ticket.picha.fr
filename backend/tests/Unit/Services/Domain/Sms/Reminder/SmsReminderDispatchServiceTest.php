@@ -211,6 +211,30 @@ class SmsReminderDispatchServiceTest extends TestCase
         $this->assertSame(['id' => 70, 'status' => 'PROCESSING'], $doneWhere);
     }
 
+    public function test_nothing_is_started_or_sent_between_21_30_and_7_in_the_timezone_of_the_event(): void
+    {
+        Carbon::setTestNow('2026-10-24 03:30:00');
+        $campaign = $this->campaign();
+        $this->expectCampaigns(due: [$campaign], processing: [$campaign]);
+        $this->sendService->shouldNotReceive('send');
+
+        $result = $this->service->dispatchDue();
+
+        $this->assertSame(0, $result->startedReminders);
+        $this->assertSame(0, $result->sent);
+        $this->assertSame([], $this->campaignUpdates);
+    }
+
+    public function test_a_reminder_due_at_21_30_waits(): void
+    {
+        Carbon::setTestNow('2026-10-24 18:30:00');
+        $campaign = $this->campaign();
+        $this->expectCampaigns(due: [$campaign], processing: [$campaign]);
+        $this->sendService->shouldNotReceive('send');
+
+        $this->assertSame(0, $this->service->dispatchDue()->sent);
+    }
+
     public function test_the_personal_link_goes_alone_in_a_second_sms_right_after_the_text(): void
     {
         $campaign = $this->campaign()->setMessage("{prenom}, c'est demain ! {evenement} à {heure}. Gérer ma venue : {lien}");
