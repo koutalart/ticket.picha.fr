@@ -136,6 +136,7 @@ class TicketDataFactory
                 $settings?->getTicketCardDesign(),
                 (string) config('filesystems.private'),
             ),
+            partnerLogo: $this->readImage($event->getImages(), ImageType::EVENT_FOOTER_PARTNER_LOGO),
         );
     }
 

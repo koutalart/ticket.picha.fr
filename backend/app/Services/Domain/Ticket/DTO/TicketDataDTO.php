@@ -31,5 +31,6 @@ class TicketDataDTO extends BaseDataObject
         public readonly ?string $footerLogo = null,
         public readonly ?TicketCardDesignDTO $cardDesign = null,
         public readonly bool $showSeller = true,
+        public readonly ?string $partnerLogo = null,
     ) {}
 }
