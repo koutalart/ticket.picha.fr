@@ -27,6 +27,8 @@ class AnickaMemoryReaderTest extends TestCase
         File::makeDirectory($this->root.'/anicka', 0755, true);
         File::put($this->root.'/anicka/personnalite.md', "Je suis Anicka, brève et chaleureuse.\nJo : jo@example.com, +262 639 00 00 00.\nJe ne dis jamais « l'équipe ».\n");
         File::put($this->root.'/anicka/ecriture.md', "Pas de tirets.\n");
+        File::makeDirectory($this->root.'/picha', 0755, true);
+        File::put($this->root.'/picha/public.md', "Billetterie gratuite pour l'organisateur.\nContact : jo@example.com\n");
         config(['services.anicka_memory.path' => $this->root]);
     }
 
@@ -55,6 +57,13 @@ class AnickaMemoryReaderTest extends TestCase
         $this->assertSame('Finale le 12/12, portes à 12h.', $reader->publicNotesForOrganizer(4));
         $this->assertNull($reader->publicNotesForOrganizer(5));
         $this->assertNull($reader->publicNotesForOrganizer(99));
+    }
+
+    public function test_the_picha_offer_is_read_without_private_lines(): void
+    {
+        $picha = $this->app->make(AnickaMemoryReader::class)->pichaPublic();
+
+        $this->assertSame("Billetterie gratuite pour l'organisateur.", $picha);
     }
 
     public function test_nothing_without_the_memory(): void
