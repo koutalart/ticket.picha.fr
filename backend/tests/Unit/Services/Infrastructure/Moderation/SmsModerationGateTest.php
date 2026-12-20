@@ -172,6 +172,60 @@ class SmsModerationGateTest extends TestCase
         $moderation->shouldNotHaveReceived('reviewRequired');
     }
 
+    public function test_a_corrected_text_is_the_one_sent(): void
+    {
+        $this->fakeSmsModerator(corrected: 'Oui, on vous attend samedi.');
+
+        $decision = $this->gate()->review('+262639111111', 'Oui a samedi');
+
+        $this->assertTrue($decision->allowed);
+        $this->assertSame('Oui, on vous attend samedi.', $decision->text);
+        $this->assertSame('Oui, on vous attend samedi.', $this->gate()->review('+262639111111', 'Oui, on vous attend samedi.')->text);
+    }
+
+    public function test_a_corrected_template_gets_each_recipient_back(): void
+    {
+        $moderation = $this->fakeSmsModerator(corrected: 'Bonjour {prenom}, on vous attend samedi à 20h !');
+
+        $decisions = $this->gate()->reviewMany([
+            ['+262639111111', 'Bonjour Paul, on vous attend samedi !', $this->reminder()],
+            ['+262639222222', 'Bonjour Anaïs, on vous attend samedi !', $this->reminder()],
+        ]);
+
+        $this->assertSame('Bonjour Paul, on vous attend samedi à 20h !', $decisions[0]->text);
+        $this->assertSame('Bonjour Anaïs, on vous attend samedi à 20h !', $decisions[1]->text);
+        $moderation->shouldHaveReceived('reviewRequired')->once();
+    }
+
+    public function test_a_corrected_template_needing_an_unknown_value_is_not_sent(): void
+    {
+        $this->fakeSmsModerator(corrected: 'Bonjour {prenom}, votre billet : {lien}');
+
+        $decision = $this->gate()->review('+262639111111', 'Bonjour Paul, on vous attend samedi !', $this->reminder());
+
+        $this->assertFalse($decision->allowed);
+        Event::assertDispatched(SmsModerationRefusedEvent::class);
+    }
+
+    public function test_a_correction_of_a_shared_text_never_carries_another_recipient_link(): void
+    {
+        $moderation = Mockery::mock(ContentModerationClient::class);
+        $moderation->shouldReceive('reviewRequired')->andReturnUsing(fn (...$args) => new ModerationDecisionDTO(
+            allowed: true,
+            reason: '',
+            text: str_replace('billet :', 'billet est ici :', $args[3]),
+        ));
+        $this->app->instance(ContentModerationClient::class, $moderation);
+        config(['services.moderation.sms_enabled' => true]);
+        $automatic = new SmsModerationContextDTO(shared: true);
+
+        $first = $this->gate()->review('+262639111111', 'Votre billet : https://t.picha.fr/aaa', $automatic);
+        $second = $this->gate()->review('+262639222222', 'Votre billet : https://t.picha.fr/bbb', $automatic);
+
+        $this->assertSame('Votre billet est ici : https://t.picha.fr/aaa', $first->text);
+        $this->assertSame('Votre billet est ici : https://t.picha.fr/bbb', $second->text);
+    }
+
     public function test_mask_replaces_links_numbers_and_emails(): void
     {
         $this->assertSame(

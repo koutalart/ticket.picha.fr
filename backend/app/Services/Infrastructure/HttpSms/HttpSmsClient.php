@@ -20,7 +20,8 @@ class HttpSmsClient
     ) {}
 
     /**
-     * The SMS is read by the moderator first (SmsModerationGate): refused, nothing leaves.
+     * The SMS is read by the moderator first (SmsModerationGate): refused, nothing leaves; corrected, the corrected
+     * version leaves.
      *
      * @throws SmsModerationRefusedException
      * @throws SmsGatewayException
@@ -31,6 +32,8 @@ class HttpSmsClient
         if (! $decision->allowed) {
             throw new SmsModerationRefusedException(__('Not sent, held by the moderator: :reason', ['reason' => $decision->reason]));
         }
+
+        $content = $decision->text ?? $content;
 
         $response = $this->send($apiKey, fn (PendingRequest $request) => $request->post($this->url('messages/send'), [
             'from' => $from,

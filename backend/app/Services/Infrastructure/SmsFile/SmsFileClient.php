@@ -48,9 +48,10 @@ class SmsFileClient
             return SmsFileResultDTO::heldByModeration($sms->ref, $decision->reason);
         }
 
-        $response = $this->call('POST', 'v1/sms', $sms->payload(), (int) $this->config->get('services.sms_file.timeout_seconds', 10));
+        $sent = $this->asCorrected($sms, $decision->text);
+        $response = $this->call('POST', 'v1/sms', $sent->payload(), (int) $this->config->get('services.sms_file.timeout_seconds', 10));
 
-        return $this->result((array) $response->json());
+        return $this->withCorrection($this->result((array) $response->json()), $sms, $sent);
     }
 
     /**
@@ -77,7 +78,7 @@ class SmsFileClient
         $allowed = [];
         foreach ($messages as $index => $sms) {
             if ($decisions[$index]->allowed) {
-                $allowed[$index] = $sms;
+                $allowed[$index] = $this->asCorrected($sms, $decisions[$index]->text);
             } else {
                 $results[$index] = SmsFileResultDTO::heldByModeration($sms->ref, $decisions[$index]->reason);
             }
@@ -99,13 +100,26 @@ class SmsFileClient
             $rows = array_values($rows);
             foreach (array_keys($allowed) as $position => $index) {
                 $row = $rows[$position];
-                $results[$index] = $this->result(is_array($row) ? $row : []);
+                $results[$index] = $this->withCorrection($this->result(is_array($row) ? $row : []), $messages[$index], $allowed[$index]);
             }
         }
 
         ksort($results);
 
         return array_values($results);
+    }
+
+    /**
+     * The SMS as the moderator wants it sent: corrected when it changed the text.
+     */
+    private function asCorrected(SmsFileMessageDTO $sms, ?string $text): SmsFileMessageDTO
+    {
+        return $text !== null && $text !== $sms->text ? $sms->withText($text) : $sms;
+    }
+
+    private function withCorrection(SmsFileResultDTO $result, SmsFileMessageDTO $original, SmsFileMessageDTO $sent): SmsFileResultDTO
+    {
+        return $sent->text !== $original->text ? $result->withCorrectedText($sent->text) : $result;
     }
 
     private function gate(): SmsModerationGate

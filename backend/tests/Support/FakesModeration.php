@@ -36,6 +36,7 @@ trait FakesModeration
             if (! $decision->allowed) {
                 return SmsFileResultDTO::heldByModeration($sms->ref, $decision->reason);
             }
+            $sent = $decision->text !== null && $decision->text !== $sms->text ? $sms->withText($decision->text) : $sms;
 
             $apiKey = (string) OrganizerSmsSetting::query()->where('from_number', $sms->from)->whereNotNull('api_key')->value('api_key');
 
@@ -44,14 +45,16 @@ trait FakesModeration
                     apiKey: $apiKey,
                     from: $sms->from,
                     to: $sms->to,
-                    content: $sms->text,
+                    content: $sent->text,
                     requestId: $sms->ref,
                 );
             } catch (SmsGatewayException $exception) {
                 return new SmsFileResultDTO(id: random_int(1, PHP_INT_MAX), state: SmsFileState::FAILED, ref: $sms->ref, reason: $exception->getMessage());
             }
 
-            return new SmsFileResultDTO(id: random_int(1, PHP_INT_MAX), state: SmsFileState::SUBMITTED, providerMessageId: $providerId, ref: $sms->ref);
+            $result = new SmsFileResultDTO(id: random_int(1, PHP_INT_MAX), state: SmsFileState::SUBMITTED, providerMessageId: $providerId, ref: $sms->ref);
+
+            return $sent === $sms ? $result : $result->withCorrectedText($sent->text);
         });
 
         $this->app->instance(SmsFileClient::class, $queue);
@@ -75,14 +78,14 @@ trait FakesModeration
      * Turns the SMS moderation on with a moderator that always gives this answer. The mock is returned so a test can
      * count the readings.
      */
-    protected function fakeSmsModerator(bool $allowed = true, string $reason = 'test', bool $unavailable = false): MockInterface
+    protected function fakeSmsModerator(bool $allowed = true, string $reason = 'test', bool $unavailable = false, ?string $corrected = null): MockInterface
     {
         config(['services.moderation.sms_enabled' => true]);
 
         $moderation = Mockery::mock(ContentModerationClient::class);
         $moderation->shouldReceive('isEnabled', 'isConfigured')->andReturnTrue();
         $moderation->shouldReceive('review', 'reviewRequired')
-            ->andReturn(new ModerationDecisionDTO(allowed: $allowed, reason: $reason, unavailable: $unavailable));
+            ->andReturn(new ModerationDecisionDTO(allowed: $allowed, reason: $reason, unavailable: $unavailable, text: $corrected));
         $this->app->instance(ContentModerationClient::class, $moderation);
         $this->app->forgetInstance(SmsModerationGate::class);
 

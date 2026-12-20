@@ -54,6 +54,7 @@ class SmsFileStatusService
         $attributes = [
             ...($result->id > 0 ? [SmsMessageDomainObjectAbstract::QUEUE_MESSAGE_ID => $result->id] : []),
             SmsMessageDomainObjectAbstract::QUEUE_CHECKED_AT => Carbon::now('UTC')->toDateTimeString(),
+            ...($result->correctedText !== null ? [SmsMessageDomainObjectAbstract::CONTENT => $result->correctedText] : []),
         ];
 
         if ($result->providerMessageId !== null && $currentProviderId === null) {

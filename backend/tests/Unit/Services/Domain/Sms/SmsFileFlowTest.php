@@ -468,6 +468,17 @@ class SmsFileFlowTest extends TestCase
         $moderation->shouldHaveReceived('reviewRequired')->once();
     }
 
+    public function test_sms_corrected_by_the_moderator_leaves_and_is_recorded_in_its_corrected_version(): void
+    {
+        $this->fakeSmsModerator(corrected: 'Merci pour votre achat, à samedi !');
+        Http::fake([self::FILE_URL.'/v1/sms' => Http::response(['id' => 777, 'etat' => 'soumis', 'id_sms_picha' => 'picha-777', 'ref' => 'x'], 201)]);
+
+        $message = app(SmsSendService::class)->send(new SendSmsDTO(organizerId: $this->organizerId, phone: '0639123456', content: 'Merci pour votre achat', authorType: SmsMessageAuthorType::AUTOMATIC));
+
+        Http::assertSent(fn (Request $request) => $request['texte'] === 'Merci pour votre achat, à samedi !');
+        $this->assertSame('Merci pour votre achat, à samedi !', SmsMessage::find($message->getId())->content);
+    }
+
     public function test_automatic_sms_held_because_the_moderator_is_down_leaves_by_no_way(): void
     {
         $this->fakeSmsModerator(allowed: false, reason: 'moderator unreachable', unavailable: true);

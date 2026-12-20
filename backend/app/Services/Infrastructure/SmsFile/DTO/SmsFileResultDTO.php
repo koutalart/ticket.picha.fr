@@ -18,7 +18,26 @@ class SmsFileResultDTO extends BaseDataObject
         public readonly bool $duplicate = false,
         public readonly ?int $organizerId = null,
         public readonly bool $heldByModeration = false,
+        public readonly ?string $correctedText = null,
     ) {}
+
+    /**
+     * The same result, for an SMS the moderator corrected: the text that really left.
+     */
+    public function withCorrectedText(string $text): self
+    {
+        return new self(
+            id: $this->id,
+            state: $this->state,
+            providerMessageId: $this->providerMessageId,
+            ref: $this->ref,
+            reason: $this->reason,
+            duplicate: $this->duplicate,
+            organizerId: $this->organizerId,
+            heldByModeration: $this->heldByModeration,
+            correctedText: $text,
+        );
+    }
 
     /**
      * An SMS the moderator refused: it never reached the queue (no queue id).

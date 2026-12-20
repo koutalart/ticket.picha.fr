@@ -21,6 +21,20 @@ class SmsFileMessageDTO extends BaseDataObject
         public readonly ?SmsModerationContextDTO $moderation = null,
     ) {}
 
+    public function withText(string $text): self
+    {
+        return new self(
+            organizerId: $this->organizerId,
+            from: $this->from,
+            to: $this->to,
+            text: $text,
+            priority: $this->priority,
+            ref: $this->ref,
+            campaign: $this->campaign,
+            moderation: $this->moderation,
+        );
+    }
+
     public function payload(): array
     {
         return array_filter([

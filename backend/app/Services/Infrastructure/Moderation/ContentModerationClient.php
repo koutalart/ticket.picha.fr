@@ -13,7 +13,8 @@ use Throwable;
 /**
  * Has a text written by the assistant read by the moderator of picha-vps (moderation_vps.relire, behind a small local
  * HTTP point) before a person gets it. Not configured: nothing changes, except for reviewRequired (SMS), which then
- * refuses. Configured but silent, in error or unclear: the text is refused.
+ * refuses. Configured but silent, in error or unclear: the text is refused. Allowed: text is the version the moderator
+ * wants sent (it may have corrected it), null when it gave none.
  */
 class ContentModerationClient
 {
@@ -76,7 +77,13 @@ class ContentModerationClient
             return $this->refused($source, (string) ($response->json('raison') ?: 'refused by the moderator'));
         }
 
-        return new ModerationDecisionDTO(allowed: true, reason: (string) $response->json('raison', ''));
+        $corrected = $response->json('texte');
+
+        return new ModerationDecisionDTO(
+            allowed: true,
+            reason: (string) $response->json('raison', ''),
+            text: is_string($corrected) && trim($corrected) !== '' ? trim($corrected) : null,
+        );
     }
 
     private function refused(string $source, string $reason, ?string $error = null, bool $unavailable = false): ModerationDecisionDTO
