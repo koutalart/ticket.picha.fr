@@ -40,7 +40,7 @@ import {
 } from "../../../../utilites/productCategoryFilter.ts";
 import {eventsClientPublic} from "../../../../api/event.client.ts";
 import {promoCodeClientPublic} from "../../../../api/promo-code.client.ts";
-import {IconChevronRight, IconX} from "@tabler/icons-react"
+import {IconChevronRight, IconLock, IconX} from "@tabler/icons-react"
 import {getSessionIdentifier} from "../../../../utilites/sessionIdentifier.ts";
 import {Constants} from "../../../../constants.ts";
 import {applyRequiredProducts, isEnforceableRequiredProduct, isRequiredPerTicket} from "../../../../utilites/requiredProducts.ts";
@@ -722,6 +722,12 @@ const SelectProducts = (props: SelectProductsProps) => {
                                 loading={productMutation.isPending}>
                             {props.continueButtonText || event?.settings?.continue_button_text || t`Continue`}
                         </Button>
+                        <p className={'hi-checkout-reassurance'}>
+                            <IconLock size={12}/>
+                            {event?.organizer?.name
+                                ? t`Secure payment, e-ticket sent by e-mail right after your order. Official ticketing of ${event.organizer.name}.`
+                                : t`Secure payment, e-ticket sent by e-mail right after your order.`}
+                        </p>
                     </div>
                 </form>
             )}

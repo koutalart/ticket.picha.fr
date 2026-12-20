@@ -213,7 +213,11 @@ async function main() {
         const events = eventsResponse.ok ? (await eventsResponse.json()).data : [];
         const hasServices = (organizerData?.site_content?.services || []).length > 0;
 
-        const pages = ['', 'evenements', 'a-propos', ...(hasServices ? ['services'] : []), 'partenaires', 'contact'];
+        const customPaths = (organizerData?.site_content?.sitemap_paths || [])
+            .filter((path) => typeof path === 'string' && /^[a-z0-9-]*$/i.test(path));
+        const pages = customPaths.length > 0
+            ? customPaths
+            : ['', 'evenements', 'a-propos', ...(hasServices ? ['services'] : []), 'partenaires', 'contact'];
         const urls = [
             ...pages.map((page) => ({loc: `${origin}/${page}`, priority: page === '' ? '1.0' : '0.7', changefreq: 'weekly'})),
             ...events.flatMap((event) => [
