@@ -8,6 +8,7 @@ use HiEvents\DataTransferObjects\AddressDTO;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
+use HiEvents\DomainObjects\Enums\QuestionTypeEnum;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\ProductCategoryDomainObject;
 use HiEvents\DomainObjects\Status\EventStatus;
@@ -77,7 +78,10 @@ class CreateDraftEventHandler
 
             $questionIds = array_map(
                 fn (DraftQuestionDTO $question) => $this->createQuestion($event, $question),
-                $data->questions,
+                array_filter(
+                    $data->questions,
+                    fn (DraftQuestionDTO $question) => $question->type !== QuestionTypeEnum::PHONE,
+                ),
             );
 
             return new CreatedDraftEventDTO(

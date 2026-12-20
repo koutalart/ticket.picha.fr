@@ -87,6 +87,8 @@ export interface HomepageThemeSettings {
     hero_title?: string;
     hero_subtitle?: string;
     hero_tagline?: string;
+    waves?: boolean;
+    waves_footer_color?: string;
 }
 
 export interface LoginResponse {

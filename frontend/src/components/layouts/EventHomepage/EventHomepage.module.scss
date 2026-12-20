@@ -1727,3 +1727,43 @@ $transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 .fullscreenTopBar:has(img[data-plate="light"]) {
   mix-blend-mode: screen;
 }
+
+.coverWave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+  width: 100%;
+  height: clamp(18px, 4vw, 40px);
+  color: var(--content-bg-color);
+  pointer-events: none;
+}
+
+.wavesFooter {
+  --waves-footer-color: var(--primary-text-color);
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.78);
+
+  .footerSection {
+    background-color: var(--waves-footer-color);
+    color: inherit;
+    padding-top: 24px;
+
+    --secondary-color: rgba(255, 255, 255, 0.78);
+    --secondary-text-color: rgba(255, 255, 255, 0.78);
+    --primary-text-color: #ffffff;
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+.wavesFooterWave {
+  display: block;
+  width: 100%;
+  height: clamp(28px, 5vw, 60px);
+  margin-bottom: -1px;
+  color: var(--waves-footer-color);
+}

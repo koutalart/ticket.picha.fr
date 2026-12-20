@@ -242,6 +242,8 @@ export function validateThemeSettings(
         hero_title: settings.hero_title || undefined,
         hero_subtitle: settings.hero_subtitle || undefined,
         hero_tagline: settings.hero_tagline || undefined,
+        waves: settings.waves || undefined,
+        waves_footer_color: settings.waves_footer_color || undefined,
     };
 }
 

@@ -35,7 +35,7 @@ class CreateDraftEventHandlerTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_it_creates_a_draft_with_buyer_paid_fees_tickets_and_order_questions(): void
+    public function test_it_creates_a_draft_with_buyer_paid_fees_tickets_and_order_questions_without_a_second_phone_question(): void
     {
         $createEvent = Mockery::mock(CreateEventHandler::class);
         $createProduct = Mockery::mock(CreateProductHandler::class);
@@ -91,6 +91,7 @@ class CreateDraftEventHandlerTest extends TestCase
                 new DraftTicketDTO(title: 'Invitation', price: 0),
             ],
             questions: [
+                new DraftQuestionDTO(title: 'Téléphone', type: QuestionTypeEnum::PHONE, required: true),
                 new DraftQuestionDTO(title: 'Repas', type: QuestionTypeEnum::RADIO, required: true, options: ['Viande', 'Poisson']),
             ],
             venue_name: 'Pôle culturel',
