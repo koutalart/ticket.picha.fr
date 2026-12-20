@@ -12,8 +12,8 @@ use Throwable;
 
 /**
  * Has a text written by the assistant read by the moderator of picha-vps (moderation_vps.relire, behind a small local
- * HTTP point) before a person gets it. Not configured: nothing changes. Configured but silent, in error or unclear:
- * the text is refused.
+ * HTTP point) before a person gets it. Not configured: nothing changes, except for reviewRequired (SMS), which then
+ * refuses. Configured but silent, in error or unclear: the text is refused.
  */
 class ContentModerationClient
 {
@@ -24,13 +24,30 @@ class ContentModerationClient
 
     public function isEnabled(): bool
     {
-        return (bool) $this->config->get('services.moderation.enabled', false) && $this->url() !== '' && $this->key() !== '';
+        return (bool) $this->config->get('services.moderation.enabled', false) && $this->isConfigured();
     }
 
-    public function review(string $source, string $channel, string $contact, string $text, ?string $conversation = null): ModerationDecisionDTO
+    public function isConfigured(): bool
+    {
+        return $this->url() !== '' && $this->key() !== '';
+    }
+
+    public function review(string $source, string $channel, string $contact, string $text, ?string $conversation = null, ?string $context = null): ModerationDecisionDTO
     {
         if (! $this->isEnabled()) {
             return new ModerationDecisionDTO(allowed: true, reason: 'moderation not configured');
+        }
+
+        return $this->reviewRequired($source, $channel, $contact, $text, $conversation, $context);
+    }
+
+    /**
+     * Same reading, but a moderator that is not configured refuses too.
+     */
+    public function reviewRequired(string $source, string $channel, string $contact, string $text, ?string $conversation = null, ?string $context = null): ModerationDecisionDTO
+    {
+        if (! $this->isConfigured()) {
+            return $this->refused($source, 'moderator not configured', unavailable: true);
         }
 
         try {
@@ -45,13 +62,14 @@ class ContentModerationClient
                     'contact' => $contact,
                     'texte' => mb_substr($text, 0, 4000),
                     'conversation' => $conversation,
+                    ...($context !== null && $context !== '' ? ['contexte' => mb_substr($context, 0, 6000)] : []),
                 ]);
         } catch (Throwable $exception) {
-            return $this->refused($source, 'moderator unreachable', $exception->getMessage());
+            return $this->refused($source, 'moderator unreachable', $exception->getMessage(), unavailable: true);
         }
 
         if (! $response->successful() || ! is_array($response->json())) {
-            return $this->refused($source, 'moderator error', 'HTTP '.$response->status());
+            return $this->refused($source, 'moderator error', 'HTTP '.$response->status(), unavailable: true);
         }
 
         if ($response->json('ok') !== true) {
@@ -61,7 +79,7 @@ class ContentModerationClient
         return new ModerationDecisionDTO(allowed: true, reason: (string) $response->json('raison', ''));
     }
 
-    private function refused(string $source, string $reason, ?string $error = null): ModerationDecisionDTO
+    private function refused(string $source, string $reason, ?string $error = null, bool $unavailable = false): ModerationDecisionDTO
     {
         $this->logger->warning('Text written by the assistant held by the moderation', array_filter([
             'source' => $source,
@@ -69,7 +87,7 @@ class ContentModerationClient
             'error' => $error,
         ]));
 
-        return new ModerationDecisionDTO(allowed: false, reason: $reason);
+        return new ModerationDecisionDTO(allowed: false, reason: $reason, unavailable: $unavailable);
     }
 
     private function url(): string

@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace HiEvents\Services\Infrastructure\HttpSms;
 
 use HiEvents\Exceptions\SmsGatewayException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
+use HiEvents\Services\Infrastructure\Moderation\DTO\SmsModerationContextDTO;
+use HiEvents\Services\Infrastructure\Moderation\SmsModerationGate;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
@@ -12,11 +15,23 @@ use Illuminate\Support\Facades\Http;
 
 class HttpSmsClient
 {
+    public function __construct(
+        private readonly ?SmsModerationGate $moderationGate = null,
+    ) {}
+
     /**
+     * The SMS is read by the moderator first (SmsModerationGate): refused, nothing leaves.
+     *
+     * @throws SmsModerationRefusedException
      * @throws SmsGatewayException
      */
-    public function sendMessage(string $apiKey, string $from, string $to, string $content, string $requestId): ?string
+    public function sendMessage(string $apiKey, string $from, string $to, string $content, string $requestId, ?SmsModerationContextDTO $moderation = null): ?string
     {
+        $decision = ($this->moderationGate ?? app(SmsModerationGate::class))->review($to, $content, $moderation);
+        if (! $decision->allowed) {
+            throw new SmsModerationRefusedException(__('Not sent, held by the moderator: :reason', ['reason' => $decision->reason]));
+        }
+
         $response = $this->send($apiKey, fn (PendingRequest $request) => $request->post($this->url('messages/send'), [
             'from' => $from,
             'to' => $to,

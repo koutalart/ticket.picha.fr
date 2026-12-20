@@ -80,6 +80,7 @@ class SmsCheckInWelcomeService
                 phone: $phone,
                 content: $message->content,
                 authorType: SmsMessageAuthorType::AUTOMATIC,
+                moderationTemplate: str_replace($firstName, '{prenom}', $message->content),
             ));
 
             return $this->welcomeRepository->updateFromArray($welcome->getId(), [
