@@ -34,7 +34,7 @@ class ProcessWaitlistOnCapacityAvailableListener implements ShouldQueue
 
         $eventSettings = $eventDomainObject->getEventSettings();
 
-        if (!$eventSettings?->getWaitlistAutoProcess()) {
+        if (!$eventSettings?->getWaitlistAutoProcess() || !$eventDomainObject->canReceiveAutomatedMessages()) {
             return;
         }
 

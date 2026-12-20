@@ -147,6 +147,36 @@ class EventDailyReportTest extends TestCase
         $this->assertSame('2026-10-25', substr((string) DB::table('event_daily_reports')->value('last_sent_on'), 0, 10));
     }
 
+    public function test_report_leaves_on_the_last_day_then_switches_off_once_the_event_is_over(): void
+    {
+        $this->teamOf(self::RESPONSABLE, OrganizerTeamContactRole::ORGANIZER);
+        DB::table('events')->where('id', $this->event->id)->update([
+            'start_date' => '2026-10-24 05:00:00',
+            'end_date' => '2026-10-24 09:30:00',
+        ]);
+        $service = app(EventDailyReportService::class);
+        $service->configure($this->event->id, enabled: true, sendTime: '20:45');
+
+        Carbon::setTestNow(Carbon::parse('2026-10-24 17:45:00', 'UTC'));
+        $this->assertCount(1, $service->sendDue());
+
+        Carbon::setTestNow(Carbon::parse('2026-10-25 17:45:00', 'UTC'));
+        $this->assertSame([], $service->sendDue());
+        $this->assertCount(1, $this->sent);
+        $this->assertFalse((bool) DB::table('event_daily_reports')->where('event_id', $this->event->id)->value('enabled'));
+    }
+
+    public function test_report_of_an_archived_event_never_leaves(): void
+    {
+        $this->teamOf(self::RESPONSABLE, OrganizerTeamContactRole::ORGANIZER);
+        DB::table('events')->where('id', $this->event->id)->update(['status' => 'ARCHIVED', 'end_date' => null, 'start_date' => '2026-11-30 05:00:00']);
+        $service = app(EventDailyReportService::class);
+        $service->configure($this->event->id, enabled: true, sendTime: '19:00');
+
+        $this->assertSame([], $service->sendDue());
+        $this->assertSame([], $this->sent);
+    }
+
     public function test_a_day_already_claimed_is_never_sent_twice(): void
     {
         $this->teamOf(self::RESPONSABLE, OrganizerTeamContactRole::ORGANIZER);

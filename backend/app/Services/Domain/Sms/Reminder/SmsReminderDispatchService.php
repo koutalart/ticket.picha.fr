@@ -79,7 +79,7 @@ class SmsReminderDispatchService
     {
         $started = 0;
         foreach ($this->dueReminders() as $campaign) {
-            if ($this->isQuietTimeFor($campaign)) {
+            if ($this->isQuietTimeFor($campaign) || $this->stopIfEventIsOver($campaign)) {
                 continue;
             }
 
@@ -102,7 +102,7 @@ class SmsReminderDispatchService
                 break;
             }
 
-            if ($this->isQuietTimeFor($campaign)) {
+            if ($this->isQuietTimeFor($campaign) || $this->stopIfEventIsOver($campaign)) {
                 continue;
             }
 
@@ -472,6 +472,27 @@ class SmsReminderDispatchService
         }
 
         return SmsReminderQuietHours::isQuiet($local);
+    }
+
+    /**
+     * A reminder that would leave once the event is over, archived or back in draft is stopped instead.
+     */
+    private function stopIfEventIsOver(SmsCampaignDomainObject $campaign): bool
+    {
+        if ($campaign->getEventId() === null) {
+            return false;
+        }
+
+        /** @var EventDomainObject|null $event */
+        $event = $this->eventRepository->findFirstWhere([EventDomainObjectAbstract::ID => $campaign->getEventId()]);
+        if ($event === null || $event->canReceiveAutomatedMessages()) {
+            return false;
+        }
+
+        $this->failCampaign($campaign, __('The event is over or no longer live: this reminder was not sent'));
+        $this->logger->info('SMS reminder stopped: the event is over or not live', ['sms_campaign_id' => $campaign->getId()]);
+
+        return true;
     }
 
     private function findEvent(SmsCampaignDomainObject $campaign): ?EventDomainObject

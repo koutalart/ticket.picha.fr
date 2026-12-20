@@ -10,7 +10,8 @@ use Carbon\Carbon;
  * When the validators and the customer hear about a refund request waiting for approval. Validators get the request
  * right away, a reminder 2 hours later, then every 6 hours, only between 8:00 and 21:00 Mayotte time (a sending that
  * falls outside moves to 8:00). The customer gets news every 12 hours, moved to 8:00 at night too, so never more than
- * 24 hours without news. After 24 hours without decision, the platform supervision is alerted.
+ * 24 hours without news. After 24 hours without decision, the platform supervision is alerted. Once the approval link
+ * has expired (72 hours), reminders and updates stop: nothing repeats forever.
  */
 final class RefundApprovalSchedule
 {

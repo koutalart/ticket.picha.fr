@@ -9,6 +9,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\EventDailyReportDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
 use HiEvents\DomainObjects\OrganizerTeamContactDomainObject;
+use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Exceptions\EventDailyReportException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
 use HiEvents\Repository\Interfaces\EventDailyReportRepositoryInterface;
@@ -213,6 +214,10 @@ class EventDailyReportService
                 continue;
             }
 
+            if ($this->stopIfEventIsOver($report, $now)) {
+                continue;
+            }
+
             $lock = $this->cache->store()->lock('event-daily-report:'.$report->getId(), self::LOCK_SECONDS);
             if (! $lock->get()) {
                 continue;
@@ -256,6 +261,32 @@ class EventDailyReportService
         $lastSentOn = $report->getLastSentOn();
 
         return $lastSentOn === null || substr($lastSentOn, 0, 10) < $local->toDateString();
+    }
+
+    /**
+     * A report keeps its last evening (the day the event ends); from the next local day, or when the event is archived
+     * or gone, it is switched off for good so that nothing leaves for a finished event.
+     */
+    private function stopIfEventIsOver(EventDailyReportDomainObject $report, Carbon $now): bool
+    {
+        /** @var EventDomainObject|null $event */
+        $event = $this->eventRepository->findFirstWhere([EventDomainObjectAbstract::ID => $report->getEventId()]);
+        $timezone = $report->getTimezone() ?: self::DEFAULT_TIMEZONE;
+        $end = $event?->getEffectiveEndDate();
+
+        $over = $event === null
+            || $event->getDeletedAt() !== null
+            || $event->getStatus() !== EventStatus::LIVE->name
+            || ($end !== null && $end->copy()->setTimezone($timezone)->toDateString() < $now->copy()->setTimezone($timezone)->toDateString());
+
+        if (! $over) {
+            return false;
+        }
+
+        $this->reportRepository->updateFromArray($report->getId(), [EventDailyReportDomainObjectAbstract::ENABLED => false]);
+        $this->logger->info('Daily event report switched off: the event is over', ['event_id' => $report->getEventId()]);
+
+        return true;
     }
 
     /**
