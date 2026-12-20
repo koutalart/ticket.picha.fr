@@ -18,6 +18,9 @@ import {buildEventJsonLd, getVenue} from "../Poster/eventData.ts";
 import {dateBlock, eventAccent, eventFlyer, TOUR_FALLBACK_ACCENT, tourCity, tourPrice} from "./tourData.ts";
 import classes from "./Tour.module.scss";
 import {findOrganizerLogo} from "../../../utilites/organizerLogo.ts";
+import {siteLabel} from "../Poster/siteLabels.ts";
+import type {OrganizerSitePage} from "../../../routeLoaders/organizerSitePageLoader.ts";
+import type {OrganizerSiteLabelKey} from "../../../types.ts";
 
 const DEFAULT_THEME_ACCENT = '#8b5cf6';
 const BACKGROUND = '#0e0c16';
@@ -50,7 +53,22 @@ const useReveal = (rootRef: React.RefObject<HTMLDivElement | null>) => {
     }, [rootRef]);
 };
 
-export const TourTemplate = ({organizer, eventsData, siteOrigin}: OrganizerTemplateProps) => {
+const SECTION_BY_PAGE: Partial<Record<OrganizerSitePage, string>> = {
+    evenements: 'dates',
+    'a-propos': 'show',
+    partenaires: 'infos',
+    contact: 'infos',
+};
+
+const SEO_TITLE_BY_PAGE: Partial<Record<OrganizerSitePage, OrganizerSiteLabelKey>> = {
+    evenements: 'seo_title_events',
+    'a-propos': 'seo_title_about',
+    services: 'seo_title_services',
+    partenaires: 'seo_title_partners',
+    contact: 'seo_title_contact',
+};
+
+export const TourTemplate = ({organizer, eventsData, siteOrigin, sitePage = 'home'}: OrganizerTemplateProps) => {
     const rootRef = useRef<HTMLDivElement>(null);
     const [scrolled, setScrolled] = useState(false);
     const [playing, setPlaying] = useState<string | null>(null);
@@ -58,6 +76,12 @@ export const TourTemplate = ({organizer, eventsData, siteOrigin}: OrganizerTempl
     useOrganizerTrackingPixels(organizer.settings?.tracking_pixels);
 
     useReveal(rootRef);
+
+    useEffect(() => {
+        const sectionId = SECTION_BY_PAGE[sitePage];
+        const section = sectionId ? document.getElementById(sectionId) : null;
+        section?.scrollIntoView({block: 'start'});
+    }, [sitePage]);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
@@ -98,8 +122,11 @@ export const TourTemplate = ({organizer, eventsData, siteOrigin}: OrganizerTempl
 
     const customDomain = organizer.custom_domain;
     const origin = customDomain ? `https://${customDomain}` : (siteOrigin || getConfig('VITE_FRONTEND_URL') as string);
-    const canonicalUrl = customDomain ? `${origin}/` : `${origin}${organizerHomepagePath(organizer)}`;
-    const title = content.intro_title || organizer.name;
+    const homeUrl = customDomain ? `${origin}/` : `${origin}${organizerHomepagePath(organizer)}`;
+    const canonicalUrl = sitePage === 'home' ? homeUrl : `${homeUrl.replace(/\/$/, '')}/${sitePage}`;
+    const homeTitle = content.intro_title || organizer.name;
+    const seoTitleKey = SEO_TITLE_BY_PAGE[sitePage];
+    const title = seoTitleKey ? siteLabel(organizer, seoTitleKey) : homeTitle;
     const description = content.intro_text || content.tagline || t`Tour dates and tickets for ${organizer.name}.`;
     const nextEvent = events[0];
     const finalMonth = nextEvent ? dateBlock(nextEvent).monthYear : null;
@@ -134,7 +161,7 @@ export const TourTemplate = ({organizer, eventsData, siteOrigin}: OrganizerTempl
                     {JSON.stringify({
                         '@context': 'https://schema.org',
                         '@graph': [
-                            {'@type': 'Organization', name: organizer.name, url: canonicalUrl, logo: logo?.url},
+                            {'@type': 'Organization', name: organizer.name, url: homeUrl, logo: logo?.url},
                             ...events.map(event => buildEventJsonLd(event, eventHomepageUrl(event, organizer), organizer.name)),
                         ],
                     })}
@@ -169,7 +196,7 @@ export const TourTemplate = ({organizer, eventsData, siteOrigin}: OrganizerTempl
                         <div className={`${classes.wrap} ${classes.introInner}`}>
                             <div>
                                 {content.tagline && <span className={classes.eyebrow}>{content.tagline}</span>}
-                                <h1>{title}</h1>
+                                <h1>{homeTitle}</h1>
                                 {content.intro_text && <p>{content.intro_text}</p>}
                             </div>
                             <div className={classes.actions}>

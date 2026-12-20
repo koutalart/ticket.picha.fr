@@ -20,6 +20,7 @@ import {
 import {Anchor} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {PoweredByFooter} from "../../common/PoweredByFooter";
+import {ThemeWave} from "../../common/ThemeWave";
 import {ContactOrganizerModal} from "../../common/ContactOrganizerModal";
 import {LiveChatLauncher} from "../../common/LiveChatWindow/LiveChatLauncher.tsx";
 import {PublicOverlayTheme} from "../../common/PublicOverlayTheme";
@@ -360,6 +361,7 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
     const canShowRecentPurchases = statusBadge?.variant === 'success';
 
     const isFullscreenHero = themeSettings.hero_layout === 'FULLSCREEN' && !!(coverVideo || coverImage);
+    const hasWaves = !!themeSettings.waves;
     const isFreeEvent = (event.products || event.product_categories?.flatMap(c => c.products || []) || [])
         .every(p => !p.prices?.some(price => Number(price.price) > 0));
 
@@ -654,6 +656,7 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
                                                 />
                                             )}
                                             <div className={classes.heroGradient}/>
+                                            {hasWaves && <ThemeWave className={classes.coverWave}/>}
                                             {statusBadge && !isCoverTooShort && (
                                                 <div className={classes.statusBadges}>
                                                     <span className={classes.statusBadge}>
@@ -953,7 +956,23 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
 
                             <PartnersStrip images={event.images}/>
 
-                            {/* Footer */}
+                            {!hasWaves && (
+                                <div className={classes.footerSection}>
+                                    <LiveChatFooterLink organizer={organizer} eventId={event.id} className={classes.liveChatFooterLink}/>
+                                    <PoweredByFooter className={classes.poweredByFooter}/>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {hasWaves && !isFullscreenHero && (
+                        <div
+                            className={classes.wavesFooter}
+                            style={themeSettings.waves_footer_color
+                                ? {'--waves-footer-color': themeSettings.waves_footer_color} as React.CSSProperties
+                                : undefined}
+                        >
+                            <ThemeWave className={classes.wavesFooterWave}/>
                             <div className={classes.footerSection}>
                                 <LiveChatFooterLink organizer={organizer} eventId={event.id} className={classes.liveChatFooterLink}/>
                                 <PoweredByFooter className={classes.poweredByFooter}/>

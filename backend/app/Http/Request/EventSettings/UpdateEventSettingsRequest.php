@@ -122,6 +122,8 @@ class UpdateEventSettingsRequest extends BaseRequest
             'homepage_theme_settings.hero_title' => ['nullable', 'string', 'max:120'],
             'homepage_theme_settings.hero_subtitle' => ['nullable', 'string', 'max:120'],
             'homepage_theme_settings.hero_tagline' => ['nullable', 'string', 'max:80'],
+            'homepage_theme_settings.waves' => ['nullable', 'boolean'],
+            'homepage_theme_settings.waves_footer_color' => ['nullable', 'string', ...RulesHelper::HEX_COLOR],
 
             // Self-service settings
             'allow_attendee_self_edit' => ['boolean'],

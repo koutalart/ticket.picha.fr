@@ -9,7 +9,7 @@ import {EventSettings, HomepageFooterSettings, HomepageThemeSettings, IdParam} f
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {t} from "@lingui/macro";
 import {useForm} from "@mantine/form";
-import {Button, FileButton, Group, TextInput, Textarea, Accordion, Stack, Text} from "@mantine/core";
+import {Button, FileButton, Group, TextInput, Textarea, Accordion, Stack, Switch, Text} from "@mantine/core";
 import {IconColorPicker, IconHelp, IconLayoutBottombar, IconLayoutNavbar, IconMaximize, IconPhoto, IconPalette, IconTrash, IconTypography, IconVideo} from "@tabler/icons-react";
 import {Tooltip} from "../../../common/Tooltip";
 import {CustomSelect} from "../../../common/CustomSelect";
@@ -487,6 +487,16 @@ const HomepageDesigner = () => {
                                                 name={'homepage_theme_settings.hero_layout'}
                                                 value={form.values.homepage_theme_settings.hero_layout || 'CARD'}
                                                 onChange={handleHeroLayoutChange}
+                                            />
+
+                                            <Switch
+                                                label={t`Decorative waves`}
+                                                description={t`A wave under the cover and at the top of the footer, in your theme colors.`}
+                                                checked={!!form.values.homepage_theme_settings.waves}
+                                                onChange={(e) => form.setFieldValue('homepage_theme_settings', {
+                                                    ...form.values.homepage_theme_settings,
+                                                    waves: e.currentTarget.checked,
+                                                })}
                                             />
 
                                             {form.values.homepage_theme_settings.hero_layout === 'FULLSCREEN' && (
