@@ -21,9 +21,13 @@ class AnickaMemoryReader
 
     private const VOICE_FILES = ['anicka/personnalite.md', 'anicka/ecriture.md'];
 
+    private const PICHA_FILE = 'picha/public.md';
+
     private const PRIVATE_LINE = '/@|\+?\d[\d .]{7,}\d|iban|mot de passe|token|jeton/iu';
 
     private string|false|null $voice = false;
+
+    private string|false|null $picha = false;
 
     /** @var array<int, string|null> */
     private array $cache = [];
@@ -64,6 +68,27 @@ class AnickaMemoryReader
         $voice = trim(implode("\n\n", array_filter($parts)));
 
         return $this->voice = $voice !== '' ? mb_substr($voice, 0, self::MAX_LENGTH) : null;
+    }
+
+    /**
+     * What anyone may be told about PICHA itself (its offers, how to open a ticketing), so that Anicka answers as PICHA
+     * when a visitor asks about it on an organizer's page. Private lines are dropped like in the voice.
+     */
+    public function pichaPublic(): ?string
+    {
+        if ($this->picha !== false) {
+            return $this->picha;
+        }
+
+        $root = $this->root();
+        $file = $root.'/'.self::PICHA_FILE;
+        if ($root === '' || ! is_file($file)) {
+            return $this->picha = null;
+        }
+        $lines = preg_split('/\R/u', (string) file_get_contents($file)) ?: [];
+        $text = trim(implode("\n", array_filter($lines, fn (string $line) => preg_match(self::PRIVATE_LINE, $line) !== 1)));
+
+        return $this->picha = $text !== '' ? mb_substr($text, 0, self::MAX_LENGTH) : null;
     }
 
     private function root(): string
