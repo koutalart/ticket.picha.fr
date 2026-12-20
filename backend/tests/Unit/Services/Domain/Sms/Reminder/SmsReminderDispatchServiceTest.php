@@ -83,7 +83,7 @@ class SmsReminderDispatchServiceTest extends TestCase
 
         $this->linkProvider->shouldReceive('findForAttendee')->andReturnNull()->byDefault();
         $this->eventRepository->shouldReceive('findFirstWhere')->with(['id' => 8])->andReturn(
-            (new EventDomainObject)->setId(8)->setTitle('Konka Wawa')->setStartDate('2026-10-24 17:00:00')->setTimezone('Indian/Mayotte')
+            (new EventDomainObject)->setId(8)->setTitle('Konka Wawa')->setStatus('LIVE')->setStartDate('2026-10-24 17:00:00')->setTimezone('Indian/Mayotte')
         )->byDefault();
         $this->attendeeRepository->shouldReceive('findWhereIn')->andReturn(collect([
             (new AttendeeDomainObject)->setId(11)->setFirstName('Awa'),

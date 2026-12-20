@@ -7,6 +7,7 @@ use HiEvents\DomainObjects\Interfaces\IsFilterable;
 use HiEvents\DomainObjects\Interfaces\IsSortable;
 use HiEvents\DomainObjects\SortingAndFiltering\AllowedSorts;
 use HiEvents\DomainObjects\Status\EventLifecycleStatus;
+use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Helper\StringHelper;
 use HiEvents\Helper\Url;
 use Illuminate\Support\Collection;
@@ -232,6 +233,14 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
     public function isEventInPast(): bool
     {
         return $this->getEffectiveEndDate()?->isPast() ?? false;
+    }
+
+    /**
+     * Automatic messages (reminders, reports, scheduled e-mails, waitlist offers) only leave for a live event that is not over.
+     */
+    public function canReceiveAutomatedMessages(): bool
+    {
+        return $this->getStatus() === EventStatus::LIVE->name && ! $this->isEventInPast();
     }
 
     public function isEventInFuture(): bool

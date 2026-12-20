@@ -429,6 +429,7 @@ class RefundApprovalService
         return $this->requestRepository->findWhere([
             LiveChatRefundRequestDomainObjectAbstract::STATUS => LiveChatRefundRequestStatus::AWAITING_APPROVAL->name,
             [$column, '<=', $now->toDateTimeString()],
+            [LiveChatRefundRequestDomainObjectAbstract::AWAITING_APPROVAL_AT, '>', $now->copy()->subHours(RefundApprovalSchedule::LINK_VALIDITY_HOURS)->toDateTimeString()],
         ])->take(self::BATCH);
     }
 
