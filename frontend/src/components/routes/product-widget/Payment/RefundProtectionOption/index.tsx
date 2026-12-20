@@ -1,6 +1,5 @@
 import {t} from "@lingui/macro";
 import {Checkbox} from "@mantine/core";
-import {IconShieldCheck} from "@tabler/icons-react";
 import classNames from "classnames";
 import {RefundProtectionOffer} from "../../../../../types.ts";
 import {formatCurrency} from "../../../../../utilites/currency.ts";
@@ -19,37 +18,14 @@ export const RefundProtectionOption = ({offer, checked, disabled = false, onChan
     const isDisabled = disabled || offer.is_locked;
     const price = formatCurrency(offer.total_before_additions, offer.currency);
     const extraFees = Math.round((Number(offer.total_fee) + Number(offer.total_tax)) * 100) / 100;
-    const formattedFees = formatCurrency(extraFees, offer.currency);
     const mandatoryQuantity = Number(offer.mandatory_quantity) || 0;
     const isMixed = mandatoryQuantity > 0 && !offer.is_locked;
-    const unitPrice = offer.quantity > 0
-        ? formatCurrency(Number(offer.total_before_additions) / offer.quantity, offer.currency)
-        : price;
 
     if (offer.is_locked) {
-        const label = t`Peace of mind option included: ${price}`;
-        const included = offer.is_per_ticket && offer.quantity > 1
-            ? t`${unitPrice} per ticket, included in your price`
-            : t`Included in your price`;
-
         return (
-            <label className={classNames(classes.option, classes.checked, classes.disabled)}>
-                <IconShieldCheck size={22} className={classes.icon}/>
-                <div className={classes.body}>
-                    <div className={classes.label}>{label}</div>
-                    <div className={classes.details}>
-                        {extraFees > 0 ? `${included} ${t`+ ${formattedFees} in fees`}` : included}
-                    </div>
-                    <div className={classes.details}>{t`Your ticket refunded under the event's conditions`}</div>
-                </div>
-                <Checkbox
-                    className={classes.checkbox}
-                    checked={checked}
-                    disabled
-                    onChange={() => undefined}
-                    aria-label={label}
-                />
-            </label>
+            <p className={classes.lockedLine}>
+                {t`Peace of mind option ${price} included: ticket refunded under the event's conditions.`}
+            </p>
         );
     }
 
