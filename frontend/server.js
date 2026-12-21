@@ -49,12 +49,32 @@ async function main() {
     app.use(cookieParser());
 
     const EMBEDDABLE_PATHS = /^\/widget(\/|$|\?)/;
+
+    const buildReportOnlyCsp = (embeddable) => [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://js.stripe.com https://cdn.usefathom.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://www.youtube.com https://s.ytimg.com",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "media-src 'self' blob: https:",
+        "connect-src 'self' https:",
+        "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://www.youtube.com https://www.youtube-nocookie.com",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self' https://js.stripe.com https://hooks.stripe.com",
+        `frame-ancestors ${embeddable ? '*' : "'self'"}`,
+        "report-uri /csp-report",
+    ].join('; ');
+
     app.use((req, res, next) => {
         const embeddable = EMBEDDABLE_PATHS.test(req.path);
         res.setHeader(
             'Content-Security-Policy',
             `base-uri 'self'; object-src 'none'; frame-ancestors ${embeddable ? '*' : "'self'"}`
         );
+        res.setHeader('Content-Security-Policy-Report-Only', buildReportOnlyCsp(embeddable));
+        res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         if (!embeddable) {
             res.setHeader('X-Frame-Options', 'SAMEORIGIN');
         }
@@ -62,6 +82,19 @@ async function main() {
         res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
         next();
     });
+
+    app.post(
+        '/csp-report',
+        express.json({type: ['application/csp-report', 'application/reports+json', 'application/json'], limit: '64kb'}),
+        (req, res) => {
+            try {
+                console.warn('[CSP-REPORT]', JSON.stringify(req.body));
+            } catch (_) {
+                // ignore malformed report bodies
+            }
+            res.status(204).end();
+        }
+    );
 
     app.use('/.well-known', express.static(path.join(__dirname, 'public/.well-known')));
 
