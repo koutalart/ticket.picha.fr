@@ -454,7 +454,11 @@ PROMPT;
 
     private static function upperFirst(string $text): string
     {
-        return $text === '' ? $text : mb_strtoupper(mb_substr($text, 0, 1)).mb_substr($text, 1);
+        if ($text === '' || preg_match('~^(?:https?://|www\.|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}(?:/|$))~i', $text)) {
+            return $text;
+        }
+
+        return mb_strtoupper(mb_substr($text, 0, 1)).mb_substr($text, 1);
     }
 
     /**

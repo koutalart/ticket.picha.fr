@@ -121,6 +121,11 @@ class EventAssistantKnowledgeTest extends TestCase
             ),
         );
         $this->assertSame([['Le D joue à 22h.'], false], LiveChatReplyGenerator::withoutMissingInfo(['Le D joue à 22h.'], true));
+        [$bubbles] = LiveChatReplyGenerator::withoutMissingInfo(
+            ["Je n'ai pas l'info pour Jah D One. https://ticket.picha.fr/auth/register", 'ticket.picha.fr/q/abc', 'ok pour toi'],
+            true,
+        );
+        $this->assertSame(['https://ticket.picha.fr/auth/register', 'ticket.picha.fr/q/abc'], array_slice($bubbles, 0, 2));
     }
 
     public function test_question_references_and_acknowledgements(): void

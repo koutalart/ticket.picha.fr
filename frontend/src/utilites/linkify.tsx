@@ -23,7 +23,7 @@ export const linkify = (text: string): ReactNode[] => {
         if (start > last) {
             parts.push(text.slice(last, start));
         }
-        const href = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        const href = /^https?:\/\//i.test(raw) ? raw.replace(/^https?/i, scheme => scheme.toLowerCase()) : `https://${raw}`;
         parts.push(<a key={start} href={href} target="_blank" rel="noopener noreferrer">{raw}</a>);
         last = start + raw.length;
     }
