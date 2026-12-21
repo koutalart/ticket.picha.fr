@@ -39,6 +39,7 @@ import {PoweredByFooter} from "../../../common/PoweredByFooter";
 import {EventDateRange} from "../../../common/EventDateRange";
 import {OnlineEventDetails} from "../../../common/OnlineEventDetails";
 import {AddToCalendarCTA} from "../../../common/AddToCalendarCTA";
+import {InviteFriendsCTA} from "../../../common/InviteFriendsCTA";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {CheckoutContent} from "../../../layouts/Checkout/CheckoutContent";
 import {AttendeeTicket} from "../../../common/AttendeeTicket";
@@ -723,6 +724,7 @@ export const OrderSummaryAndProducts = () => {
                 <EventDetails event={event}/>
 
                 {order.status === 'COMPLETED' && <AddToCalendarCTA event={event}/>}
+                {order.status === 'COMPLETED' && <InviteFriendsCTA event={event}/>}
 
                 {(order?.attendees && order.attendees.length > 0) && (
                     <>
