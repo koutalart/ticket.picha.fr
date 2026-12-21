@@ -49,6 +49,7 @@ import {
     sortQuestions,
 } from "../../../../utilites/embeddedRegistration.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
+import {formatDateWithLocale} from "../../../../utilites/dates.ts";
 import {
     getCheckoutRefundProtection,
     getIncludedRefundProtection,
@@ -1221,6 +1222,21 @@ export const EmbeddedRegistration = ({
         setStepErrors(previous => ({...previous, selection: ''}));
     };
 
+    const setQuantity = (key: string, quantity: number) => {
+        const line = checkoutLines.find(candidate => candidate.key === key);
+        if (!line) {
+            return;
+        }
+        hasInteracted.current = true;
+        setSelection(previous => ({...previous, [key]: Math.max(0, Math.min(quantity, line.max))}));
+        setStepErrors(previous => ({...previous, selection: ''}));
+    };
+
+    const quickQuantities = (line: { max: number, product: { min_per_order?: number | null } }) => {
+        const min = Math.max(1, Number(line.product.min_per_order) || 1);
+        return [1, 2, 4].filter(quantity => quantity >= min && quantity <= line.max);
+    };
+
     const removeParticipant = (index: number) => {
         form.removeListItem('products', index);
         pendingFocus.current = 'add-participant';
@@ -1722,6 +1738,27 @@ export const EmbeddedRegistration = ({
     };
     const totalWithoutFees = Math.round((totals.total - totals.fees) * 100) / 100;
 
+    const showQuickQuantities = checkoutLines.filter(line => line.isTicket).length === 1;
+
+    const renderCompactRecap = () => {
+        if (!isPaidMode || step.kind === 'selection' || selectedTicketCount === 0) {
+            return null;
+        }
+        const venue = event.settings?.location_details?.venue_name;
+        const date = event.start_date ? formatDateWithLocale(event.start_date, 'fullDateTime', event.timezone) : null;
+        const details = [date, venue].filter(Boolean).join(', ');
+        const total = formatAmount(totalWithoutFees);
+        return (
+            <div className={classes.compactRecap} aria-label={t`Your order`}>
+                <span className={classes.compactRecapTitle}>{event.title}</span>
+                {details && <span className={classes.compactRecapDetails}>{details}</span>}
+                <span className={classes.compactRecapTotal}>
+                    {selectedTicketCount === 1 ? t`1 place` : t`${selectedTicketCount} places`}, {total}
+                </span>
+            </div>
+        );
+    };
+
     const renderRunningTotal = (label?: string) => (
         <>
             <div className={classes.runningTotal}>
@@ -2139,6 +2176,23 @@ export const EmbeddedRegistration = ({
                                                 />
                                                 <LineDescription html={line.product.description}/>
                                             </div>
+                                            <div className={classes.quantityControls}>
+                                            {showQuickQuantities && quickQuantities(line).length > 1 && (
+                                                <div className={classes.quickQuantities} role="group" aria-label={t`Quick choice for ${label}`}>
+                                                    {quickQuantities(line).map(count => (
+                                                        <button
+                                                            key={count}
+                                                            type="button"
+                                                            className={classes.quickQuantity}
+                                                            data-active={quantity === count || undefined}
+                                                            aria-pressed={quantity === count}
+                                                            onClick={() => setQuantity(line.key, count)}
+                                                        >
+                                                            {count === 1 ? t`1 place` : t`${count} places`}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            )}
                                             <div className={classes.stepper} role="group" aria-label={t`Quantity for ${label}`}>
                                                 <button
                                                     type="button"
@@ -2159,6 +2213,7 @@ export const EmbeddedRegistration = ({
                                                 >
                                                     <IconPlus size={20} stroke={2.4} aria-hidden="true"/>
                                                 </button>
+                                            </div>
                                             </div>
                                         </li>
                                     );
@@ -2610,6 +2665,8 @@ export const EmbeddedRegistration = ({
                         <p className={classes.srOnly} aria-live="polite">
                             {hasInteracted.current ? t`Step ${currentStepNumber} of ${totalSteps}` : ''}
                         </p>
+
+                        {renderCompactRecap()}
 
                         <form noValidate onSubmit={handleSubmit} onKeyDown={handleKeyDown} className={classes.form}>
                             <div className={classes.stage}>
