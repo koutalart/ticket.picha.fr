@@ -65,7 +65,7 @@ class SmsFileFlowTest extends TestCase
     {
         parent::setUp();
 
-        Carbon::setTestNow(Carbon::now('UTC')->startOfMinute());
+        Carbon::setTestNow(Carbon::now('UTC')->setTime(12, 0));
         DB::table('organizer_sms_settings')->update(['api_key' => null, 'shared_line_settings_id' => null]);
         config([
             'services.sms_file.enabled' => true,
