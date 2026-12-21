@@ -1,3 +1,4 @@
+import {orderTicketCount} from "../../../utilites/trackingPixels/orderTicketCount.ts";
 import {Outlet, useBlocker, useLocation, useNavigate, useParams} from "react-router";
 import classes from './Checkout.module.scss';
 import {useGetOrderPublic} from "../../../queries/useGetOrderPublic.ts";
@@ -182,8 +183,11 @@ const Checkout = () => {
         if (event && orderIsReserved && consentGranted && hasActivePixels()) {
             trackPixelEvent({
                 eventName: 'InitiateCheckout',
+                value: Number(order?.total_gross) || 0,
+                currency: order?.currency || event.currency,
                 contentName: event.title,
                 contentId: event.id,
+                numItems: orderTicketCount(order, publicEvent),
                 eventId: order?.short_id ? `checkout_${order.short_id}` : undefined,
             });
         }
@@ -199,7 +203,7 @@ const Checkout = () => {
         trackPixelEvent({
             eventName: 'Purchase',
             value: Number(order.total_gross) || 0,
-            currency: order.currency || 'USD',
+            currency: order.currency || event.currency,
             contentName: event.title,
             contentId: event.id,
             transactionId: order.short_id,
