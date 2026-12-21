@@ -5,6 +5,7 @@ import {getProductsFromEvent} from "../../../utilites/helpers.ts";
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {ENDED_EVENT_AVAILABILITY, getEventSeoName, isEventFree, isEventFullyPaid} from "../../../utilites/eventStructuredData.ts";
 import {isEventEnded} from "../../../utilites/eventEnded.ts";
+import {withIncludedRefundProtection} from "../../../utilites/refundProtection.ts";
 
 export interface TicketTier {
     id: string;
@@ -30,7 +31,7 @@ export const getTicketTiers = (event: Event): TicketTier[] => {
             .map((price, index) => ({
                 id: `${product.id}-${'id' in price && price.id ? price.id : index}`,
                 name: 'label' in price && price.label ? `${product.title} - ${price.label}` : product.title,
-                price: price.price || 0,
+                price: withIncludedRefundProtection(price.price || 0, 'id' in price ? price : undefined),
                 currency: event.currency || 'EUR',
                 soldOut: Boolean(product.is_sold_out || ('is_sold_out' in price && price.is_sold_out)),
                 notYetOnSale: Boolean(product.is_before_sale_start_date),
