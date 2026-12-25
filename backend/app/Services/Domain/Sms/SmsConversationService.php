@@ -117,4 +117,9 @@ class SmsConversationService
             SmsOptOutDomainObjectAbstract::PHONE => $phone,
         ]) !== null;
     }
+
+    public function isOptedOutAnywhere(string $phone): bool
+    {
+        return $this->optOutRepository->findFirstWhere([SmsOptOutDomainObjectAbstract::PHONE => $phone]) !== null;
+    }
 }

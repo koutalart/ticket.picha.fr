@@ -79,7 +79,12 @@ class HandleChatwootWebhookHandler
             SmsConversationDomainObjectAbstract::CHATWOOT_CONVERSATION_ID => $chatwootConversationId,
         ]);
         if ($conversation === null) {
-            $this->replyToUnknownNumber($chatwootConversationId, $chatwootMessageId, $content);
+            $this->replyToUnknownNumber(
+                $chatwootConversationId,
+                $chatwootMessageId,
+                $content,
+                $event['conversation']['meta']['sender']['phone_number'] ?? null,
+            );
 
             return;
         }
@@ -110,10 +115,10 @@ class HandleChatwootWebhookHandler
         ]);
     }
 
-    private function replyToUnknownNumber(int $chatwootConversationId, int $chatwootMessageId, string $content): void
+    private function replyToUnknownNumber(int $chatwootConversationId, int $chatwootMessageId, string $content, ?string $contactPhone): void
     {
         try {
-            if (! $this->unknownNumberReplyService->reply($chatwootConversationId, $chatwootMessageId, $content)) {
+            if (! $this->unknownNumberReplyService->reply($chatwootConversationId, $chatwootMessageId, $content, $contactPhone)) {
                 $this->mirrorService->postNote($chatwootConversationId, __('Not sent: this conversation is not linked to a PICHA SMS conversation.'));
             }
         } catch (SmsRecipientOptedOutException) {

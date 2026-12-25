@@ -119,10 +119,12 @@ class ChatwootWebhookHandlerTest extends TestCase
         $this->messageRepository->shouldReceive('findFirstWhere')->andReturn(null);
         $this->conversationRepository->shouldReceive('findFirstWhere')->andReturn(null);
         $this->replyHandler->shouldNotReceive('handle');
-        $this->unknownNumberReplyService->shouldReceive('reply')->once()->with(55, 900, 'On vous rappelle')->andReturnTrue();
+        $this->unknownNumberReplyService->shouldReceive('reply')->once()->with(55, 900, 'On vous rappelle', '+262692000000')->andReturnTrue();
         $this->mirrorService->shouldNotReceive('postNote');
 
-        $this->handler->handle(self::TOKEN, $this->event());
+        $this->handler->handle(self::TOKEN, $this->event([
+            'conversation' => ['id' => 55, 'meta' => ['sender' => ['phone_number' => '+262692000000']]],
+        ]));
     }
 
     public function test_reply_in_an_unknown_chatwoot_conversation_gets_a_private_note(): void
