@@ -13,6 +13,7 @@ use HiEvents\DomainObjects\Status\SmsMessageStatus;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
+use HiEvents\Helper\SmsPhoneNormalizer;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Interfaces\OrganizerSmsSettingRepositoryInterface;
 use HiEvents\Repository\Interfaces\RepositoryInterface;
@@ -24,6 +25,7 @@ use Illuminate\Contracts\Cache\Repository as Cache;
 
 /**
  * A reply typed in Chatwoot to a number without a PICHA conversation leaves by SMS from the line its SMS went through.
+ * A number that never exchanged an SMS with PICHA gets it from the only configured line, to the phone of its contact.
  * It is not filed with any organizer: the number stays with the platform until an admin assigns its SMS.
  */
 class ChatwootUnknownNumberReplyService
@@ -49,26 +51,32 @@ class ChatwootUnknownNumberReplyService
      * @throws SmsGatewayNotConfiguredException
      * @throws SmsGatewayException
      */
-    public function reply(int $chatwootConversationId, int $chatwootMessageId, string $content): bool
+    public function reply(int $chatwootConversationId, int $chatwootMessageId, string $content, ?string $contactPhone = null): bool
     {
         /** @var SmsUnattributedMessageDomainObject|SmsUnattributedOutboundMessageDomainObject|null $last */
         $last = $this->lastOf($this->unattributedRepository, $chatwootConversationId)
             ?? $this->lastOf($this->outboundRepository, $chatwootConversationId);
 
-        if ($last === null) {
+        $phone = $last?->getPhone() ?? SmsPhoneNormalizer::normalize((string) $contactPhone);
+        if ($phone === null) {
             return false;
         }
 
         /** @var OrganizerSmsSettingDomainObject|null $line */
-        $line = $this->settingsRepository->findFirstWhere([
-            OrganizerSmsSettingDomainObjectAbstract::ID => $last->getLineSettingsId(),
-        ]);
+        $line = $last !== null
+            ? $this->settingsRepository->findFirstWhere([
+                OrganizerSmsSettingDomainObjectAbstract::ID => $last->getLineSettingsId(),
+            ])
+            : $this->onlyLine();
 
         if ($line === null || ! $line->getApiKey() || ! $line->getFromNumber()) {
             throw new SmsGatewayNotConfiguredException(__('The SMS line that received this number is not configured any more'));
         }
 
-        if ($this->conversationService->isOptedOut($line->getOrganizerId(), $last->getPhone())) {
+        $isOptedOut = $last !== null
+            ? $this->conversationService->isOptedOut($line->getOrganizerId(), $phone)
+            : $this->conversationService->isOptedOutAnywhere($phone);
+        if ($isOptedOut) {
             throw new SmsRecipientOptedOutException(__('This number asked not to receive SMS any more'));
         }
 
@@ -81,7 +89,7 @@ class ChatwootUnknownNumberReplyService
             $this->httpSmsClient->sendMessage(
                 apiKey: (string) $line->getApiKey(),
                 from: (string) $line->getFromNumber(),
-                to: $last->getPhone(),
+                to: $phone,
                 content: $content,
                 requestId: self::REQUEST_ID_PREFIX.$chatwootConversationId.'-'.$chatwootMessageId,
             );
@@ -92,6 +100,16 @@ class ChatwootUnknownNumberReplyService
         }
 
         return true;
+    }
+
+    private function onlyLine(): ?OrganizerSmsSettingDomainObject
+    {
+        $lines = $this->settingsRepository->findWhere([
+            [OrganizerSmsSettingDomainObjectAbstract::API_KEY, '!=', null],
+            [OrganizerSmsSettingDomainObjectAbstract::FROM_NUMBER, '!=', null],
+        ]);
+
+        return $lines->count() === 1 ? $lines->first() : null;
     }
 
     private function lastOf(RepositoryInterface $repository, int $chatwootConversationId): ?DomainObjectInterface

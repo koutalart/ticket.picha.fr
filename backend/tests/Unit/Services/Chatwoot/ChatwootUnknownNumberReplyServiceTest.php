@@ -120,6 +120,41 @@ class ChatwootUnknownNumberReplyServiceTest extends TestCase
         $this->assertTrue($this->service->reply(71, 901, 'Merci Youmna'));
     }
 
+    public function test_first_sms_to_a_number_never_seen_leaves_from_the_only_line(): void
+    {
+        $this->unattributedRepository->shouldReceive('findWhere')->andReturn(collect());
+        $this->expectLines(1);
+        $this->conversationService->shouldReceive('isOptedOutAnywhere')->once()->with('+262692000000')->andReturnFalse();
+        $this->httpSmsClient->shouldReceive('sendMessage')->once()
+            ->with('key', '+262639000000', '+262692000000', 'Bonjour', 'picha-chatwoot-72-902')
+            ->andReturn('prov-3');
+
+        $this->assertTrue($this->service->reply(72, 902, 'Bonjour', '+262692000000'));
+    }
+
+    public function test_first_sms_to_a_number_that_said_stop_to_any_organizer_is_refused(): void
+    {
+        $this->unattributedRepository->shouldReceive('findWhere')->andReturn(collect());
+        $this->expectLines(1);
+        $this->conversationService->shouldReceive('isOptedOutAnywhere')->andReturnTrue();
+        $this->httpSmsClient->shouldNotReceive('sendMessage');
+
+        $this->expectException(SmsRecipientOptedOutException::class);
+
+        $this->service->reply(72, 902, 'Bonjour', '+262692000000');
+    }
+
+    public function test_first_sms_is_refused_when_the_line_is_ambiguous(): void
+    {
+        $this->unattributedRepository->shouldReceive('findWhere')->andReturn(collect());
+        $this->expectLines(2);
+        $this->httpSmsClient->shouldNotReceive('sendMessage');
+
+        $this->expectException(SmsGatewayNotConfiguredException::class);
+
+        $this->service->reply(72, 902, 'Bonjour', '+262692000000');
+    }
+
     public function test_number_that_said_stop_is_not_sent_to(): void
     {
         $this->expectNumber();
@@ -156,6 +191,13 @@ class ChatwootUnknownNumberReplyServiceTest extends TestCase
         $this->assertTrue($this->service->handleDeliveryEvent('picha-chatwoot-70-900', SmsMessageStatus::DELIVERED, null, null));
         $this->assertFalse($this->service->handleDeliveryEvent('picha-sms-5', SmsMessageStatus::FAILED, 'offline', null));
         $this->assertFalse($this->service->handleDeliveryEvent(null, SmsMessageStatus::FAILED, 'offline', null));
+    }
+
+    private function expectLines(int $count): void
+    {
+        $this->settingsRepository->shouldReceive('findWhere')->andReturn(collect(range(1, $count))->map(
+            fn (int $id) => (new OrganizerSmsSettingDomainObject)->setId($id)->setOrganizerId($id)->setApiKey('key')->setFromNumber('+262639000000'),
+        ));
     }
 
     private function expectNumber(): void
