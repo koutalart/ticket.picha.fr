@@ -26,6 +26,8 @@ import {useUpdateOrderRefundProtectionPublic} from "../../../../mutations/useUpd
 import {GET_INITIATE_STRIPE_SESSION_PUBLIC_QUERY_KEY} from "../../../../queries/useCreateStripePaymentIntent.ts";
 import {RefundProtectionOption} from "./RefundProtectionOption";
 import {CheckoutLegalNotice} from "../../../common/CheckoutLegalNotice";
+import {trackPixelEvent} from "../../../../utilites/trackingPixels";
+import {orderTicketCount} from "../../../../utilites/trackingPixels/orderTicketCount.ts";
 
 const Payment = () => {
     const navigate = useNavigate();
@@ -89,7 +91,23 @@ const Payment = () => {
         }
     };
 
+    const trackAddPaymentInfo = () => {
+        if (!order || !event) {
+            return;
+        }
+        trackPixelEvent({
+            eventName: 'AddPaymentInfo',
+            value: Number(order.total_gross) || 0,
+            currency: order.currency || event.currency,
+            contentName: event.title,
+            contentId: event.id,
+            numItems: orderTicketCount(order, event),
+            eventId: `payment_${order.short_id}`,
+        });
+    };
+
     const handleSubmit = async () => {
+        trackAddPaymentInfo();
         if (activePaymentMethod === 'STRIPE') {
             handleParentSubmit();
         } else if (activePaymentMethod === 'OFFLINE') {

@@ -53,6 +53,7 @@ export const tiktokPixelPlugin: TrackingPixelPlugin = {
         const eventMap: Record<string, string> = {
             'ViewContent': 'ViewContent',
             'InitiateCheckout': 'InitiateCheckout',
+            'AddPaymentInfo': 'AddPaymentInfo',
             'Purchase': 'CompletePayment',
         };
         const ttEvent = eventMap[data.eventName] || data.eventName;
