@@ -510,11 +510,13 @@ class LiveChatQuestionFlowTest extends TestCase
         $moderation = Mockery::mock(ContentModerationClient::class);
         $moderation->shouldReceive('review')
             ->once()
-            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation) => $source === 'billetterie-chat'
+            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation, string $context) => $source === 'billetterie-chat'
                 && $channel === 'chat'
-                && $contact === self::VISITOR
+                && $contact === ''
                 && $text === 'Entrée gratuite pour tout le monde ce soir !'
-                && str_starts_with((string) $conversation, 'chat:'))
+                && str_starts_with((string) $conversation, 'chat:')
+                && str_contains($context, "Type : chat de la page événement\nÉvénement : Halloween, le ")
+                && str_ends_with($context, "Visiteur : Est-ce que c'est gratuit ?"))
             ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'promesse non vérifiée'));
         $this->app->instance(ContentModerationClient::class, $moderation);
 
