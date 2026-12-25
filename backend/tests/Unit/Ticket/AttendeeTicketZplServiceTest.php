@@ -49,21 +49,22 @@ class AttendeeTicketZplServiceTest extends TestCase
         self::assertStringContainsString('^PW639', $zpl);
         self::assertStringContainsString('^LL639', $zpl);
         self::assertStringNotContainsString('^MN', $zpl);
-        self::assertStringContainsString('^FO366,268^BQN,2,9^FDQA,A-SFMVW8P^FS', $zpl);
+        self::assertStringContainsString('^FO357,201^BQN,2,11^FDQA,A-SFMVW8P^FS', $zpl);
         self::assertStringContainsString('S F M V W 8 P', $zpl);
-        self::assertStringContainsString('Vendeur : Innocent Event', $zpl);
+        self::assertStringNotContainsString('Vendeur', $zpl);
         self::assertStringContainsString('Prévente 001', $zpl);
         self::assertStringContainsString('É V É N E M E N T', $zpl);
         self::assertStringContainsString('^A0N,66,58^FDTriangle des Bermudes^FS', $zpl);
         self::assertStringContainsString('Entrée simple', $zpl);
         self::assertStringContainsString('Dim. 11 oct. 2026', $zpl);
         self::assertStringContainsString('18h00', $zpl);
-        self::assertStringContainsString('Le 5/5, Mamoudzou', $zpl);
-        self::assertStringContainsString('^FO36,540^GB567,2,2^FS', $zpl);
+        self::assertStringContainsString('^FDLe 5/5\\&^FS', $zpl);
+        self::assertStringContainsString('^FDMamoudzou\\&^FS', $zpl);
+        self::assertStringContainsString('^FO36,510^GB567,2,2^FS', $zpl);
         self::assertStringContainsString("Plateforme de gestion d'événements", $zpl);
         self::assertStringContainsString('ticket.picha.fr', $zpl);
-        self::assertStringContainsString('^FO44,549^GFA,2328,2328,24,', $zpl);
-        self::assertStringContainsString('^FO292,592^GFA,', $zpl);
+        self::assertStringContainsString('^FO44,519^GFA,2328,2328,24,', $zpl);
+        self::assertStringContainsString('^FO292,562^GFA,', $zpl);
     }
 
     public function test_header_uses_organizer_logo_and_sponsor_logo(): void
@@ -78,8 +79,8 @@ class AttendeeTicketZplServiceTest extends TestCase
             sponsorLogo: $this->logo(400, 200),
         ));
 
-        self::assertStringContainsString('^FO318,63^GB3,62,3^FS', $zpl);
-        self::assertStringContainsString('Sponsor', $zpl);
+        self::assertStringContainsString('^FO318,34^GB3,60,3^FS', $zpl);
+        self::assertStringNotContainsString('Sponsor', $zpl);
         self::assertSame(5, substr_count($zpl, '^GFA,'));
     }
 
@@ -92,8 +93,8 @@ class AttendeeTicketZplServiceTest extends TestCase
             organizerLogo: $this->logo(200, 200),
         ));
 
-        self::assertStringNotContainsString('^GB3,62,3', $zpl);
-        self::assertStringContainsString('^FO269,30^GFA,', $zpl);
+        self::assertStringNotContainsString('^GB3,60,3', $zpl);
+        self::assertStringContainsString('^FO274,14^GFA,', $zpl);
     }
 
     public function test_header_falls_back_to_seller_name_without_logo(): void
@@ -105,7 +106,7 @@ class AttendeeTicketZplServiceTest extends TestCase
             sellerName: 'Picha Live',
         ));
 
-        self::assertStringContainsString('^FO37,52^A0N,40,34^FB565,2,0,C^FDPicha Live\\&^FS', $zpl);
+        self::assertStringContainsString('^FO37,36^A0N,40,34^FB565,2,0,C^FDPicha Live\\&^FS', $zpl);
     }
 
     public function test_long_titles_wrap_on_two_lines(): void
@@ -128,9 +129,9 @@ class AttendeeTicketZplServiceTest extends TestCase
         ));
 
         self::assertStringContainsString('QA,a_SAFE', $zpl);
-        self::assertStringNotContainsString('^FO99,340', $zpl);
-        self::assertStringNotContainsString('^FO344,512', $zpl);
-        self::assertStringNotContainsString('^FO324,254', $zpl);
+        self::assertStringNotContainsString('^FO99,310', $zpl);
+        self::assertStringNotContainsString('^FO356,486', $zpl);
+        self::assertStringNotContainsString('Vendeur', $zpl);
     }
 
     public function test_escapes_control_characters_in_user_text(): void
