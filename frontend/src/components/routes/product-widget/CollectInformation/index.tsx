@@ -125,11 +125,19 @@ export const CollectInformation = () => {
         },
         validate: {
             order: {
+                email: (value) => (!isFreeEvent || isPerOrderCollection) && !isEmailValid(String(value ?? '').trim())
+                    ? t`A valid email is required`
+                    : null,
                 phone: (value) => isBuyerPhoneShown() && !String(value ?? '').trim()
                     ? t`Mobile phone is required`
                     : null,
             },
             products: {
+                email: (value, _values, path) => {
+                    const index = parseInt(path.split('.')[1]);
+                    const isBuyer = isFreeEvent && !isPerOrderCollection && index === getFirstTicketAttendeeIndex();
+                    return isBuyer && !isEmailValid(String(value ?? '').trim()) ? t`A valid email is required` : null;
+                },
                 birth_date: (value, _values, path) => {
                     const index = parseInt(path.split('.')[1]);
                     if (isAgeCheckEnabled && getTicketAttendeeIndices().includes(index) && !value) {
