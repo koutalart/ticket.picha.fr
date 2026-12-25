@@ -6,6 +6,7 @@ namespace HiEvents\Services\Domain\LiveChat\TicketResend;
 
 use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\Enums\SmsModerationExemption;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\LiveChatTicketResendRequestDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
@@ -543,6 +544,7 @@ class LiveChatTicketResendService
                     'minutes' => self::VALIDITY_MINUTES,
                 ], $locale),
                 authorType: SmsMessageAuthorType::AUTOMATIC,
+                moderationExemption: SmsModerationExemption::VERIFICATION_CODE,
             ));
         } catch (Throwable $exception) {
             $this->logger->warning('Live chat: ticket resend code could not be sent', [

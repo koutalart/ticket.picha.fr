@@ -4,6 +4,7 @@ namespace Tests\Unit\Services\Domain\Sms;
 
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
 use HiEvents\Exceptions\SmsGatewayException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Mail\Sms\PlatformSupervisionAlertMail;
 use HiEvents\Models\OrganizerSmsSetting;
@@ -28,6 +29,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\BoxOfficeTestFixtures;
+use Tests\Support\FakesModeration;
 use Tests\TestCase;
 
 /**
@@ -38,6 +40,7 @@ class SmsFileFlowTest extends TestCase
 {
     use BoxOfficeTestFixtures;
     use DatabaseTransactions;
+    use FakesModeration;
 
     private const FILE_URL = 'http://file.picha.test';
 
@@ -424,6 +427,76 @@ class SmsFileFlowTest extends TestCase
         $recipient = DB::table('sms_campaign_recipients')->find($recipientId);
         $this->assertSame('DELIVERED', $recipient->status);
         $this->assertSame('picha-950', $recipient->provider_message_id);
+    }
+
+    public function test_reminder_refused_by_the_moderator_is_read_once_never_queued_and_marked_failed_with_the_reason(): void
+    {
+        $moderation = $this->fakeSmsModerator(allowed: false, reason: 'promesse non tenue');
+        $campaignId = $this->reminder();
+        [$first, $second] = [$this->recipient($campaignId, self::CUSTOMER), $this->recipient($campaignId, '+262639222333')];
+        Http::fake();
+
+        $result = app(SmsReminderDispatchService::class)->dispatchDue();
+
+        $this->assertSame(0, $result->sent);
+        $this->assertSame(2, $result->failed);
+        Http::assertNothingSent();
+        $moderation->shouldHaveReceived('reviewRequired')->once();
+        foreach ([$first, $second] as $recipientId) {
+            $recipient = DB::table('sms_campaign_recipients')->find($recipientId);
+            $this->assertSame('FAILED', $recipient->status);
+            $this->assertStringContainsString('promesse non tenue', (string) $recipient->failure_reason);
+            $this->assertNull($recipient->queue_message_id);
+        }
+        $this->assertSame(['FAILED'], SmsMessage::query()->where('organizer_id', $this->organizerId)->pluck('status')->unique()->values()->all());
+        Mail::assertQueued(PlatformSupervisionAlertMail::class, 1);
+    }
+
+    public function test_reminder_allowed_by_the_moderator_is_read_once_for_all_its_recipients(): void
+    {
+        $moderation = $this->fakeSmsModerator();
+        $campaignId = $this->reminder();
+        $this->recipient($campaignId, self::CUSTOMER);
+        $this->recipient($campaignId, '+262639222333');
+        Http::fake([
+            self::FILE_URL.'/v1/sms' => fn (Request $request) => Http::response(array_map(fn (array $sms, int $i) => [
+                'id' => 950 + $i, 'etat' => 'en_file', 'ref' => $sms['ref'],
+            ], $request->data(), array_keys($request->data())), 200),
+        ]);
+
+        $this->assertSame(2, app(SmsReminderDispatchService::class)->dispatchDue()->sent);
+        $moderation->shouldHaveReceived('reviewRequired')->once();
+    }
+
+    public function test_sms_corrected_by_the_moderator_leaves_and_is_recorded_in_its_corrected_version(): void
+    {
+        $this->fakeSmsModerator(corrected: 'Merci pour votre achat, à samedi !');
+        Http::fake([self::FILE_URL.'/v1/sms' => Http::response(['id' => 777, 'etat' => 'soumis', 'id_sms_picha' => 'picha-777', 'ref' => 'x'], 201)]);
+
+        $message = app(SmsSendService::class)->send(new SendSmsDTO(organizerId: $this->organizerId, phone: '0639123456', content: 'Merci pour votre achat', authorType: SmsMessageAuthorType::AUTOMATIC));
+
+        Http::assertSent(fn (Request $request) => $request['texte'] === 'Merci pour votre achat, à samedi !');
+        $this->assertSame('Merci pour votre achat, à samedi !', SmsMessage::find($message->getId())->content);
+    }
+
+    public function test_automatic_sms_held_because_the_moderator_is_down_leaves_by_no_way(): void
+    {
+        $this->fakeSmsModerator(allowed: false, reason: 'moderator unreachable', unavailable: true);
+        Http::fake();
+
+        try {
+            app(SmsSendService::class)->send(new SendSmsDTO(organizerId: $this->organizerId, phone: '0639123456', content: 'Merci pour votre achat', authorType: SmsMessageAuthorType::AUTOMATIC));
+            $this->fail('The SMS should have been held');
+        } catch (SmsModerationRefusedException $exception) {
+            $this->assertStringContainsString('moderator unreachable', $exception->getMessage());
+        }
+
+        Http::assertNothingSent();
+        $message = SmsMessage::query()->where('organizer_id', $this->organizerId)->sole();
+        $this->assertSame('FAILED', $message->status);
+        $this->assertStringContainsString('moderator unreachable', (string) $message->error_message);
+        $this->assertNull($message->queue_message_id);
+        Mail::assertQueued(PlatformSupervisionAlertMail::class, 1);
     }
 
     private function reminder(string $message = 'Rappel : on vous attend demain !'): int

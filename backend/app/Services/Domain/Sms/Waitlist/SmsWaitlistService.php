@@ -123,6 +123,7 @@ class SmsWaitlistService
             phone: $phone,
             content: $this->renderer->render($template, $event, $entry->getFirstName(), $link),
             authorType: SmsMessageAuthorType::AUTOMATIC,
+            moderationTemplate: $this->renderer->render($template, $event, '{prenom}', $link),
         ), $link);
 
         return true;

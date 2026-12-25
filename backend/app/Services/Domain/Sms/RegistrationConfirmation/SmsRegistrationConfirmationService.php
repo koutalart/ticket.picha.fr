@@ -180,6 +180,7 @@ class SmsRegistrationConfirmationService
                     phone: $phone,
                     content: $this->renderer->render($template, $event, $attendee->firstName, $link),
                     authorType: SmsMessageAuthorType::AUTOMATIC,
+                    moderationTemplate: $this->renderer->render($template, $event, '{prenom}', $link),
                 ), $link);
 
                 $this->confirmationRepository->updateFromArray($confirmation->getId(), [
