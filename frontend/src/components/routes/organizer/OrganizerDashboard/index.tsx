@@ -3,7 +3,7 @@ import {NavLink, useNavigate, useParams} from "react-router";
 import {Button, Menu, Skeleton, TextInput, UnstyledButton} from '@mantine/core';
 import {useDebouncedValue} from "@mantine/hooks";
 import {IconChevronDown, IconChevronRight, IconPlus, IconSearch} from '@tabler/icons-react';
-import {t, Trans} from '@lingui/macro';
+import {plural, t, Trans} from '@lingui/macro';
 
 import {useGetOrganizerStats} from "../../../../queries/useGetOrganizerStats.ts";
 import {useGetEvents} from "../../../../queries/useGetEvents.ts";
@@ -48,6 +48,32 @@ const eventFilters = (tab: EventsTab, organizerId: string | undefined, query: st
     } as QueryFilters;
 };
 
+const TO_COLLECT_SECTION_ID = 'reservations-to-collect';
+
+const toCollectFilters: QueryFilters = {
+    perPage: 10,
+    sortBy: 'created_at',
+    sortDirection: 'desc',
+    filterFields: {
+        payment_status: {operator: QueryFilterOperator.Equals, value: 'AWAITING_OFFLINE_PAYMENT'},
+        status: {operator: QueryFilterOperator.NotEquals, value: 'CANCELLED'},
+    },
+} as QueryFilters;
+
+const ordersLabel = (orders: number) => plural(orders, {one: '# order', other: '# orders'});
+const reservationsLabel = (reservations: number) => plural(reservations, {one: '# reservation', other: '# reservations'});
+
+const OrderRow = ({order}: { order: Order }) => (
+    <NavLink to={`/manage/event/${order.event_id}/orders#order-${order.id}`} className={classes.orderRow}>
+        <div className={classes.orderWho}>
+            <span className={classes.orderName}>{order.first_name} {order.last_name}</span>
+            <span className={classes.orderMeta}>#{order.public_id} · {relativeDate(order.created_at)}</span>
+        </div>
+        <span className={classes.orderAmount}>{formatCurrency(order.total_gross, order.currency)}</span>
+        <IconChevronRight size={18} className={classes.orderArrow}/>
+    </NavLink>
+);
+
 export const OrganizerDashboard = () => {
     const {organizerId} = useParams<{ organizerId: string }>();
     const navigate = useNavigate();
@@ -72,6 +98,7 @@ export const OrganizerDashboard = () => {
 
     const ordersQuery = useGetOrganizerOrders(organizerId, {perPage: 6, sortBy: 'created_at', sortDirection: 'desc'});
     const orders = ordersQuery.data?.data ?? [];
+    const ordersToCollect = useGetOrganizerOrders(organizerId, toCollectFilters).data?.data ?? [];
 
     const tabs: { value: EventsTab, label: string }[] = [
         {value: 'all', label: t({message: 'All', context: 'events tab'})},
@@ -95,6 +122,7 @@ export const OrganizerDashboard = () => {
     };
 
     const awaitingPayment = Number(stats?.total_awaiting_payment ?? 0);
+    const reservationsAwaiting = Number(stats?.orders_awaiting_payment ?? 0);
     const onlineSales = Number(stats?.online_organizer_sales ?? 0);
     const onsiteSales = Number(stats?.onsite_organizer_sales ?? 0);
     const salesBreakdown = onlineSales > 0 || onsiteSales > 0 ? [
@@ -113,11 +141,21 @@ export const OrganizerDashboard = () => {
         {
             label: t`Your sales`,
             value: stats ? formatCurrency(stats.total_organizer_sales ?? stats.total_gross_sales, currency) : null,
-            hint: awaitingPayment > 0 ? t`+ ${formatCurrency(awaitingPayment, currency)} awaiting payment collection` : null,
             breakdown: salesBreakdown,
         },
-        {label: t`Tickets sold`, value: stats ? formatNumber(stats.total_attendees_registered) : null},
-        {label: t`Orders`, value: stats ? formatNumber(stats.total_orders) : null},
+        {
+            label: t`Tickets sold`,
+            value: stats ? formatNumber(stats.total_attendees_registered) : null,
+            breakdown: stats ? [ordersLabel(Number(stats.total_orders))] : null,
+        },
+        {
+            label: t`Reservations to collect`,
+            value: stats ? formatCurrency(awaitingPayment, currency) : null,
+            hint: reservationsAwaiting > 0 ? reservationsLabel(reservationsAwaiting) : null,
+            onClick: ordersToCollect.length > 0
+                ? () => document.getElementById(TO_COLLECT_SECTION_ID)?.scrollIntoView({behavior: 'smooth'})
+                : undefined,
+        },
     ];
 
     const smsStat = smsUnread !== null ? [{
@@ -199,6 +237,17 @@ export const OrganizerDashboard = () => {
                 )}
             </section>
 
+            {ordersToCollect.length > 0 && (
+                <section id={TO_COLLECT_SECTION_ID} className={classes.section}>
+                    <div className={classes.sectionHead}>
+                        <h2 className={classes.sectionTitle}><Trans>Reservations to collect</Trans></h2>
+                    </div>
+                    <div className={classes.orders}>
+                        {ordersToCollect.map((order: Order) => <OrderRow key={order.id} order={order}/>)}
+                    </div>
+                </section>
+            )}
+
             {organizerId && !onlyFreeRegistrations && <OrganizerPayouts organizerId={organizerId} currency={currency}/>}
 
             {organizerId && organizer && isSectionEnabled(organizer, 'qr-codes') && (
@@ -270,17 +319,7 @@ export const OrganizerDashboard = () => {
 
                 {orders.length > 0 && (
                     <div className={classes.orders}>
-                        {orders.map((order: Order) => (
-                            <NavLink key={order.id} to={`/manage/event/${order.event_id}/orders#order-${order.id}`}
-                                     className={classes.orderRow}>
-                                <div className={classes.orderWho}>
-                                    <span className={classes.orderName}>{order.first_name} {order.last_name}</span>
-                                    <span className={classes.orderMeta}>#{order.public_id} · {relativeDate(order.created_at)}</span>
-                                </div>
-                                <span className={classes.orderAmount}>{formatCurrency(order.total_gross, order.currency)}</span>
-                                <IconChevronRight size={18} className={classes.orderArrow}/>
-                            </NavLink>
-                        ))}
+                        {orders.map((order: Order) => <OrderRow key={order.id} order={order}/>)}
                     </div>
                 )}
             </section>

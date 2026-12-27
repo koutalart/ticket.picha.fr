@@ -38,10 +38,15 @@ $lavender: #efe9fb;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   align-items: start;
+  row-gap: 32px;
   margin-bottom: 56px;
 
+  @media (max-width: 1399px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @media (max-width: 767px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 24px;
     margin-bottom: 40px;
   }
 }
@@ -56,11 +61,11 @@ $lavender: #efe9fb;
     gap: 6px;
     padding: 0 12px;
 
-    & + & {
+    &:nth-child(even) {
       border-left: 1px solid $line;
     }
 
-    &:first-child {
+    &:nth-child(odd) {
       padding-left: 0;
     }
   }

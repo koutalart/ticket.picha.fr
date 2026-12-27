@@ -366,6 +366,7 @@ msgstr "vor {minutes} Min."
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{minutes} Minuten und {seconds} Sekunden"
 
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:63
 #: src/components/routes/organizer/QrCodes/QrCampaignCard.tsx:37
 msgid "{orders, plural, one {# order} other {# orders}}"
 msgstr "{orders, plural, one {# Bestellung} other {# Bestellungen}}"
@@ -398,6 +399,10 @@ msgstr "{received} SMS empfangen, {sent} SMS gesendet"
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:856
 msgid "{remaining} remaining"
 msgstr "{remaining} übrig"
+
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:64
+msgid "{reservations, plural, one {# reservation} other {# reservations}}"
+msgstr "{reservations, plural, one {# Reservierung} other {# Reservierungen}}"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1756
 msgid "{selectedTicketCount} places"
@@ -440,7 +445,6 @@ msgid "/ {0} scanned"
 msgstr ""
 
 #: src/components/routes/event/EventDashboard/index.tsx:103
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:116
 msgid "+ {0} awaiting payment collection"
 msgstr "+ {0} ausstehende Zahlung"
 
@@ -1415,7 +1419,7 @@ msgstr "Alle"
 msgid "All"
 msgstr "Alle"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:77
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:104
 msgctxt "events tab"
 msgid "All"
 msgstr "Alle"
@@ -2468,7 +2472,7 @@ msgstr "Badge + Einlass"
 msgid "Badge printing…"
 msgstr "Namensschild wird gedruckt…"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:132
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:170
 msgid "Balance due to PICHA"
 msgstr "Offener Betrag an PICHA"
 
@@ -4305,7 +4309,7 @@ msgstr "Titelvideo entfernt"
 msgid "Cover video saved"
 msgstr "Titelvideo gespeichert"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:214
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:263
 #: src/components/routes/organizer/QrCodes/QrCampaignModal.tsx:48
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:549
 msgid "Create"
@@ -4417,7 +4421,7 @@ msgstr "Benutzerdefinierte Vorlage erstellen"
 #: src/components/common/NoEventsBlankSlate/index.tsx:27
 #: src/components/layouts/OrganizerLayout/index.tsx:178
 #: src/components/routes/organizer/Events/index.tsx:66
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:251
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:300
 msgid "Create Event"
 msgstr "Ereignis erstellen"
 
@@ -5289,7 +5293,7 @@ msgstr "Entwurf"
 msgid "Draft saved"
 msgstr "Entwurf gespeichert"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:80
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:107
 #: src/components/routes/organizer/Publications/labels.ts:63
 msgid "Drafts"
 msgstr "Entwürfe"
@@ -8781,12 +8785,12 @@ msgid "Later"
 msgstr "Später"
 
 #: src/components/routes/event/EventDashboard/index.tsx:274
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:310
 msgid "Latest orders"
 msgstr ""
 
 #: src/components/routes/event/EventDashboard/index.tsx:274
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:310
 msgid "Latest registrations"
 msgstr ""
 
@@ -10066,7 +10070,7 @@ msgid "No event has been assigned to you."
 msgstr "Ihnen wurde keine Veranstaltung zugewiesen."
 
 #: src/components/routes/organizer/Events/index.tsx:96
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:246
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:295
 msgid "No event matches your search."
 msgstr ""
 
@@ -10078,7 +10082,7 @@ msgstr "Keine Veranstaltungen"
 msgid "No events found"
 msgstr "Keine Events gefunden"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:247
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:296
 msgid "No events here yet."
 msgstr ""
 
@@ -10199,7 +10203,7 @@ msgid "No orders to show"
 msgstr "Keine Bestellungen anzuzeigen"
 
 #: src/components/routes/event/EventDashboard/index.tsx:280
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:268
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:317
 msgid "No orders yet."
 msgstr ""
 
@@ -10748,7 +10752,7 @@ msgid "On-site sales (already collected by you)"
 msgstr "Verkäufe vor Ort (bereits von dir kassiert)"
 
 #: src/components/routes/event/EventDashboard/index.tsx:100
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:102
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:130
 msgid "On-site sales (already collected by you): {0}"
 msgstr "Verkäufe vor Ort (bereits von dir kassiert): {0}"
 
@@ -10886,7 +10890,7 @@ msgid "Online sales (paid out by Stripe)"
 msgstr "Online-Verkäufe (von Stripe ausgezahlt)"
 
 #: src/components/routes/event/EventDashboard/index.tsx:99
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:101
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:129
 msgid "Online sales (paid out by Stripe): {0}"
 msgstr "Online-Verkäufe (von Stripe ausgezahlt): {0}"
 
@@ -11382,8 +11386,7 @@ msgstr "Bestellung wurde storniert"
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:92
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:173
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:252
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:111
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:120
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:139
 #: src/components/routes/organizer/QrCodes/QrLinkStatsDrawer.tsx:80
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:103
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:66
@@ -11608,7 +11611,7 @@ msgstr "von {0} erwartet"
 msgid "Outgoing Messages"
 msgstr "Ausgehende Nachrichten"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:156
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:194
 msgctxt "organizer home"
 msgid "Overview"
 msgstr "Übersicht"
@@ -11805,7 +11808,7 @@ msgstr "Passwörter sind nicht gleich"
 msgid "Past"
 msgstr "Vergangenheit"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:79
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:106
 msgctxt "events tab"
 msgid "Past"
 msgstr "Vergangenheit"
@@ -13438,7 +13441,7 @@ msgstr "Registrierte Teilnehmer"
 #: src/components/routes/event/orders.tsx:86
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:27
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:110
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:138
 msgid "Registered people"
 msgstr ""
 
@@ -13863,6 +13866,11 @@ msgstr "Ticket-E-Mail erneut senden"
 #: src/components/routes/profile/ManageProfile/index.tsx:162
 msgid "Resending..."
 msgstr "Erneut senden..."
+
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:152
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:243
+msgid "Reservations to collect"
+msgstr "Reservierungen mit offener Zahlung"
 
 #: src/components/common/OrdersTable/index.tsx:423
 msgid "Reserved"
@@ -14390,7 +14398,7 @@ msgid "Search affiliates..."
 msgstr "Partner suchen..."
 
 #: src/components/routes/organizer/Events/index.tsx:60
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:144
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:182
 msgid "Search an event…"
 msgstr ""
 
@@ -17426,7 +17434,7 @@ msgstr "Tickets per SMS gesendet an"
 #: src/components/routes/event/EventDashboard/index.tsx:106
 #: src/components/routes/event/EventDashboard/index.tsx:265
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:119
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:147
 msgid "Tickets sold"
 msgstr ""
 
@@ -18095,7 +18103,7 @@ msgstr "Unbezahlte Bestellung"
 msgid "Unread"
 msgstr "Ungelesen"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:124
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:162
 msgid "Unread messages"
 msgstr "Ungelesene Nachrichten"
 
@@ -18133,7 +18141,7 @@ msgstr "Bis zu 3 Links zu anderen Websites, mit optionalem Bild."
 #: src/components/common/EventStatusBadge/index.tsx:16
 #: src/components/layouts/OrganizerHomepage/index.tsx:296
 #: src/components/routes/organizer/Events/index.tsx:43
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:78
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:105
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:33
 msgid "Upcoming"
 msgstr "Bevorstehende"
@@ -19309,7 +19317,7 @@ msgstr "Mit Telefonnummer"
 msgid "with the link"
 msgstr "über den Link"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:134
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:172
 msgid "Withheld on your next sales"
 msgstr "Wird von Ihren nächsten Verkäufen einbehalten"
 
@@ -19765,7 +19773,7 @@ msgstr ""
 msgid "Your event, from idea to stage."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:210
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:259
 msgid "Your events"
 msgstr ""
 
@@ -19856,7 +19864,7 @@ msgstr "Deine Bestellungen wurden erfolgreich exportiert."
 msgid "Your orders will appear here once they start rolling in."
 msgstr "Sobald Ihre Bestellungen eintreffen, werden sie hier angezeigt."
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:155
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:193
 msgid "Your organization"
 msgstr ""
 
@@ -19958,7 +19966,7 @@ msgstr "Ihre Anfrage:"
 #: src/components/routes/event/EventDashboard/index.tsx:260
 #: src/components/routes/event/orders.tsx:88
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:34
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:114
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:142
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:30
 msgid "Your sales"
 msgstr "Ihre Verkäufe"

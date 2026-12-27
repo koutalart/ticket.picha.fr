@@ -46,5 +46,11 @@ class AwaitingPaymentStatsTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.total_awaiting_payment', 125.5)
             ->assertJsonPath('data.orders_awaiting_payment', 2);
+
+        $orders = $this->getJson("/organizers/{$event->organizer_id}/orders?filter_fields[payment_status][eq]=AWAITING_OFFLINE_PAYMENT&filter_fields[status][ne]=CANCELLED", ['Authorization' => 'Bearer '.$token])
+            ->assertOk()
+            ->json('data');
+
+        $this->assertEqualsCanonicalizing([100, 25.5], array_column($orders, 'total_gross'));
     }
 }
