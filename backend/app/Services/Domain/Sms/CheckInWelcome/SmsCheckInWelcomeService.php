@@ -54,6 +54,15 @@ class SmsCheckInWelcomeService
             return null;
         }
 
+        if (! $event->canReceiveArrivalMessages()) {
+            $this->logger->warning('Check-in welcome SMS skipped: ticket scanned outside the event hours', [
+                'event_id' => $eventId,
+                'attendee_id' => $attendeeId,
+            ]);
+
+            return null;
+        }
+
         /** @var SmsReminderAttendeeDTO|null $attendee */
         $attendee = $this->directoryRepository->findAttendeesWithPhone($eventId, [$attendeeId])->first();
         $phone = $attendee?->phone !== null ? SmsPhoneNormalizer::normalize($attendee->phone) : null;
