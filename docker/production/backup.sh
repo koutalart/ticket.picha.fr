@@ -23,6 +23,7 @@ fi
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/picha-ticket}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
 FILES_RETENTION_DAYS="${FILES_RETENTION_DAYS:-3}"
+MIN_FREE_GB="${MIN_FREE_GB:-3}"
 OFFSITE_REMOTE="${OFFSITE_REMOTE:-}"
 OFFSITE_RETENTION_DAYS="${OFFSITE_RETENTION_DAYS:-30}"
 RCLONE_CONFIG_DIR="${RCLONE_CONFIG_DIR:-/etc/picha-ticket/rclone}"
@@ -71,6 +72,15 @@ if [ -n "$TODAY_FILES" ] && [ "${FORCE_FILES_BACKUP:-0}" != "1" ]; then
     FILES_FILE="$TODAY_FILES (archive du jour réutilisée)"
 else
     FILES_FILE="$BACKUP_DIR/picha-ticket-files-$STAMP.tar.gz"
+    # Le 31/12/2026, cette archive a rempli le disque et arrêté la base de la billetterie.
+    # On vérifie la place avant d'écrire : taille de la dernière archive + marge.
+    LAST_FILES=$(ls -t "$BACKUP_DIR"/picha-ticket-files-*.tar.gz 2>/dev/null | head -1 || true)
+    LAST_KB=$([ -n "$LAST_FILES" ] && du -k "$LAST_FILES" | cut -f1 || echo 0)
+    FREE_KB=$(df -Pk "$BACKUP_DIR" | awk 'NR==2 {print $4}')
+    if [ "$FREE_KB" -lt $((LAST_KB + MIN_FREE_GB * 1024 * 1024)) ]; then
+        echo "ERREUR : $((FREE_KB / 1024)) Mo libres, archive des fichiers annulée pour protéger la base (dump de la base conservé)" >&2
+        false
+    fi
     $COMPOSE exec -T backend tar -czf - -C /var/www/html/storage app > "$FILES_FILE.part"
     gzip -t "$FILES_FILE.part"
     mv "$FILES_FILE.part" "$FILES_FILE"
