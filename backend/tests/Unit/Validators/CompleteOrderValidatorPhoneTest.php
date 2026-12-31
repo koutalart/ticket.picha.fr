@@ -61,14 +61,7 @@ class CompleteOrderValidatorPhoneTest extends TestCase
         $this->assertArrayNotHasKey('order.phone', $validator->errors()->toArray());
     }
 
-    public function test_email_is_optional_when_the_buyer_gives_a_phone(): void
-    {
-        $validator = $this->validate(['email' => null, 'email_confirmation' => null, 'phone' => '0639 12 34 56']);
-
-        $this->assertFalse($validator->fails(), json_encode($validator->errors()->toArray()));
-    }
-
-    public function test_email_or_phone_is_needed(): void
+    public function test_email_is_required(): void
     {
         $validator = $this->validate(['email' => null]);
 

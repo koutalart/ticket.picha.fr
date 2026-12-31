@@ -38,6 +38,16 @@ class CompleteOrderValidatorEmailConfirmationTest extends TestCase
         $this->assertArrayHasKey('order.email_confirmation', $validator->errors()->toArray());
     }
 
+    public function test_phone_does_not_replace_the_email(): void
+    {
+        foreach ([null, '', 'not-an-email'] as $email) {
+            $validator = $this->validate(['email' => $email, 'phone' => '+262639000000']);
+
+            $this->assertTrue($validator->fails());
+            $this->assertSame([__('A valid email is required')], $validator->errors()->get('order.email'));
+        }
+    }
+
     private function validate(array $orderOverrides): \Illuminate\Validation\Validator
     {
         $questionRepository = Mockery::mock(QuestionRepositoryInterface::class);
