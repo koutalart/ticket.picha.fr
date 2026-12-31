@@ -556,6 +556,7 @@ export interface OrganizerPayoutsSummary {
     payments_count: number;
     schedule: { date: string; amount: number }[];
     upcoming_payouts: { amount: number; arrival_date: string | null; status: string }[];
+    planned_payouts?: { date: string; amount: number }[];
     payout_interval: 'manual' | 'daily' | 'weekly' | 'monthly' | null;
     payout_delay_days: number | null;
     payout_weekly_anchor: string | null;

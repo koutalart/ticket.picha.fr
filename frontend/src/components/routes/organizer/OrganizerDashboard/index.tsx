@@ -123,12 +123,10 @@ export const OrganizerDashboard = () => {
 
     const awaitingPayment = Number(stats?.total_awaiting_payment ?? 0);
     const reservationsAwaiting = Number(stats?.orders_awaiting_payment ?? 0);
-    const onlineSales = Number(stats?.online_organizer_sales ?? 0);
     const onsiteSales = Number(stats?.onsite_organizer_sales ?? 0);
-    const salesBreakdown = onlineSales > 0 || onsiteSales > 0 ? [
-        t`Online sales (paid out by Stripe): ${formatCurrency(onlineSales, currency)}`,
-        t`On-site sales (already collected by you): ${formatCurrency(onsiteSales, currency)}`,
-    ] : null;
+    const salesBreakdown = onsiteSales > 0
+        ? [t`Including ${formatCurrency(onsiteSales, currency)} already collected on site`]
+        : null;
 
     // Only free registrations so far: talk about registrations rather than sales.
     const onlyFreeRegistrations = !!stats && stats.total_orders > 0

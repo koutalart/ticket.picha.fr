@@ -35,7 +35,7 @@ class StripeConnectPayoutsSummaryService
      */
     public function getSummary(string $stripeAccountId, ?StripePlatform $platform, string $currency): StripePayoutsSummaryDTO
     {
-        $cacheKey = sprintf('stripe_payouts_summary:%s:%s', $stripeAccountId, strtolower($currency));
+        $cacheKey = sprintf('stripe_payouts_summary:v2:%s:%s', $stripeAccountId, strtolower($currency));
 
         return $this->cache->remember(
             $cacheKey,

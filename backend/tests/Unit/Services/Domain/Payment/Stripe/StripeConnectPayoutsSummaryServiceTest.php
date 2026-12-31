@@ -6,6 +6,7 @@ use HiEvents\Exceptions\Stripe\StripeClientConfigurationException;
 use HiEvents\Exceptions\Stripe\StripePayoutsSummaryUnavailableException;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\StripePayoutsSummaryDTO;
 use HiEvents\Services\Domain\Payment\Stripe\StripeConnectPayoutsSummaryService;
+use HiEvents\Services\Domain\Payment\Stripe\StripePayoutPlanner;
 use HiEvents\Services\Domain\Payment\Stripe\StripePayoutsSummaryBuilder;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use Illuminate\Cache\ArrayStore;
@@ -31,7 +32,7 @@ class StripeConnectPayoutsSummaryServiceTest extends TestCase
 
         $this->service = new StripeConnectPayoutsSummaryService(
             $this->stripeClientFactory,
-            new StripePayoutsSummaryBuilder,
+            new StripePayoutsSummaryBuilder(new StripePayoutPlanner),
             $this->cache,
             m::mock(LoggerInterface::class)->shouldIgnoreMissing(),
         );
@@ -56,7 +57,7 @@ class StripeConnectPayoutsSummaryServiceTest extends TestCase
     public function test_a_summary_in_cache_does_not_call_stripe(): void
     {
         $cached = new StripePayoutsSummaryDTO(status: StripePayoutsSummaryDTO::STATUS_AVAILABLE, currency: 'EUR', pending: 5580.10);
-        $this->cache->put('stripe_payouts_summary:acct_1UkHMmROBsKvppIj:eur', $cached, 300);
+        $this->cache->put('stripe_payouts_summary:v2:acct_1UkHMmROBsKvppIj:eur', $cached, 300);
 
         $this->stripeClientFactory->shouldNotReceive('createForPlatform');
 
