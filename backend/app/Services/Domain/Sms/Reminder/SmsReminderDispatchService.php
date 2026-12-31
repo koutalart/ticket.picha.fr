@@ -252,6 +252,7 @@ class SmsReminderDispatchService
                     ),
                     authorType: SmsMessageAuthorType::CAMPAIGN,
                     sentByUserId: $campaign->getCreatedByUserId(),
+                    moderationTemplate: $this->moderationTemplate($campaign, $event, $link),
                 ), $link);
 
                 if ($message->getProviderMessageId() !== null) {
@@ -328,6 +329,7 @@ class SmsReminderDispatchService
                     ),
                     authorType: SmsMessageAuthorType::CAMPAIGN,
                     sentByUserId: $campaign->getCreatedByUserId(),
+                    moderationTemplate: $this->moderationTemplate($campaign, $event, $link),
                 ));
             } catch (SmsGatewayNotConfiguredException $exception) {
                 foreach ([...array_column($batch, 0), $recipient] as $claimed) {
@@ -393,7 +395,7 @@ class SmsReminderDispatchService
                     $linkMessage = $this->sendService->record($linkPrepared, SmsMessageStatus::QUEUED);
                     $this->fileStatusService->applyToMessage($linkMessage, $results[$itemIndex + 1]);
                 }
-                $queued++;
+                $result->heldByModeration ? $failed++ : $queued++;
             } catch (Throwable $exception) {
                 $this->logger->error('SMS reminder queued but not recorded', [
                     'sms_campaign_id' => $campaign->getId(),
@@ -418,7 +420,16 @@ class SmsReminderDispatchService
             priority: SmsFilePriority::CAMPAIGN,
             ref: $ref,
             campaign: self::queueCampaign($campaign),
+            moderation: SmsSendService::moderationContext($prepared->sms),
         );
+    }
+
+    /**
+     * The reminder as the moderator reads it, once for all its recipients: the first name stays a marker.
+     */
+    private function moderationTemplate(SmsCampaignDomainObject $campaign, EventDomainObject $event, ?string $link): string
+    {
+        return $this->renderer->render((string) $campaign->getMessage(), $event, '{prenom}', $link);
     }
 
     /**

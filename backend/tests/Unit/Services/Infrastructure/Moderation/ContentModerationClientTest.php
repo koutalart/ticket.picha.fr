@@ -36,6 +36,18 @@ class ContentModerationClientTest extends TestCase
             && $request['conversation'] === 'chat:abc');
     }
 
+    public function test_the_corrected_text_of_the_moderator_is_kept(): void
+    {
+        Http::fake(['172.22.0.1:8098/*' => Http::response(['ok' => true, 'texte' => 'Bonjour, à samedi.'])]);
+        $this->assertSame('Bonjour, à samedi.', $this->client()->review('billetterie-sms', 'sms', 'x', 'Bonjour a samedi')->text);
+    }
+
+    public function test_no_corrected_text_means_the_text_as_it_is(): void
+    {
+        Http::fake(['172.22.0.1:8098/*' => Http::response(['ok' => true])]);
+        $this->assertNull($this->client()->review('billetterie-sms', 'sms', 'x', 'Bonjour')->text);
+    }
+
     public function test_a_refusal_is_kept_with_its_reason(): void
     {
         Http::fake(['172.22.0.1:8098/*' => Http::response(['ok' => false, 'raison' => 'promesse non vérifiée'])]);

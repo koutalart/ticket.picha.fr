@@ -7,6 +7,7 @@ namespace HiEvents\Services\Domain\Sms\DTO;
 use HiEvents\DataTransferObjects\BaseDataObject;
 use HiEvents\DomainObjects\Enums\SmsAutoReplyType;
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\Enums\SmsModerationExemption;
 
 class SendSmsDTO extends BaseDataObject
 {
@@ -22,5 +23,7 @@ class SendSmsDTO extends BaseDataObject
         public readonly bool $replyInConversation = false,
         public readonly bool $isSupervision = false,
         public readonly bool $awaitsReply = false,
+        public readonly ?string $moderationTemplate = null,
+        public readonly ?SmsModerationExemption $moderationExemption = null,
     ) {}
 }

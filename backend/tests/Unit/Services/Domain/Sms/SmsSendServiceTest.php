@@ -8,17 +8,21 @@ use HiEvents\DomainObjects\SmsMessageDomainObject;
 use HiEvents\DomainObjects\Status\SmsMessageStatus;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Repository\Interfaces\OrganizerSmsSettingRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsConversationRepositoryInterface;
 use HiEvents\Repository\Interfaces\SmsMessageRepositoryInterface;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsConversationService;
-use HiEvents\Services\Domain\Sms\SmsLineService;
 use HiEvents\Services\Domain\Sms\SmsFileStatusService;
+use HiEvents\Services\Domain\Sms\SmsLineService;
 use HiEvents\Services\Domain\Sms\SmsSendService;
-use HiEvents\Services\Infrastructure\SmsFile\SmsFileClient;
 use HiEvents\Services\Infrastructure\HttpSms\HttpSmsClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\SmsModerationContextDTO;
+use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileMessageDTO;
+use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileResultDTO;
+use HiEvents\Services\Infrastructure\SmsFile\SmsFileClient;
 use Mockery;
 use Mockery\MockInterface;
 use Psr\Log\NullLogger;
@@ -95,7 +99,7 @@ class SmsSendServiceTest extends TestCase
 
         $this->client->shouldReceive('sendMessage')
             ->once()
-            ->with('api-key-123', '+262639000000', '+262639123456', 'Bonjour', 'picha-sms-12')
+            ->with('api-key-123', '+262639000000', '+262639123456', 'Bonjour', 'picha-sms-12', Mockery::type(SmsModerationContextDTO::class))
             ->andReturn('prov-12');
 
         $this->messageRepository->shouldReceive('updateFromArray')
@@ -148,7 +152,7 @@ class SmsSendServiceTest extends TestCase
 
         $this->client->shouldReceive('sendMessage')
             ->once()
-            ->with('api-key-123', '+262639000000', '+262639123456', 'Bonjour', 'picha-sms-13')
+            ->with('api-key-123', '+262639000000', '+262639123456', 'Bonjour', 'picha-sms-13', Mockery::type(SmsModerationContextDTO::class))
             ->andReturn('prov-13');
         $this->messageRepository->shouldReceive('updateFromArray')
             ->with(13, ['provider_message_id' => 'prov-13'])
@@ -178,6 +182,40 @@ class SmsSendServiceTest extends TestCase
         $this->client->shouldReceive('sendMessage')->once()->andReturn('prov-12');
 
         $this->assertSame(19, $this->service->send($this->dto())->getOrganizerId());
+    }
+
+    public function test_an_sms_held_by_the_moderator_is_marked_failed_and_never_sent_another_way(): void
+    {
+        $this->expectMessageCreated();
+
+        $fileClient = Mockery::mock(SmsFileClient::class);
+        $fileClient->shouldReceive('isEnabled')->andReturnTrue();
+        $fileClient->shouldReceive('enqueue')->once()
+            ->withArgs(fn (SmsFileMessageDTO $sms) => $sms->moderation?->organizerId === 4
+                && $sms->moderation->source === 'billetterie-sms-human'
+                && ! $sms->moderation->shared)
+            ->andReturn(SmsFileResultDTO::heldByModeration('msg:12', 'faux prix'));
+        $statusService = Mockery::mock(SmsFileStatusService::class);
+        $statusService->shouldReceive('applyToMessage')->once()
+            ->withArgs(fn ($message, SmsFileResultDTO $result) => $result->heldByModeration)
+            ->andReturnArg(0);
+        $this->client->shouldNotReceive('sendMessage');
+
+        $service = new SmsSendService(
+            $this->settingsRepository,
+            $this->messageRepository,
+            $this->conversationRepository,
+            $this->conversationService,
+            $this->client,
+            $this->lineService,
+            $fileClient,
+            $statusService,
+            new NullLogger,
+        );
+
+        $this->expectException(SmsModerationRefusedException::class);
+        $this->expectExceptionMessage('faux prix');
+        $service->send($this->dto());
     }
 
     private function expectMessageCreated(): void

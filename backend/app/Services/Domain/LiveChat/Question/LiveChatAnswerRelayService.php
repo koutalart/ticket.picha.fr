@@ -20,6 +20,7 @@ use HiEvents\DomainObjects\Status\LiveChatQuestionStatus;
 use HiEvents\Exceptions\InvalidSmsPhoneNumberException;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Mail\LiveChat\LiveChatAnswerMail;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
@@ -40,7 +41,7 @@ use Throwable;
 /**
  * Brings the organizer's answer back to the visitor: in the chat (shown at once if the page is still open), by SMS or
  * e-mail when the visitor left contact details, and records it as a confirmed fact of the event for the next visitors.
- * The text is rewritten by the assistant: the SMS leaves as Anicka's (moderated by the central queue), and the e-mail
+ * The text is rewritten by the assistant: the SMS leaves as Anicka's (read by the moderator at the exit), and the e-mail
  * only once the moderator has read it.
  */
 class LiveChatAnswerRelayService
@@ -137,6 +138,13 @@ class LiveChatAnswerRelayService
                     authorType: SmsMessageAuthorType::AGENT,
                     keepDraft: true,
                 ));
+
+                return;
+            } catch (SmsModerationRefusedException $exception) {
+                $this->logger->warning('Live chat answer: SMS to the visitor held by the moderator, no e-mail either', [
+                    'live_chat_question_id' => $question->getId(),
+                    'error' => $exception->getMessage(),
+                ]);
 
                 return;
             } catch (SmsRecipientOptedOutException|SmsGatewayNotConfiguredException|InvalidSmsPhoneNumberException|SmsGatewayException $exception) {

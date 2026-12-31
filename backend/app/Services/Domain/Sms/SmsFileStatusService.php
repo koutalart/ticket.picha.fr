@@ -52,8 +52,9 @@ class SmsFileStatusService
     public function messageAttributes(?string $currentStatus, ?string $currentProviderId, SmsFileResultDTO $result): array
     {
         $attributes = [
-            SmsMessageDomainObjectAbstract::QUEUE_MESSAGE_ID => $result->id,
+            ...($result->id > 0 ? [SmsMessageDomainObjectAbstract::QUEUE_MESSAGE_ID => $result->id] : []),
             SmsMessageDomainObjectAbstract::QUEUE_CHECKED_AT => Carbon::now('UTC')->toDateTimeString(),
+            ...($result->correctedText !== null ? [SmsMessageDomainObjectAbstract::CONTENT => $result->correctedText] : []),
         ];
 
         if ($result->providerMessageId !== null && $currentProviderId === null) {
@@ -84,7 +85,7 @@ class SmsFileStatusService
     {
         $attributes = [
             ...$this->deliveryService->statusAttributes($recipient, $result->state->recipientStatus(), $result->reason),
-            SmsCampaignRecipientDomainObjectAbstract::QUEUE_MESSAGE_ID => $result->id,
+            ...($result->id > 0 ? [SmsCampaignRecipientDomainObjectAbstract::QUEUE_MESSAGE_ID => $result->id] : []),
         ];
 
         if ($result->providerMessageId !== null && $recipient->getProviderMessageId() === null) {

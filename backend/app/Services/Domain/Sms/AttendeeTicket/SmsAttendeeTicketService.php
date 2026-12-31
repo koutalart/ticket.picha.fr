@@ -7,6 +7,7 @@ namespace HiEvents\Services\Domain\Sms\AttendeeTicket;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\CustomerAddressForm;
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\Enums\SmsModerationExemption;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
@@ -98,6 +99,7 @@ class SmsAttendeeTicketService
             phone: $phone,
             content: $this->renderer->render($template, $event, $attendee->getFirstName(), $link),
             authorType: SmsMessageAuthorType::AUTOMATIC,
+            moderationExemption: SmsModerationExemption::TICKET,
         ), $link);
 
         return true;

@@ -18,6 +18,7 @@ use HiEvents\Exceptions\SmsFileRejectedException;
 use HiEvents\Exceptions\SmsFileUnavailableException;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Helper\SmsPhoneNormalizer;
 use HiEvents\Repository\Interfaces\OrganizerSmsSettingRepositoryInterface;
@@ -26,6 +27,7 @@ use HiEvents\Repository\Interfaces\SmsMessageRepositoryInterface;
 use HiEvents\Services\Domain\Sms\DTO\PreparedSmsDTO;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Infrastructure\HttpSms\HttpSmsClient;
+use HiEvents\Services\Infrastructure\Moderation\DTO\SmsModerationContextDTO;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileMessageDTO;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileResultDTO;
 use HiEvents\Services\Infrastructure\SmsFile\SmsFileClient;
@@ -34,6 +36,13 @@ use Psr\Log\LoggerInterface;
 class SmsSendService
 {
     public const REQUEST_ID_PREFIX = 'picha-sms-';
+
+    private const MODERATION_CONTEXT = [
+        'HUMAN' => 'SMS de la billetterie PICHA Ticket, tapé par une personne (organisateur ou équipe PICHA) dans la messagerie SMS.',
+        'AGENT' => 'SMS de la billetterie PICHA Ticket, réponse écrite par Anicka (assistante) dans une conversation SMS.',
+        'AUTOMATIC' => 'SMS automatique de la billetterie PICHA Ticket, envoyé au nom de l\'organisateur (confirmation, rappel, alerte, compte rendu).',
+        'CAMPAIGN' => 'SMS de la billetterie PICHA Ticket : rappel ou campagne programmé par l\'organisateur pour ses participants.',
+    ];
 
     public function __construct(
         private readonly OrganizerSmsSettingRepositoryInterface $settingsRepository,
@@ -51,8 +60,10 @@ class SmsSendService
     /**
      * Sends one SMS now through the central queue as « urgent ». Only an SMS typed by a person (HUMAN) may go straight
      * to sms.picha.fr when the queue is off, down or refuses it: anything written by Anicka, a campaign or an automatism
-     * is moderated by the queue, so it is marked failed instead.
+     * is marked failed instead. Either way the moderator reads it first: held, it is marked failed with the reason and
+     * SmsModerationRefusedException is thrown.
      *
+     * @throws SmsModerationRefusedException
      * @throws SmsGatewayNotConfiguredException
      * @throws SmsRecipientOptedOutException
      * @throws InvalidSmsPhoneNumberException
@@ -77,6 +88,22 @@ class SmsSendService
     public static function mayBypassQueue(SmsMessageAuthorType $authorType): bool
     {
         return $authorType === SmsMessageAuthorType::HUMAN;
+    }
+
+    /**
+     * What the moderator is told about this SMS. Automatic and campaign texts are the same for many people: one
+     * approval serves them all.
+     */
+    public static function moderationContext(SendSmsDTO $sms): SmsModerationContextDTO
+    {
+        return new SmsModerationContextDTO(
+            source: SmsModerationContextDTO::DEFAULT_SOURCE.'-'.strtolower($sms->authorType->value),
+            shared: in_array($sms->authorType, [SmsMessageAuthorType::AUTOMATIC, SmsMessageAuthorType::CAMPAIGN], true),
+            template: $sms->moderationTemplate,
+            exemption: $sms->moderationExemption,
+            organizerId: $sms->organizerId,
+            context: self::MODERATION_CONTEXT[$sms->authorType->value] ?? null,
+        );
     }
 
     /**
@@ -147,6 +174,8 @@ class SmsSendService
             replyInConversation: $sms->replyInConversation,
             isSupervision: $sms->isSupervision,
             awaitsReply: $sms->awaitsReply,
+            moderationTemplate: $sms->moderationTemplate,
+            moderationExemption: $sms->moderationExemption,
         );
     }
 
@@ -210,6 +239,7 @@ class SmsSendService
             text: $prepared->sms->content,
             priority: SmsFilePriority::URGENT,
             ref: 'msg:'.$message->getId(),
+            moderation: self::moderationContext($prepared->sms),
         );
 
         try {
@@ -229,6 +259,10 @@ class SmsSendService
         }
 
         $message = $this->fileStatusService->applyToMessage($message, $result);
+
+        if ($result->heldByModeration) {
+            throw new SmsModerationRefusedException((string) $result->reason);
+        }
 
         if ($result->state->messageStatus() === SmsMessageStatus::FAILED) {
             throw new SmsGatewayException($result->reason ?? __('The SMS could not be sent'));
@@ -264,6 +298,7 @@ class SmsSendService
                 to: $prepared->phone,
                 content: $prepared->sms->content,
                 requestId: self::REQUEST_ID_PREFIX.$message->getId(),
+                moderation: self::moderationContext($prepared->sms),
             );
         } catch (SmsGatewayException $exception) {
             $this->messageRepository->updateFromArray($message->getId(), [

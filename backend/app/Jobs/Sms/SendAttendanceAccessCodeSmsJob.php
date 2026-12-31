@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Jobs\Sms;
 
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\Enums\SmsModerationExemption;
 use HiEvents\Exceptions\InvalidSmsPhoneNumberException;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
@@ -38,6 +39,7 @@ class SendAttendanceAccessCodeSmsJob implements ShouldQueue
                 phone: $this->phone,
                 content: $this->content,
                 authorType: SmsMessageAuthorType::CAMPAIGN,
+                moderationExemption: SmsModerationExemption::VERIFICATION_CODE,
             ));
         } catch (SmsGatewayNotConfiguredException|SmsRecipientOptedOutException|InvalidSmsPhoneNumberException|SmsGatewayException $exception) {
             $logger->warning('Attendance access code SMS not sent', [

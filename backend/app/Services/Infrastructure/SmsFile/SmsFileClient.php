@@ -6,6 +6,7 @@ namespace HiEvents\Services\Infrastructure\SmsFile;
 
 use HiEvents\Exceptions\SmsFileRejectedException;
 use HiEvents\Exceptions\SmsFileUnavailableException;
+use HiEvents\Services\Infrastructure\Moderation\SmsModerationGate;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileMessageDTO;
 use HiEvents\Services\Infrastructure\SmsFile\DTO\SmsFileResultDTO;
 use Illuminate\Config\Repository as ConfigRepository;
@@ -16,6 +17,8 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Client of the central SMS queue (picha-sms-file). The x-file-key is never logged.
+ * Every SMS is read by the moderator first (SmsModerationGate): a refused SMS never reaches the queue and comes back
+ * as a failed result with the reason.
  */
 class SmsFileClient
 {
@@ -24,6 +27,7 @@ class SmsFileClient
     public function __construct(
         private readonly ConfigRepository $config,
         private readonly LoggerInterface $logger,
+        private readonly ?SmsModerationGate $moderationGate = null,
     ) {}
 
     public function isEnabled(): bool
@@ -39,9 +43,15 @@ class SmsFileClient
      */
     public function enqueue(SmsFileMessageDTO $sms): SmsFileResultDTO
     {
-        $response = $this->call('POST', 'v1/sms', $sms->payload(), (int) $this->config->get('services.sms_file.timeout_seconds', 10));
+        $decision = $this->gate()->review($sms->to, $sms->text, $sms->moderation);
+        if (! $decision->allowed) {
+            return SmsFileResultDTO::heldByModeration($sms->ref, $decision->reason);
+        }
 
-        return $this->result((array) $response->json());
+        $sent = $this->asCorrected($sms, $decision->text);
+        $response = $this->call('POST', 'v1/sms', $sent->payload(), (int) $this->config->get('services.sms_file.timeout_seconds', 10));
+
+        return $this->withCorrection($this->result((array) $response->json()), $sms, $sent);
     }
 
     /**
@@ -61,19 +71,60 @@ class SmsFileClient
             throw new SmsFileRejectedException(sprintf('%d SMS at most per request', self::MAX_PER_REQUEST));
         }
 
-        $response = $this->call(
-            'POST',
-            'v1/sms',
-            array_values(array_map(fn (SmsFileMessageDTO $sms) => $sms->payload(), $messages)),
-            (int) $this->config->get('services.sms_file.batch_timeout_seconds', 30),
-        );
+        $messages = array_values($messages);
+        $decisions = $this->gate()->reviewMany(array_map(fn (SmsFileMessageDTO $sms) => [$sms->to, $sms->text, $sms->moderation], $messages));
 
-        $rows = $response->json();
-        if (! is_array($rows) || count($rows) !== count($messages)) {
-            throw new SmsFileUnavailableException('Unexpected answer of the SMS queue');
+        $results = [];
+        $allowed = [];
+        foreach ($messages as $index => $sms) {
+            if ($decisions[$index]->allowed) {
+                $allowed[$index] = $this->asCorrected($sms, $decisions[$index]->text);
+            } else {
+                $results[$index] = SmsFileResultDTO::heldByModeration($sms->ref, $decisions[$index]->reason);
+            }
         }
 
-        return array_map(fn ($row) => $this->result(is_array($row) ? $row : []), array_values($rows));
+        if ($allowed !== []) {
+            $response = $this->call(
+                'POST',
+                'v1/sms',
+                array_values(array_map(fn (SmsFileMessageDTO $sms) => $sms->payload(), $allowed)),
+                (int) $this->config->get('services.sms_file.batch_timeout_seconds', 30),
+            );
+
+            $rows = $response->json();
+            if (! is_array($rows) || count($rows) !== count($allowed)) {
+                throw new SmsFileUnavailableException('Unexpected answer of the SMS queue');
+            }
+
+            $rows = array_values($rows);
+            foreach (array_keys($allowed) as $position => $index) {
+                $row = $rows[$position];
+                $results[$index] = $this->withCorrection($this->result(is_array($row) ? $row : []), $messages[$index], $allowed[$index]);
+            }
+        }
+
+        ksort($results);
+
+        return array_values($results);
+    }
+
+    /**
+     * The SMS as the moderator wants it sent: corrected when it changed the text.
+     */
+    private function asCorrected(SmsFileMessageDTO $sms, ?string $text): SmsFileMessageDTO
+    {
+        return $text !== null && $text !== $sms->text ? $sms->withText($text) : $sms;
+    }
+
+    private function withCorrection(SmsFileResultDTO $result, SmsFileMessageDTO $original, SmsFileMessageDTO $sent): SmsFileResultDTO
+    {
+        return $sent->text !== $original->text ? $result->withCorrectedText($sent->text) : $result;
+    }
+
+    private function gate(): SmsModerationGate
+    {
+        return $this->moderationGate ?? app(SmsModerationGate::class);
     }
 
     /**

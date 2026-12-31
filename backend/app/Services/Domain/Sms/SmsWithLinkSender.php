@@ -64,6 +64,8 @@ class SmsWithLinkSender
             keepDraft: $text->keepDraft,
             replyInConversation: $text->replyInConversation,
             isSupervision: $text->isSupervision,
+            moderationTemplate: '{lien}',
+            moderationExemption: $text->moderationExemption,
         );
     }
 }

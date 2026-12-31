@@ -14,6 +14,7 @@ use HiEvents\DomainObjects\LiveChatSessionDomainObject;
 use HiEvents\Exceptions\InvalidSmsPhoneNumberException;
 use HiEvents\Exceptions\SmsGatewayException;
 use HiEvents\Exceptions\SmsGatewayNotConfiguredException;
+use HiEvents\Exceptions\SmsModerationRefusedException;
 use HiEvents\Exceptions\SmsRecipientOptedOutException;
 use HiEvents\Mail\LiveChat\LiveChatRefundUpdateMail;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
@@ -78,6 +79,13 @@ class RefundCustomerNotifier
                 ));
 
                 return self::CHANNEL_SMS;
+            } catch (SmsModerationRefusedException $exception) {
+                $this->logger->warning('Refund request: SMS to the customer held by the moderator, no e-mail either', [
+                    'live_chat_refund_request_id' => $request->getId(),
+                    'error' => $exception->getMessage(),
+                ]);
+
+                return null;
             } catch (SmsRecipientOptedOutException|SmsGatewayNotConfiguredException|InvalidSmsPhoneNumberException|SmsGatewayException $exception) {
                 $this->logger->info('Refund request: SMS to the customer not sent, e-mail used', [
                     'live_chat_refund_request_id' => $request->getId(),

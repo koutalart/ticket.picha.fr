@@ -73,6 +73,11 @@ return [
         'url' => env('MODERATION_URL', 'http://172.22.0.1:8098'),
         'key' => env('MODERATION_KEY'),
         'timeout_seconds' => (int) env('MODERATION_TIMEOUT_SECONDS', 20),
+        'sms_enabled' => filter_var(env('MODERATION_SMS_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'sms_approval_ttl_minutes' => (int) env('MODERATION_SMS_APPROVAL_TTL_MINUTES', 1440),
+        'sms_conversation_ttl_minutes' => (int) env('MODERATION_SMS_CONVERSATION_TTL_MINUTES', 15),
+        'sms_refusal_ttl_minutes' => (int) env('MODERATION_SMS_REFUSAL_TTL_MINUTES', 10),
+        'sms_unavailable_pause_seconds' => (int) env('MODERATION_SMS_UNAVAILABLE_PAUSE_SECONDS', 60),
     ],
 
     'sms_file' => [

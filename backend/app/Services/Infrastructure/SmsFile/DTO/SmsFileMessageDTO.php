@@ -6,6 +6,7 @@ namespace HiEvents\Services\Infrastructure\SmsFile\DTO;
 
 use HiEvents\DataTransferObjects\BaseDataObject;
 use HiEvents\DomainObjects\Enums\SmsFilePriority;
+use HiEvents\Services\Infrastructure\Moderation\DTO\SmsModerationContextDTO;
 
 class SmsFileMessageDTO extends BaseDataObject
 {
@@ -17,7 +18,22 @@ class SmsFileMessageDTO extends BaseDataObject
         public readonly SmsFilePriority $priority,
         public readonly string $ref,
         public readonly ?string $campaign = null,
+        public readonly ?SmsModerationContextDTO $moderation = null,
     ) {}
+
+    public function withText(string $text): self
+    {
+        return new self(
+            organizerId: $this->organizerId,
+            from: $this->from,
+            to: $this->to,
+            text: $text,
+            priority: $this->priority,
+            ref: $this->ref,
+            campaign: $this->campaign,
+            moderation: $this->moderation,
+        );
+    }
 
     public function payload(): array
     {

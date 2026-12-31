@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Domain\OrganizerCalendar;
 
 use HiEvents\DomainObjects\Enums\SmsMessageAuthorType;
+use HiEvents\DomainObjects\Enums\SmsModerationExemption;
 use HiEvents\DomainObjects\OrganizerCalendarDomainObject;
 use HiEvents\Exceptions\InvalidSmsPhoneNumberException;
 use HiEvents\Exceptions\OrganizerCalendarCodeUnavailableException;
@@ -44,6 +45,7 @@ class OrganizerCalendarCodeNotifier
                 ], CustomerLocale::get()),
                 authorType: SmsMessageAuthorType::AUTOMATIC,
                 keepDraft: true,
+                moderationExemption: SmsModerationExemption::VERIFICATION_CODE,
             ));
         } catch (SmsGatewayNotConfiguredException|SmsRecipientOptedOutException|InvalidSmsPhoneNumberException|SmsGatewayException $exception) {
             $this->logger->warning('Organizer calendar access code SMS not sent', [

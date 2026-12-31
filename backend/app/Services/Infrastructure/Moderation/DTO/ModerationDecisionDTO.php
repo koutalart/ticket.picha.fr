@@ -11,5 +11,7 @@ class ModerationDecisionDTO extends BaseDataObject
     public function __construct(
         public readonly bool $allowed,
         public readonly string $reason,
+        public readonly bool $unavailable = false,
+        public readonly ?string $text = null,
     ) {}
 }
