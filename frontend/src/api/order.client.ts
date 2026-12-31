@@ -1,5 +1,6 @@
 import {publicApi} from "./public-client.ts";
 import {
+    ExistingOrderCheck,
     GenericDataResponse,
     GenericPaginatedResponse,
     IdParam,
@@ -191,6 +192,13 @@ export const orderClientPublic = {
     getRefundProtection: async (eventId: IdParam, orderShortId: IdParam) => {
         const response = await publicApi.get<GenericDataResponse<RefundProtectionOffer | null>>(
             withSessionIdentifier(`events/${eventId}/order/${orderShortId}/refund-protection`)
+        );
+        return response.data;
+    },
+
+    getExistingOrder: async (eventId: IdParam, orderShortId: IdParam) => {
+        const response = await publicApi.get<GenericDataResponse<ExistingOrderCheck>>(
+            withSessionIdentifier(`events/${eventId}/order/${orderShortId}/existing-order`)
         );
         return response.data;
     },

@@ -1148,6 +1148,10 @@ export interface OrderItem {
     total_service_fee?: number;
 }
 
+export interface ExistingOrderCheck {
+    has_existing_order: boolean;
+}
+
 export interface RefundProtectionOffer {
     product_id: number;
     title: string;

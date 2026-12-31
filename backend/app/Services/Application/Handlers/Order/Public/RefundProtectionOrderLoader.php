@@ -18,7 +18,7 @@ use HiEvents\Services\Infrastructure\Session\CheckoutSessionManagementService;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 /**
- * Loads a reserved, unexpired order of the current checkout session, for the refund protection endpoints.
+ * Loads a reserved, unexpired order of the current checkout session, for the refund protection and existing order endpoints.
  */
 class RefundProtectionOrderLoader
 {

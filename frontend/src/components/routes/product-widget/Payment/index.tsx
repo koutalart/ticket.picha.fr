@@ -22,9 +22,11 @@ import {trackEvent, AnalyticsEvents} from "../../../../utilites/analytics.ts";
 import {LoadingMask} from "../../../common/LoadingMask";
 import {useIsFetching} from "@tanstack/react-query";
 import {useGetOrderRefundProtectionPublic} from "../../../../queries/useGetOrderRefundProtectionPublic.ts";
+import {useGetExistingOrderPublic} from "../../../../queries/useGetExistingOrderPublic.ts";
 import {useUpdateOrderRefundProtectionPublic} from "../../../../mutations/useUpdateOrderRefundProtectionPublic.ts";
 import {GET_INITIATE_STRIPE_SESSION_PUBLIC_QUERY_KEY} from "../../../../queries/useCreateStripePaymentIntent.ts";
 import {RefundProtectionOption} from "./RefundProtectionOption";
+import {ExistingOrderNotice} from "./ExistingOrderNotice";
 import {CheckoutLegalNotice} from "../../../common/CheckoutLegalNotice";
 
 const Payment = () => {
@@ -40,6 +42,7 @@ const Payment = () => {
     const [submitHandler, setSubmitHandler] = useState<(() => Promise<void>) | null>(null);
     const transitionOrderToOfflinePaymentMutation = useTransitionOrderToOfflinePaymentPublic();
     const {data: refundProtection} = useGetOrderRefundProtectionPublic(eventId, orderShortId, !!order?.is_payment_required);
+    const {data: existingOrder} = useGetExistingOrderPublic(eventId, orderShortId, !!order?.is_payment_required);
     const refundProtectionMutation = useUpdateOrderRefundProtectionPublic();
     const isStripeIntentFetching = useIsFetching({queryKey: [GET_INITIATE_STRIPE_SESSION_PUBLIC_QUERY_KEY, eventId, orderShortId]}) > 0;
     const isRefundProtectionChecked = refundProtectionMutation.isPending
@@ -129,6 +132,7 @@ const Payment = () => {
     return (
         <>
             <CheckoutContent>
+                {existingOrder?.has_existing_order && <ExistingOrderNotice/>}
                 {(event && order) && (
                     <InlineOrderSummary event={event} order={order} defaultExpanded={false}/>
                 )}
