@@ -51,14 +51,17 @@ export const facebookPixelPlugin: TrackingPixelPlugin = {
         const eventMap: Record<string, string> = {
             'ViewContent': 'ViewContent',
             'InitiateCheckout': 'InitiateCheckout',
+            'AddPaymentInfo': 'AddPaymentInfo',
             'Purchase': 'Purchase',
         };
         const fbEvent = eventMap[data.eventName] || data.eventName;
         fbq('track', fbEvent, {
             value: data.value || 0,
-            currency: data.currency || 'USD',
+            currency: data.currency ? data.currency.toUpperCase() : 'EUR',
             content_name: data.contentName,
             content_ids: data.contentId ? [String(data.contentId)] : undefined,
+            content_type: data.contentId ? 'product' : undefined,
+            num_items: typeof data.numItems === 'number' && data.numItems > 0 ? data.numItems : undefined,
         }, data.eventId ? {eventID: data.eventId} : undefined);
     },
 

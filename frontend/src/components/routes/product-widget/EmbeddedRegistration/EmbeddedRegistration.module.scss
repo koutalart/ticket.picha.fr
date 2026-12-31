@@ -1823,3 +1823,20 @@ textarea.fieldInput {
 .compactRecapTotal {
   font-weight: 600;
 }
+
+@media (max-width: 600px) {
+  .line:has(.quickQuantities) {
+    flex-wrap: wrap;
+
+    .lineInfo {
+      flex-basis: 100%;
+    }
+
+    .quantityControls {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}

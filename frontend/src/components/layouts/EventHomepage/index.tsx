@@ -135,6 +135,8 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
         if (consentGranted && hasActivePixels()) {
             trackPixelEvent({
                 eventName: 'ViewContent',
+                value: getLowestAvailablePrice(event) ?? 0,
+                currency: event.currency,
                 contentName: event.title,
                 contentId: event.id,
                 eventId: metaEventId,

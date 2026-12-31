@@ -33,6 +33,7 @@ export const googleTagManagerPlugin: TrackingPixelPlugin = {
         const eventMap: Record<string, string> = {
             'ViewContent': 'view_item',
             'InitiateCheckout': 'begin_checkout',
+            'AddPaymentInfo': 'add_payment_info',
             'Purchase': 'purchase',
         };
         window.dataLayer?.push({

@@ -44,6 +44,7 @@ export const googleAnalytics4Plugin: TrackingPixelPlugin = {
         const eventMap: Record<string, string> = {
             'ViewContent': 'view_item',
             'InitiateCheckout': 'begin_checkout',
+            'AddPaymentInfo': 'add_payment_info',
             'Purchase': 'purchase',
         };
         const gaEvent = eventMap[data.eventName] || data.eventName;
