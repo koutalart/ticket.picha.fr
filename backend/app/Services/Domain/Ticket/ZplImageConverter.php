@@ -15,6 +15,8 @@ class ZplImageConverter
 
     private const LIGHT_LOGO_RATIO = 0.8;
 
+    private const INK_SATURATION = 110;
+
     public function convert(string $imageData, int $maxWidth, int $maxHeight): ?ZplGraphicDTO
     {
         $source = @imagecreatefromstring($imageData);
@@ -80,7 +82,8 @@ class ZplImageConverter
                 $red = ($rgba >> 16) & 0xFF;
                 $green = ($rgba >> 8) & 0xFF;
                 $blue = $rgba & 0xFF;
-                $luminance[] = (int) round(0.299 * $red + 0.587 * $green + 0.114 * $blue);
+                $saturated = max($red, $green, $blue) - min($red, $green, $blue) >= self::INK_SATURATION;
+                $luminance[] = $saturated ? 0 : (int) round(0.299 * $red + 0.587 * $green + 0.114 * $blue);
                 $opaque[] = $alpha < self::OPAQUE_ALPHA;
             }
         }
