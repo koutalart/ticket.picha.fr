@@ -21,6 +21,7 @@ use HiEvents\Repository\Interfaces\LiveChatSessionRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Domain\Customer\CustomerLocaleResolver;
 use HiEvents\Services\Domain\LiveChat\LiveChatService;
+use HiEvents\Services\Domain\Moderation\ModerationContextBuilder;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
 use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
@@ -50,6 +51,7 @@ class RefundCustomerNotifier
         private readonly Mailer $mailer,
         private readonly LoggerInterface $logger,
         private readonly ContentModerationClient $moderation,
+        private readonly ModerationContextBuilder $moderationContext,
     ) {}
 
     public function locale(LiveChatRefundRequestDomainObject $request): string
@@ -94,7 +96,7 @@ class RefundCustomerNotifier
         }
 
         if ($writtenByAssistant
-            && ! $this->moderation->review('billetterie-remboursement', 'email', $email, $text, 'remboursement:'.$request->getId())->allowed) {
+            && ! $this->moderation->review('billetterie-remboursement', 'email', $email, $text, 'remboursement:'.$request->getId(), $this->moderationContext->forRefund($request))->allowed) {
             $this->logger->warning('Refund request: e-mail to the customer held by the moderator', ['live_chat_refund_request_id' => $request->getId()]);
 
             return null;

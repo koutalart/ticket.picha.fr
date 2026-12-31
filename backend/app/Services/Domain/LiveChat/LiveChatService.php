@@ -49,6 +49,7 @@ use HiEvents\Services\Domain\LiveChat\Question\LiveChatQuestionService;
 use HiEvents\Services\Domain\LiveChat\Refund\LiveChatRefundProtectionService;
 use HiEvents\Services\Domain\LiveChat\TicketResend\DTO\LiveChatTicketResendReplyDTO;
 use HiEvents\Services\Domain\LiveChat\TicketResend\LiveChatTicketResendService;
+use HiEvents\Services\Domain\Moderation\ModerationContextBuilder;
 use HiEvents\Services\Domain\Sms\DTO\SmsAssistantEventInfoDTO;
 use HiEvents\Services\Domain\Sms\SmsAssistantEventCatalogService;
 use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
@@ -155,8 +156,9 @@ class LiveChatService
         private readonly ImageRepositoryInterface $imageRepository,
         private readonly LiveChatTicketResendService $ticketResendService,
         private readonly LiveChatPromoContextBuilder $promoContextBuilder,
-        private readonly ?UneAnickaClient $router = null,
-        private readonly ?ContentModerationClient $moderation = null,
+        private readonly UneAnickaClient $router,
+        private readonly ContentModerationClient $moderation,
+        private readonly ModerationContextBuilder $moderationContext,
     ) {}
 
     public function getConfig(int $organizerId, ?int $eventId = null): LiveChatConfigDTO
@@ -1053,10 +1055,6 @@ class LiveChatService
      */
     private function routerDecision(LiveChatSessionDomainObject $session, string $content): UneAnickaDecisionDTO
     {
-        if ($this->router === null) {
-            return UneAnickaDecisionDTO::allowedByDefault('no router');
-        }
-
         return $this->router->decide('billetterie-chat', $this->routerContact($session), 'chat', $content, $session->getOrganizerId());
     }
 
@@ -1065,16 +1063,13 @@ class LiveChatService
      */
     private function replyAllowed(LiveChatSessionDomainObject $session, LiveChatReplyDTO $reply): bool
     {
-        if ($this->moderation === null) {
-            return true;
-        }
-
         return $this->moderation->review(
             'billetterie-chat',
             'chat',
-            $this->routerContact($session),
+            '',
             $reply->text(),
             'chat:'.$session->getPublicId(),
+            $this->moderationContext->forChat($session),
         )->allowed;
     }
 

@@ -22,6 +22,7 @@ use HiEvents\Services\Domain\LiveChat\LiveChatReplyGenerator;
 use HiEvents\Services\Domain\LiveChat\LiveChatService;
 use HiEvents\Services\Domain\LiveChat\Question\LiveChatAnswerRelayService;
 use HiEvents\Services\Domain\LiveChat\Refund\Approval\RefundCustomerNotifier;
+use HiEvents\Services\Domain\Moderation\ModerationContextBuilder;
 use HiEvents\Services\Domain\Sms\DTO\SendSmsDTO;
 use HiEvents\Services\Domain\Sms\SmsSendService;
 use HiEvents\Services\Infrastructure\Moderation\ContentModerationClient;
@@ -79,7 +80,7 @@ class AssistantTextModerationTest extends TestCase
         $this->sendService->shouldReceive('send')->andThrow(new SmsGatewayException('refusé'));
         $this->moderation->shouldReceive('review')
             ->once()
-            ->with('billetterie-remboursement', 'email', 'client@example.com', 'Le dossier avance.', 'remboursement:3')
+            ->with('billetterie-remboursement', 'email', 'client@example.com', 'Le dossier avance.', 'remboursement:3', 'contexte remboursement')
             ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'à relire'));
         $this->mailer->shouldNotReceive('to');
 
@@ -112,15 +113,25 @@ class AssistantTextModerationTest extends TestCase
     {
         $this->moderation->shouldReceive('review')
             ->once()
-            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation) => $source === 'billetterie-relais'
+            ->withArgs(fn (string $source, string $channel, string $contact, string $text, ?string $conversation, string $context) => $source === 'billetterie-relais'
                 && $channel === 'email'
                 && $contact === 'visiteur@example.com'
                 && str_contains($text, 'Oui, il sera là.')
-                && $conversation === 'question:5')
+                && $conversation === 'question:5'
+                && $context === 'contexte relais')
             ->andReturn(new ModerationDecisionDTO(allowed: false, reason: 'moderator unreachable'));
         $this->mailer->shouldNotReceive('to');
 
         $this->assertTrue($this->relayService(phone: null, email: 'visiteur@example.com')->relay(5));
+    }
+
+    private function context(): ModerationContextBuilder
+    {
+        $context = Mockery::mock(ModerationContextBuilder::class);
+        $context->shouldReceive('forRefund')->andReturn('contexte remboursement');
+        $context->shouldReceive('forRelay')->andReturn('contexte relais');
+
+        return $context;
     }
 
     private function smsSucceeds(): void
@@ -160,6 +171,7 @@ class AssistantTextModerationTest extends TestCase
             $this->mailer,
             new NullLogger,
             $this->moderation,
+            $this->context(),
         );
     }
 
@@ -207,6 +219,7 @@ class AssistantTextModerationTest extends TestCase
             $this->mailer,
             new NullLogger,
             $this->moderation,
+            $this->context(),
         );
     }
 }
