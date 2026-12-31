@@ -41,6 +41,14 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(20)->by($request->route('order_short_id') ?? $request->ip());
         });
 
+        // The hourly budget is per IP because each order can only test the contact details saved on it.
+        RateLimiter::for('existing-order-check', function (Request $request) {
+            return [
+                Limit::perMinute(10)->by('existing-order-check:order:'.$request->route('order_short_id')),
+                Limit::perHour(60)->by('existing-order-check:ip:'.$request->ip()),
+            ];
+        });
+
         RateLimiter::for('organizer-calendar-code', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());
         });

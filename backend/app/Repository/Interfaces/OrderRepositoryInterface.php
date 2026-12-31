@@ -37,6 +37,11 @@ interface OrderRepositoryInterface extends RepositoryInterface
 
     public function countActivePromoCodeUsage(int $promoCodeId): int;
 
+    /**
+     * Whether another paid order or open reservation of the event, not fully refunded, belongs to this buyer e-mail or phone (E.164).
+     */
+    public function hasConfirmedOrderForContact(int $eventId, int $excludedOrderId, ?string $email, ?string $phone): bool;
+
     public function getAllOrdersForAdmin(
         ?string $search = null,
         int $perPage = 20,

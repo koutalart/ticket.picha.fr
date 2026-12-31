@@ -7,11 +7,14 @@ namespace HiEvents\Repository\Eloquent;
 use Carbon\CarbonInterface;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\Enums\ProductType;
+use HiEvents\DomainObjects\Enums\QuestionTypeEnum;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
+use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\Helper\SmsPhoneNormalizer;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Models\Order;
 use HiEvents\Models\OrderItem;
@@ -22,6 +25,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\BoxOffice\DTO\BoxOfficeOrderFilterDTO;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use HiEvents\DomainObjects\EventDomainObject;
@@ -208,6 +212,53 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         $this->resetModel();
 
         return $count;
+    }
+
+    public function hasConfirmedOrderForContact(int $eventId, int $excludedOrderId, ?string $email, ?string $phone): bool
+    {
+        if ($email === null && $phone === null) {
+            return false;
+        }
+
+        $phoneSuffix = $phone !== null ? SmsPhoneNormalizer::matchingSuffix($phone) : null;
+
+        return Order::query()
+            ->where('orders.event_id', $eventId)
+            ->where('orders.id', '!=', $excludedOrderId)
+            ->whereIn('orders.status', [
+                OrderStatus::COMPLETED->name,
+                OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
+            ])
+            ->where(static function (Builder $query) {
+                $query->whereNull('orders.refund_status')
+                    ->orWhere('orders.refund_status', '!=', OrderRefundStatus::REFUNDED->name);
+            })
+            ->where(static function (Builder $query) use ($email, $phone, $phoneSuffix) {
+                if ($email !== null) {
+                    $query->orWhereRaw('lower(orders.email) = ?', [mb_strtolower($email)]);
+                }
+
+                if ($phone !== null) {
+                    $query->orWhereIn('orders.phone', SmsPhoneNormalizer::equivalents($phone));
+                }
+
+                if ($phoneSuffix !== null) {
+                    $query
+                        ->orWhereExists(static fn (QueryBuilder $answers) => $answers
+                            ->from('question_answers')
+                            ->join('questions', 'questions.id', '=', 'question_answers.question_id')
+                            ->whereColumn('question_answers.order_id', 'orders.id')
+                            ->whereNull('question_answers.attendee_id')
+                            ->whereNull('question_answers.deleted_at')
+                            ->where('questions.type', QuestionTypeEnum::PHONE->name)
+                            ->whereRaw("right(regexp_replace(question_answers.answer::text, '\\D', '', 'g'), 9) = ?", [$phoneSuffix]))
+                        ->orWhereExists(static fn (QueryBuilder $sales) => $sales
+                            ->from('box_office_sales')
+                            ->whereColumn('box_office_sales.order_id', 'orders.id')
+                            ->whereRaw("right(regexp_replace(box_office_sales.phone, '\\D', '', 'g'), 9) = ?", [$phoneSuffix]));
+                }
+            })
+            ->exists();
     }
 
     public function getAllOrdersForAdmin(
