@@ -318,16 +318,16 @@ msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} 天, {hours} 小時, {minutes} 分鐘, 和 {seconds} 秒"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:51
-msgid "{delay, plural, one {Stripe pays out each sale # day after the payment.} other {Stripe pays out each sale # days after the payment.}}"
-msgstr "{delay, plural, one {Stripe 在付款 # 天後支付每筆銷售款。} other {Stripe 在付款 # 天後支付每筆銷售款。}}"
+#~ msgid "{delay, plural, one {Stripe pays out each sale # day after the payment.} other {Stripe pays out each sale # days after the payment.}}"
+#~ msgstr "{delay, plural, one {Stripe 在付款 # 天後支付每筆銷售款。} other {Stripe 在付款 # 天後支付每筆銷售款。}}"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:37
-msgid "{delay, plural, one {Stripe pays out every {weekday} the sales paid at least # day before.} other {Stripe pays out every {weekday} the sales paid at least # days before.}}"
-msgstr "{delay, plural, one {Stripe 每{weekday}支付至少 # 天前已付款的銷售款。} other {Stripe 每{weekday}支付至少 # 天前已付款的銷售款。}}"
+#~ msgid "{delay, plural, one {Stripe pays out every {weekday} the sales paid at least # day before.} other {Stripe pays out every {weekday} the sales paid at least # days before.}}"
+#~ msgstr "{delay, plural, one {Stripe 每{weekday}支付至少 # 天前已付款的銷售款。} other {Stripe 每{weekday}支付至少 # 天前已付款的銷售款。}}"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:45
-msgid "{delay, plural, one {Stripe pays out on day {monthDay} of each month the sales paid at least # day before.} other {Stripe pays out on day {monthDay} of each month the sales paid at least # days before.}}"
-msgstr "{delay, plural, one {Stripe 每月 {monthDay} 日支付至少 # 天前已付款的銷售款。} other {Stripe 每月 {monthDay} 日支付至少 # 天前已付款的銷售款。}}"
+#~ msgid "{delay, plural, one {Stripe pays out on day {monthDay} of each month the sales paid at least # day before.} other {Stripe pays out on day {monthDay} of each month the sales paid at least # days before.}}"
+#~ msgstr "{delay, plural, one {Stripe 每月 {monthDay} 日支付至少 # 天前已付款的銷售款。} other {Stripe 每月 {monthDay} 日支付至少 # 天前已付款的銷售款。}}"
 
 #: src/components/routes/event/GettingStarted/index.tsx:191
 msgid "{doneCount} of {0} steps done"
@@ -366,6 +366,7 @@ msgstr "{minutes} 分鐘前"
 msgid "{minutes} minutes and {seconds} seconds"
 msgstr "{分}分鐘和{秒}秒鐘"
 
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:63
 #: src/components/routes/organizer/QrCodes/QrCampaignCard.tsx:37
 msgid "{orders, plural, one {# order} other {# orders}}"
 msgstr "{orders, plural, other {# 個訂單}}"
@@ -398,6 +399,10 @@ msgstr "已收到 {received} 則短訊，已發送 {sent} 則短訊"
 #: src/components/routes/event/BoxOffice/SaleForm/index.tsx:856
 msgid "{remaining} remaining"
 msgstr ""
+
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:64
+msgid "{reservations, plural, one {# reservation} other {# reservations}}"
+msgstr "{reservations, plural, other {# 個預訂}}"
 
 #: src/components/routes/product-widget/EmbeddedRegistration/index.tsx:1756
 msgid "{selectedTicketCount} places"
@@ -440,7 +445,6 @@ msgid "/ {0} scanned"
 msgstr ""
 
 #: src/components/routes/event/EventDashboard/index.tsx:103
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:116
 msgid "+ {0} awaiting payment collection"
 msgstr ""
 
@@ -1415,7 +1419,7 @@ msgstr "全部"
 msgid "All"
 msgstr "全部"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:77
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:104
 msgctxt "events tab"
 msgid "All"
 msgstr "全部"
@@ -1541,8 +1545,12 @@ msgid "already known, completed without being overwritten"
 msgstr "已存在，補充資料但不覆蓋"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:111
-msgid "Already paid out"
-msgstr "已支付"
+#~ msgid "Already paid out"
+#~ msgstr "已支付"
+
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:75
+msgid "Already received: {0}"
+msgstr "已到帳：{0}"
 
 #: src/components/modals/RefundOrderModal/index.tsx:126
 msgid "Already Refunded"
@@ -1980,6 +1988,10 @@ msgstr "您在歐盟註冊了增值稅嗎？"
 msgid "Area"
 msgstr ""
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:61
+msgid "Around {0}"
+msgstr "{0} 左右"
+
 #: src/utilites/eventPages.ts:10
 msgctxt "event dedicated page"
 msgid "Artists"
@@ -2315,9 +2327,9 @@ msgid "Available"
 msgstr "可用"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:107
-msgctxt "stripe balance"
-msgid "Available"
-msgstr "可用"
+#~ msgctxt "stripe balance"
+#~ msgid "Available"
+#~ msgstr "可用"
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:375
 msgid "Available once a cover video has been added."
@@ -2468,7 +2480,7 @@ msgstr "襟章 + 入場"
 msgid "Badge printing…"
 msgstr "正在列印名牌…"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:132
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:168
 msgid "Balance due to PICHA"
 msgstr "應付 PICHA 餘額"
 
@@ -4305,7 +4317,7 @@ msgstr ""
 msgid "Cover video saved"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:214
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
 #: src/components/routes/organizer/QrCodes/QrCampaignModal.tsx:48
 #: src/components/routes/organizer/QrCodes/QrLinkFormModal.tsx:549
 msgid "Create"
@@ -4417,7 +4429,7 @@ msgstr "建立自定義範本"
 #: src/components/common/NoEventsBlankSlate/index.tsx:27
 #: src/components/layouts/OrganizerLayout/index.tsx:178
 #: src/components/routes/organizer/Events/index.tsx:66
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:251
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:298
 msgid "Create Event"
 msgstr "創建活動"
 
@@ -5289,7 +5301,7 @@ msgstr "草稿"
 msgid "Draft saved"
 msgstr "草稿已儲存"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:80
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:107
 #: src/components/routes/organizer/Publications/labels.ts:63
 msgid "Drafts"
 msgstr "草稿"
@@ -7284,8 +7296,8 @@ msgid "Frequently asked questions."
 msgstr ""
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:16
-msgid "Friday"
-msgstr "星期五"
+#~ msgid "Friday"
+#~ msgstr "星期五"
 
 #: src/components/organizerTemplates/Tour/index.tsx:258
 msgid "from"
@@ -8141,6 +8153,10 @@ msgstr "包括{0}個產品"
 msgid "Includes 1 product"
 msgstr "包括1個產品"
 
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:128
+msgid "Including {0} already collected on site"
+msgstr "其中 {0} 已在現場收取"
+
 #: src/components/routes/event/EventDashboard/index.tsx:97
 msgid "including {0} refunded"
 msgstr ""
@@ -8776,17 +8792,22 @@ msgstr "最近觸發"
 msgid "Last Used"
 msgstr "最近一次使用"
 
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:65
+msgctxt "bank transfers"
+msgid "Later"
+msgstr "稍後"
+
 #: src/components/common/LiveChatWindow/index.tsx:799
 msgid "Later"
 msgstr "稍後"
 
 #: src/components/routes/event/EventDashboard/index.tsx:274
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:308
 msgid "Latest orders"
 msgstr ""
 
 #: src/components/routes/event/EventDashboard/index.tsx:274
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:261
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:308
 msgid "Latest registrations"
 msgstr ""
 
@@ -9515,8 +9536,8 @@ msgid "Mobile video saved"
 msgstr ""
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:12
-msgid "Monday"
-msgstr "星期一"
+#~ msgid "Monday"
+#~ msgstr "星期一"
 
 #: src/components/routes/admin/Dashboard/index.tsx:163
 msgid "Monetary values are approximate totals across all currencies"
@@ -9743,8 +9764,8 @@ msgid "Nearby notification"
 msgstr ""
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:118
-msgid "Net amounts: {0} paid online, minus {1} for PICHA and {2} of Stripe fees."
-msgstr "淨額：網上支付 {0}，減去 PICHA 的 {1} 及 Stripe 手續費 {2}。"
+#~ msgid "Net amounts: {0} paid online, minus {1} for PICHA and {2} of Stripe fees."
+#~ msgstr "淨額：網上支付 {0}，減去 PICHA 的 {1} 及 Stripe 手續費 {2}。"
 
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:85
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:42
@@ -10066,7 +10087,7 @@ msgid "No event has been assigned to you."
 msgstr "沒有分配給您的活動。"
 
 #: src/components/routes/organizer/Events/index.tsx:96
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:246
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:293
 msgid "No event matches your search."
 msgstr ""
 
@@ -10078,7 +10099,7 @@ msgstr "暫無活動"
 msgid "No events found"
 msgstr "未找到活動"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:247
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:294
 msgid "No events here yet."
 msgstr ""
 
@@ -10199,7 +10220,7 @@ msgid "No orders to show"
 msgstr "無訂單顯示"
 
 #: src/components/routes/event/EventDashboard/index.tsx:280
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:268
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:315
 msgid "No orders yet."
 msgstr ""
 
@@ -10233,8 +10254,8 @@ msgid "No Payment Required"
 msgstr "無需支付"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:128
-msgid "No payout planned for now."
-msgstr "目前沒有預定的付款。"
+#~ msgid "No payout planned for now."
+#~ msgstr "目前沒有預定的付款。"
 
 #: src/components/routes/admin/Dashboard/index.tsx:282
 msgid "No popular events in the last 14 days"
@@ -10700,7 +10721,7 @@ msgstr "線下支付信息"
 msgid "Offline Payments Settings"
 msgstr "線下支付設置"
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:138
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:57
 msgid "On its way to your bank"
 msgstr "正在轉入您的銀行"
 
@@ -10748,7 +10769,6 @@ msgid "On-site sales (already collected by you)"
 msgstr "現場銷售（您已收款）"
 
 #: src/components/routes/event/EventDashboard/index.tsx:100
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:102
 msgid "On-site sales (already collected by you): {0}"
 msgstr "現場銷售（您已收款）：{0}"
 
@@ -10886,7 +10906,6 @@ msgid "Online sales (paid out by Stripe)"
 msgstr "網上銷售（由 Stripe 支付）"
 
 #: src/components/routes/event/EventDashboard/index.tsx:99
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:101
 msgid "Online sales (paid out by Stripe): {0}"
 msgstr "網上銷售（由 Stripe 支付）：{0}"
 
@@ -11382,8 +11401,7 @@ msgstr "訂單已被取消"
 #: src/components/routes/event/Reports/SalesBySourceReport/index.tsx:92
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:173
 #: src/components/routes/organizer/Contacts/ContactDetail/index.tsx:252
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:111
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:120
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:137
 #: src/components/routes/organizer/QrCodes/QrLinkStatsDrawer.tsx:80
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:103
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:66
@@ -11608,7 +11626,7 @@ msgstr "共 {0} 人預計到場"
 msgid "Outgoing Messages"
 msgstr "發出的訊息"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:156
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:192
 msgctxt "organizer home"
 msgid "Overview"
 msgstr "總覽"
@@ -11805,7 +11823,7 @@ msgstr "密碼不一樣"
 msgid "Past"
 msgstr "過去"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:79
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:106
 msgctxt "events tab"
 msgid "Past"
 msgstr "過去"
@@ -11974,9 +11992,9 @@ msgid "Peace of mind option, {amount}"
 msgstr "安心選項，{amount}"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:103
-msgctxt "stripe balance"
-msgid "Pending"
-msgstr "待處理"
+#~ msgctxt "stripe balance"
+#~ msgid "Pending"
+#~ msgstr "待處理"
 
 #: src/components/routes/admin/Messages/index.tsx:124
 msgid "Pending Review"
@@ -13438,7 +13456,7 @@ msgstr "已登記參加者"
 #: src/components/routes/event/orders.tsx:86
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:27
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:110
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:136
 msgid "Registered people"
 msgstr ""
 
@@ -13864,6 +13882,11 @@ msgstr "重新發送門票電郵"
 msgid "Resending..."
 msgstr "重新發送..."
 
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:150
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:241
+msgid "Reservations to collect"
+msgstr "待收款預訂"
+
 #: src/components/common/OrdersTable/index.tsx:423
 msgid "Reserved"
 msgstr "已預留"
@@ -14153,8 +14176,8 @@ msgid "San Francisco"
 msgstr "舊金山"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:17
-msgid "Saturday"
-msgstr "星期六"
+#~ msgid "Saturday"
+#~ msgstr "星期六"
 
 #: src/components/common/OrganizerFontManager/index.tsx:149
 #: src/components/common/PlatformFeesSettings/index.tsx:249
@@ -14390,7 +14413,7 @@ msgid "Search affiliates..."
 msgstr "搜尋推廣夥伴..."
 
 #: src/components/routes/organizer/Events/index.tsx:60
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:144
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:180
 msgid "Search an event…"
 msgstr ""
 
@@ -15578,7 +15601,7 @@ msgstr "出了點問題。請稍後再試。"
 msgid "Something went wrong. Please try again."
 msgstr "出錯了。請重試。"
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:136
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:56
 msgid "Soon"
 msgstr "即將"
 
@@ -15821,7 +15844,7 @@ msgstr "Stripe Connect"
 msgid "Stripe Connected"
 msgstr "Stripe 已連接"
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:87
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:41
 msgid "Stripe information is unavailable for the moment. Try again in a few minutes."
 msgstr "Stripe 資訊暫時無法使用。請幾分鐘後再試。"
 
@@ -15841,7 +15864,7 @@ msgstr "Stripe 付款 ID"
 msgid "Stripe payments are not enabled for this event."
 msgstr "此活動未啟用 Stripe 支付。"
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:28
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:79
 msgid "Stripe pays out when you ask for it from your Stripe account."
 msgstr "在您的 Stripe 帳戶中申請時，Stripe 才會付款。"
 
@@ -16086,8 +16109,8 @@ msgid "Summer Music Festival 2025"
 msgstr "2025夏季音樂節"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:18
-msgid "Sunday"
-msgstr "星期日"
+#~ msgid "Sunday"
+#~ msgstr "星期日"
 
 #: src/components/routes/event/Settings/Sections/DailyReportSettings/index.tsx:88
 msgid "Supervision copy"
@@ -17232,8 +17255,8 @@ msgid "This will not be visible to customers, but helps you identify the affilia
 msgstr "呢個唔會俾客戶睇到，但可以幫你識別推廣夥伴。"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:15
-msgid "Thursday"
-msgstr "星期四"
+#~ msgid "Thursday"
+#~ msgstr "星期四"
 
 #: src/components/common/AttendeeTable/index.tsx:387
 #: src/components/routes/my-tickets/index.tsx:85
@@ -17426,7 +17449,7 @@ msgstr "門票已透過短訊發送至"
 #: src/components/routes/event/EventDashboard/index.tsx:106
 #: src/components/routes/event/EventDashboard/index.tsx:265
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:41
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:119
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:145
 msgid "Tickets sold"
 msgstr ""
 
@@ -17579,7 +17602,7 @@ msgstr "要提高您的限制，請聯繫我們"
 msgid "To receive credit card payments, you need to connect your Stripe account. Stripe is our payment processing partner that ensures secure transactions and timely payouts."
 msgstr "要接受信用卡付款，您需要連接您的 Stripe 賬户。Stripe 是我們的支付處理合作夥伴，確保安全交易和及時付款。"
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:69
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:23
 msgid "To receive on your account"
 msgstr "待收款項"
 
@@ -17770,8 +17793,8 @@ msgid "Try another email"
 msgstr "嘗試其他郵箱"
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:13
-msgid "Tuesday"
-msgstr "星期二"
+#~ msgid "Tuesday"
+#~ msgstr "星期二"
 
 #: src/utilites/localeNames.ts:32
 msgid "Turkish"
@@ -18095,7 +18118,7 @@ msgstr "未付款訂單"
 msgid "Unread"
 msgstr "未讀"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:124
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:160
 msgid "Unread messages"
 msgstr ""
 
@@ -18133,7 +18156,7 @@ msgstr ""
 #: src/components/common/EventStatusBadge/index.tsx:16
 #: src/components/layouts/OrganizerHomepage/index.tsx:296
 #: src/components/routes/organizer/Events/index.tsx:43
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:78
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:105
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:33
 msgid "Upcoming"
 msgstr "即將推出"
@@ -18150,7 +18173,7 @@ msgstr "即將舉行的活動"
 msgid "Upcoming events."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:126
+#: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:86
 msgid "Upcoming payouts"
 msgstr "即將到帳的付款"
 
@@ -18969,8 +18992,8 @@ msgid "Website content — {0}"
 msgstr ""
 
 #: src/components/routes/organizer/OrganizerDashboard/OrganizerPayouts.tsx:14
-msgid "Wednesday"
-msgstr "星期三"
+#~ msgid "Wednesday"
+#~ msgstr "星期三"
 
 #: src/components/routes/event/EventDashboard/index.tsx:244
 msgid "Week"
@@ -19309,7 +19332,7 @@ msgstr "有電話號碼"
 msgid "with the link"
 msgstr "以連結"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:134
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:170
 msgid "Withheld on your next sales"
 msgstr "將從你之後的銷售中扣除"
 
@@ -19765,7 +19788,7 @@ msgstr ""
 msgid "Your event, from idea to stage."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:210
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:257
 msgid "Your events"
 msgstr ""
 
@@ -19856,7 +19879,7 @@ msgstr "您的訂單已成功導出。"
 msgid "Your orders will appear here once they start rolling in."
 msgstr "您的訂單一旦開始滾動，就會出現在這裏。"
 
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:155
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:191
 msgid "Your organization"
 msgstr ""
 
@@ -19958,7 +19981,7 @@ msgstr "你的要求："
 #: src/components/routes/event/EventDashboard/index.tsx:260
 #: src/components/routes/event/orders.tsx:88
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:34
-#: src/components/routes/organizer/OrganizerDashboard/index.tsx:114
+#: src/components/routes/organizer/OrganizerDashboard/index.tsx:140
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:30
 msgid "Your sales"
 msgstr "你的銷售額"

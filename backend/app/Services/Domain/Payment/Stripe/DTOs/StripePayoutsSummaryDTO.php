@@ -18,6 +18,7 @@ class StripePayoutsSummaryDTO extends BaseDataObject
     /**
      * @param  ScheduledPayoutDTO[]  $schedule
      * @param  UpcomingPayoutDTO[]  $upcoming_payouts
+     * @param  ScheduledPayoutDTO[]  $planned_payouts
      */
     public function __construct(
         public readonly string $status,
@@ -33,6 +34,8 @@ class StripePayoutsSummaryDTO extends BaseDataObject
         public readonly array $schedule = [],
         #[DataCollectionOf(UpcomingPayoutDTO::class)]
         public readonly array $upcoming_payouts = [],
+        #[DataCollectionOf(ScheduledPayoutDTO::class)]
+        public readonly array $planned_payouts = [],
         public readonly ?string $payout_interval = null,
         public readonly ?int $payout_delay_days = null,
         public readonly ?string $payout_weekly_anchor = null,

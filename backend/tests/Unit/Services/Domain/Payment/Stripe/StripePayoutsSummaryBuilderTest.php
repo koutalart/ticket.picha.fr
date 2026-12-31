@@ -4,7 +4,9 @@ namespace Tests\Unit\Services\Domain\Payment\Stripe;
 
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\ScheduledPayoutDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\StripePayoutsSummaryDTO;
+use HiEvents\Services\Domain\Payment\Stripe\StripePayoutPlanner;
 use HiEvents\Services\Domain\Payment\Stripe\StripePayoutsSummaryBuilder;
+use Illuminate\Support\Carbon;
 use Stripe\Balance;
 use Stripe\BalanceTransaction;
 use Stripe\Payout;
@@ -31,7 +33,7 @@ class StripePayoutsSummaryBuilderTest extends TestCase
     {
         parent::setUp();
 
-        $this->builder = new StripePayoutsSummaryBuilder;
+        $this->builder = new StripePayoutsSummaryBuilder(new StripePayoutPlanner);
     }
 
     public function test_reproduces_the_organizer_nine_account(): void
@@ -101,6 +103,65 @@ class StripePayoutsSummaryBuilderTest extends TestCase
         $this->assertNull($summary->payout_delay_days);
     }
 
+    public function test_plans_the_real_transfers_of_a_twice_a_month_account(): void
+    {
+        Carbon::setTestNow('2026-12-31 16:00:00');
+
+        $summary = $this->buildTwiceAMonth([]);
+
+        $this->assertSame([
+            ['date' => '2027-01-04', 'amount' => 450.25],
+            ['date' => '2027-01-15', 'amount' => 310.5],
+        ], $this->planned($summary));
+    }
+
+    public function test_money_left_after_todays_payout_waits_for_the_next_one(): void
+    {
+        Carbon::setTestNow('2027-01-01 10:00:00');
+
+        $summary = $this->buildTwiceAMonth([
+            Payout::constructFrom(['id' => 'po_1', 'amount' => 1000, 'currency' => 'eur', 'status' => 'in_transit', 'created' => strtotime('2027-01-01 02:00:00 UTC'), 'arrival_date' => strtotime('2027-01-04 00:00:00 UTC')]),
+        ]);
+
+        $this->assertSame([['date' => '2027-01-15', 'amount' => 760.75]], $this->planned($summary));
+    }
+
+    public function test_daily_payouts_group_the_weekend_on_monday(): void
+    {
+        Carbon::setTestNow('2026-12-14 09:00:00');
+
+        $summary = $this->builder->build(
+            currency: 'EUR',
+            balance: $this->balance(pending: 558010, available: 0),
+            balanceTransactions: $this->organizerNineTransactions(),
+            payouts: [],
+            payoutSchedule: StripeObject::constructFrom(['interval' => 'daily', 'delay_days' => 7]),
+        );
+
+        $this->assertSame([
+            ['date' => '2026-12-16', 'amount' => 170.71],
+            ['date' => '2026-12-17', 'amount' => 993.88],
+            ['date' => '2026-12-18', 'amount' => 2143.84],
+            ['date' => '2026-12-21', 'amount' => 2271.67],
+        ], $this->planned($summary));
+    }
+
+    public function test_weekly_end_of_month_and_manual_schedules(): void
+    {
+        Carbon::setTestNow('2027-02-02 09:00:00');
+        $planner = new StripePayoutPlanner;
+        $plan = fn (array $schedule, int $available = 1000, array $pending = []) => array_map(
+            static fn (ScheduledPayoutDTO $payout) => [$payout->date, $payout->amount],
+            $planner->plan($available, $pending, StripeObject::constructFrom($schedule), Carbon::now('UTC')->toImmutable()->startOfDay()),
+        );
+
+        $this->assertSame([['2027-02-05', 10.0]], $plan(['interval' => 'weekly', 'weekly_anchor' => 'friday']));
+        $this->assertSame([['2027-02-04', 10.0]], $plan(['interval' => 'weekly', 'weekly_payout_days' => ['monday', 'thursday']]));
+        $this->assertSame([['2027-03-01', 10.0]], $plan(['interval' => 'monthly', 'monthly_anchor' => 31]));
+        $this->assertSame([], $plan(['interval' => 'manual']));
+        $this->assertSame([['2027-02-12', 5.0]], $plan(['interval' => 'weekly', 'weekly_anchor' => 'friday'], -1000, ['2027-02-09' => 1500]));
+    }
+
     public function test_other_currencies_and_refunds_are_handled(): void
     {
         $summary = $this->builder->build(
@@ -122,6 +183,36 @@ class StripePayoutsSummaryBuilderTest extends TestCase
         $this->assertCount(1, $summary->schedule);
         $this->assertSame(39.0, $summary->schedule[0]->amount);
         $this->assertSame('friday', $summary->payout_weekly_anchor);
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
+    private function buildTwiceAMonth(array $payouts): StripePayoutsSummaryDTO
+    {
+        $pending = [
+            '2027-01-01' => 5000, '2027-01-02' => 10000, '2027-01-05' => 20000, '2027-01-07' => 1050,
+        ];
+
+        return $this->builder->build(
+            currency: 'EUR',
+            balance: $this->balance(pending: array_sum($pending), available: 40025),
+            balanceTransactions: array_map(
+                fn (string $day, int $cents) => $this->transaction(type: 'charge', amount: $cents, fee: 0, applicationFee: 0, status: 'pending', availableOn: $day),
+                array_keys($pending),
+                $pending,
+            ),
+            payouts: $payouts,
+            payoutSchedule: StripeObject::constructFrom(['interval' => 'monthly', 'delay_days' => 7, 'monthly_payout_days' => [1, 15]]),
+        );
+    }
+
+    private function planned(StripePayoutsSummaryDTO $summary): array
+    {
+        return array_map(static fn (ScheduledPayoutDTO $payout) => ['date' => $payout->date, 'amount' => $payout->amount], $summary->planned_payouts);
     }
 
     /**

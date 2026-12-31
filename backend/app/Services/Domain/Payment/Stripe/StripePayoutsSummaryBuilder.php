@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Domain\Payment\Stripe;
 
+use Carbon\CarbonImmutable;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\ScheduledPayoutDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\StripePayoutsSummaryDTO;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\UpcomingPayoutDTO;
@@ -19,6 +20,10 @@ class StripePayoutsSummaryBuilder
     private const PAYMENT_TYPES = ['charge', 'payment'];
 
     private const UPCOMING_PAYOUT_STATUSES = ['pending', 'in_transit'];
+
+    public function __construct(
+        private readonly StripePayoutPlanner $payoutPlanner,
+    ) {}
 
     /**
      * @param  iterable<StripeObject>  $balanceTransactions
@@ -62,10 +67,16 @@ class StripePayoutsSummaryBuilder
 
         $paidOutCents = 0;
         $upcomingPayouts = [];
+        $today = CarbonImmutable::now('UTC')->startOfDay();
+        $nextPayoutFrom = $today;
 
         foreach ($payouts as $payout) {
             if (strtolower((string) $payout->currency) !== $currency) {
                 continue;
+            }
+
+            if (isset($payout->created) && (int) $payout->created >= $today->getTimestamp()) {
+                $nextPayoutFrom = $today->addDay();
             }
 
             if ($payout->status === 'paid') {
@@ -85,11 +96,13 @@ class StripePayoutsSummaryBuilder
 
         usort($upcomingPayouts, static fn (UpcomingPayoutDTO $a, UpcomingPayoutDTO $b) => strcmp((string) $a->arrival_date, (string) $b->arrival_date));
 
+        $availableCents = $this->balanceCents($balance->available ?? [], $currency);
+
         return new StripePayoutsSummaryDTO(
             status: StripePayoutsSummaryDTO::STATUS_AVAILABLE,
             currency: strtoupper($currency),
             pending: $this->fromCents($this->balanceCents($balance->pending ?? [], $currency)),
-            available: $this->fromCents($this->balanceCents($balance->available ?? [], $currency)),
+            available: $this->fromCents($availableCents),
             paid_out: $this->fromCents($paidOutCents),
             gross_sales: $this->fromCents($grossCents),
             platform_fees: $this->fromCents($platformFeeCents),
@@ -101,6 +114,7 @@ class StripePayoutsSummaryBuilder
                 $scheduleCents,
             )),
             upcoming_payouts: $upcomingPayouts,
+            planned_payouts: $this->payoutPlanner->plan($availableCents, $scheduleCents, $payoutSchedule, $nextPayoutFrom),
             payout_interval: $payoutSchedule->interval ?? null,
             payout_delay_days: isset($payoutSchedule->delay_days) ? (int) $payoutSchedule->delay_days : null,
             payout_weekly_anchor: $payoutSchedule->weekly_anchor ?? null,
