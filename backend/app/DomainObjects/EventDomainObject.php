@@ -183,6 +183,10 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
 
     public const ENDED_WITHOUT_END_DATE_AFTER_HOURS = 12;
 
+    private const ARRIVAL_MESSAGES_HOURS_BEFORE_START = 6;
+
+    private const ARRIVAL_MESSAGES_HOURS_AFTER_END = 3;
+
     /**
      * A hand-written SEO text is outdated once the event or one of its tickets changed after it: the page then
      * describes itself from its own title and description.
@@ -241,6 +245,22 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
     public function canReceiveAutomatedMessages(): bool
     {
         return $this->getStatus() === EventStatus::LIVE->name && ! $this->isEventInPast();
+    }
+
+    /**
+     * True only around the event itself, so a ticket scanned on another date never triggers an arrival message.
+     */
+    public function canReceiveArrivalMessages(): bool
+    {
+        $endDate = $this->getEffectiveEndDate();
+        if ($this->getStatus() !== EventStatus::LIVE->name || $this->getStartDate() === null || $endDate === null) {
+            return false;
+        }
+
+        return Carbon::now()->between(
+            Carbon::parse($this->getStartDate())->subHours(self::ARRIVAL_MESSAGES_HOURS_BEFORE_START),
+            $endDate->copy()->addHours(self::ARRIVAL_MESSAGES_HOURS_AFTER_END),
+        );
     }
 
     public function isEventInFuture(): bool
