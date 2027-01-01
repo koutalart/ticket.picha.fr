@@ -64,7 +64,7 @@ import {PartnersStrip} from "./PartnersStrip";
 import {EventFactSummary} from "../../common/EventFactSummary";
 import {useRegisteredOnDevice} from "../../../hooks/useRegisteredOnDevice.ts";
 import {AlreadyRegisteredLink, AttendanceAccessModal, RegisteredNotice} from "./AttendanceAccess";
-import {alignTicketsOnArrival, scrollToTicketsSection} from "../../../utilites/ticketsAnchor.ts";
+import {alignTicketsOnArrival, scrollToTicketsSection, wantsTicketsOnArrival} from "../../../utilites/ticketsAnchor.ts";
 import {useGetLiveChatConfig} from "../../../queries/useGetLiveChatConfig.ts";
 import {Helmet} from "react-helmet-async";
 import {formatCompactCurrency, formatEventCountdown, getLowestAvailablePrice} from "../../../utilites/eventConversion.ts";
@@ -117,6 +117,8 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
         return () => window.clearInterval(timer);
     }, [event?.start_date, event?.timezone, event?.lifecycle_status]);
 
+    const [showTicketsReminder, setShowTicketsReminder] = useState(false);
+    useEffect(() => setShowTicketsReminder(wantsTicketsOnArrival(window.location)), []);
     useEffect(() => alignTicketsOnArrival(), []);
 
     const {consentGranted} = useOrganizerTrackingPixels(
@@ -371,10 +373,20 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
     const isWaitingForSaleStart = getEventProducts(event).some(product => product.is_before_sale_start_date)
         && !getEventProducts(event).some(product => product.is_available && !product.is_before_sale_start_date);
 
+    const ticketsReminderPlace = [locationDetails?.venue_name, locationDetails?.city].filter(Boolean).join(', ');
+    const ticketsReminder = showTicketsReminder && !isEnded ? (
+        <div className={classes.ticketsReminder}>
+            <div className={classes.ticketsReminderTitle}>{event.title}</div>
+            <div><EventDateRange event={event}/></div>
+            {hasLocation && ticketsReminderPlace && <div>{ticketsReminderPlace}</div>}
+        </div>
+    ) : null;
+
     const renderTicketsSection = (onCodeApplied?: (code: string, eventWithCode: Event) => boolean) => (
         <div className={`${classes.section} ${classes.ticketsSection}`}
              ref={ticketsSectionRef as React.RefObject<HTMLDivElement>}
              id="tickets">
+            {ticketsReminder}
             <SelectProducts
                 colors={{
                     background: "transparent",
@@ -837,6 +849,7 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
                                     <EmbeddedRegistration
                                         variant="card"
                                         className={`${classes.section} ${classes.embeddedSection}`}
+                                        intro={ticketsReminder}
                                         event={event}
                                         promoCode={promoCode}
                                         promoCodeValid={promoCodeValid}
