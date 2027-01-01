@@ -157,6 +157,7 @@ interface EmbeddedRegistrationProps {
     onAlreadyRegistered?: () => void;
     variant?: 'immersive' | 'card';
     className?: string;
+    intro?: ReactNode;
 }
 
 const AFFILIATE_EXPIRY_DAYS = 30;
@@ -258,6 +259,7 @@ export const EmbeddedRegistration = ({
     onAlreadyRegistered,
     variant = 'immersive',
     className,
+    intro,
 }: EmbeddedRegistrationProps) => {
     const navigate = useNavigate();
     const eventId = initialEvent.id;
@@ -2651,6 +2653,7 @@ export const EmbeddedRegistration = ({
                     <p className={classes.loading} role="status">{t`Loading...`}</p>
                 ) : (
                     <>
+                        {safeStepIndex === 0 && intro}
                         <div
                             className={classes.progress}
                             role="progressbar"
