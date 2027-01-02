@@ -94,7 +94,7 @@ export const renderLlmsTxt = (baseUrl: string): string => {
         "",
         "- [PICHA](https://picha.fr/): présentation des trois univers PICHA, à Mayotte",
         "- [PICHA Studio](https://studio.picha.fr/): booth de création de contenu, photobooth, vidéo et motion design",
-        "- [PICHA Display](https://picha.fr/affichage-dynamique/): affichage dynamique sur écrans",
+        "- [PICHA TV](https://picha.fr/affichage-dynamique/): affichage dynamique sur écrans",
         "",
         "## Contact",
         "",

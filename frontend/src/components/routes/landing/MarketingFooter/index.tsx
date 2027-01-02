@@ -41,7 +41,7 @@ export const MarketingFooter = () => {
                     <ul>
                         <li><a href="https://picha.fr/">picha.fr</a></li>
                         <li><a href="https://studio.picha.fr/">PICHA Studio</a></li>
-                        <li><a href="https://picha.fr/affichage-dynamique/">PICHA Display</a></li>
+                        <li><a href="https://picha.fr/affichage-dynamique/">PICHA TV</a></li>
                     </ul>
                 </nav>
             </div>
